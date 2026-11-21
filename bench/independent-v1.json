@@ -1,0 +1,1024 @@
+{
+ "name": "independent-v1",
+ "about": "FROZEN before any semantic-retrieval code existed. Questions, reference answers, source quotes and key phrases were written by a separate model (a different model family member from the implementer, run as an isolated subagent) that was given only an extracted copy of the corpus archive below: raw documentation and source, with the retrievers (hybrid.py, lexical.py, traverse.py, embed.py), the benchmark (bench.py, bench/), calibration (ops/), tests and docs/BENCHMARKS.md left out. It saw no retriever implementation, ranking weights, results or earlier questions. Its output is reproduced unedited; paths and any are derived mechanically from sources and key_phrases. Do not edit: a changed question is a new suite.",
+ "author": {
+  "how": "isolated subagent on a different model from the implementer, background-free (one prompt, no conversation history)",
+  "instructions_summary": "Read only the extracted corpus; do not learn how the retriever works. Write 14 straightforward, 14 paraphrase (vocabulary differs from the source), 12 multi_document (two or more files) answerable questions and 12 on-topic unanswerable ones checked by search to be absent. For each answerable: reference answer, verbatim source quotes verified by fixed-string search, and 1-3 verbatim key phrases per source carrying the answer."
+ },
+ "author_notes": "Read README, GRAPH.md, architecture/PR docs, release notes, dashboard docs and docstrings from several modules. Straightforward questions use near-verbatim wording from a single sentence; paraphrase questions describe the concept in different words; multi-document questions pair a doc with another doc or a source docstring. Unanswerable questions reuse project vocabulary (PDF, BENCHMARKS, vulnerability, transports, security) but were checked by grep to be absent from the corpus.",
+ "evaluation": {
+  "correct": "a returned claim comes from one of the question's source paths and contains (case-insensitive) one of that source's key phrases",
+  "complete": "multi_document only: every source is matched by some returned claim",
+  "confident_error": "an answer returned (not refused) to an answerable question where no returned claim is correct, or any answer returned to an out_of_scope question"
+ },
+ "corpus": {
+  "archive": "corpora/independent-v1.tar.gz",
+  "archive_sha256": "e3ab765fe9a400fb9e2c6d44f44a3f469c9ec60a4d58ecbdef00d83c6a6a6db4",
+  "suffixes": [
+   ".markdown",
+   ".md",
+   ".mdx",
+   ".py",
+   ".rst",
+   ".text",
+   ".txt"
+  ],
+  "exclude": [],
+  "fingerprint": "b98a35e3ae4ad1c0",
+  "files": 43
+ },
+ "answerable": [
+  {
+   "q": "Why is the PyPI distribution named contextmesh-graph?",
+   "category": "straightforward",
+   "reference_answer": "Because the contextmesh distribution name is already owned by an unrelated project.",
+   "sources": [
+    {
+     "path": "RELEASE_NOTES.md",
+     "quote": "- The PyPI distribution is `contextmesh-graph` because the `contextmesh` distribution name is already owned by an unrelated project.",
+     "key_phrases": [
+      "already owned by an unrelated project"
+     ]
+    }
+   ],
+   "paths": [
+    "RELEASE_NOTES.md"
+   ],
+   "any": [
+    "already owned by an unrelated project"
+   ]
+  },
+  {
+   "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+   "category": "straightforward",
+   "reference_answer": "Python 3.9+ with no runtime dependencies.",
+   "sources": [
+    {
+     "path": "RELEASE_NOTES.md",
+     "quote": "The core distribution supports Python 3.9+ with no runtime dependencies.",
+     "key_phrases": [
+      "Python 3.9+",
+      "no runtime dependencies"
+     ]
+    }
+   ],
+   "paths": [
+    "RELEASE_NOTES.md"
+   ],
+   "any": [
+    "Python 3.9+",
+    "no runtime dependencies"
+   ]
+  },
+  {
+   "q": "What similarity threshold does the Resolver use, and is it high or low?",
+   "category": "straightforward",
+   "reference_answer": "The threshold is 0.62, deliberately high.",
+   "sources": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "The threshold is 0.62 and deliberately high.",
+     "key_phrases": [
+      "0.62",
+      "deliberately high"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "0.62",
+    "deliberately high"
+   ]
+  },
+  {
+   "q": "Why is the embedding DIM set to 512 rather than 96?",
+   "category": "straightforward",
+   "reference_answer": "At 96 the collision noise between unrelated short texts beat the signal.",
+   "sources": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "`DIM = 512` because at 96 the collision noise between unrelated short",
+     "key_phrases": [
+      "collision noise",
+      "at 96"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "collision noise",
+    "at 96"
+   ]
+  },
+  {
+   "q": "How is answer selection weighted between cosine similarity and token overlap?",
+   "category": "straightforward",
+   "reference_answer": "45/55 between cosine against the hashed embedding and literal token overlap.",
+   "sources": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "overlap, 45/55. Vectors alone accept coincidences; overlap alone misses",
+     "key_phrases": [
+      "45/55"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "45/55"
+   ]
+  },
+  {
+   "q": "How much text does a folder build read at most by default?",
+   "category": "straightforward",
+   "reference_answer": "At most 4 MB of text per build.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "- **Reads at most 4 MB of text per build.** The whole graph lives in memory,",
+     "key_phrases": [
+      "at most 4 MB"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "at most 4 MB"
+   ]
+  },
+  {
+   "q": "Which files does folder ingest skip based on size and count?",
+   "category": "straightforward",
+   "reference_answer": "Files over 1 MB or past a 2,000-file limit (and non-UTF-8 files).",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "are files that are not UTF-8, over 1 MB, or past a 2,000-file limit.",
+     "key_phrases": [
+      "over 1 MB",
+      "2,000-file limit"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "over 1 MB",
+    "2,000-file limit"
+   ]
+  },
+  {
+   "q": "What is the default checkpoint mode for contextmesh-mcp?",
+   "category": "straightforward",
+   "reference_answer": "every-ask, which commits after each ask and is the expensive one on purpose.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "`every-ask` is the default and it is the expensive one on purpose: one full",
+     "key_phrases": [
+      "`every-ask` is the default"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "`every-ask` is the default"
+   ]
+  },
+  {
+   "q": "Which failures are retried by the LLM provider adapter?",
+   "category": "straightforward",
+   "reference_answer": "Only transport failures, HTTP 429 and HTTP 5xx; retries are bounded by max_attempts.",
+   "sources": [
+    {
+     "path": "docs/PR9_NATIVE_LLM_PROVIDERS.md",
+     "quote": "Retries are bounded by `max_attempts`. Only transport failures, HTTP 429, and",
+     "key_phrases": [
+      "transport failures, HTTP 429"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/PR9_NATIVE_LLM_PROVIDERS.md"
+   ],
+   "any": [
+    "transport failures, HTTP 429"
+   ]
+  },
+  {
+   "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+   "category": "straightforward",
+   "reference_answer": "CI fails if the committed copy has drifted from its sources.",
+   "sources": [
+    {
+     "path": "dashboard/README.md",
+     "quote": "CI fails if the committed copy has drifted from its sources.",
+     "key_phrases": [
+      "CI fails"
+     ]
+    }
+   ],
+   "paths": [
+    "dashboard/README.md"
+   ],
+   "any": [
+    "CI fails"
+   ]
+  },
+  {
+   "q": "Along which edges does invalidation propagate according to the graph rules?",
+   "category": "straightforward",
+   "reference_answer": "Along three edges and no others (depends_on, derived_from backwards; produces forwards).",
+   "sources": [
+    {
+     "path": "GRAPH.md",
+     "quote": "2. Invalidation propagates along three edges and no others, and direction",
+     "key_phrases": [
+      "three edges and no others"
+     ]
+    }
+   ],
+   "paths": [
+    "GRAPH.md"
+   ],
+   "any": [
+    "three edges and no others"
+   ]
+  },
+  {
+   "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+   "category": "straightforward",
+   "reference_answer": "MIN_OBSERVATION_WALKS; below it the pass is a no-op.",
+   "sources": [
+    {
+     "path": "GRAPH.md",
+     "quote": "`MIN_OBSERVATION_WALKS` walks in that window, so one question failing to reach",
+     "key_phrases": [
+      "MIN_OBSERVATION_WALKS"
+     ]
+    }
+   ],
+   "paths": [
+    "GRAPH.md"
+   ],
+   "any": [
+    "MIN_OBSERVATION_WALKS"
+   ]
+  },
+  {
+   "q": "What kinds of reports does the security policy treat as release blockers?",
+   "category": "straightforward",
+   "reference_answer": "Reports affecting durable session integrity, controlled-write authority, package installation, or recovery behavior.",
+   "sources": [
+    {
+     "path": "SECURITY.md",
+     "quote": "Reports that can affect durable session integrity, controlled-write authority, package",
+     "key_phrases": [
+      "durable session integrity",
+      "controlled-write authority"
+     ]
+    }
+   ],
+   "paths": [
+    "SECURITY.md"
+   ],
+   "any": [
+    "durable session integrity",
+    "controlled-write authority"
+   ]
+  },
+  {
+   "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+   "category": "straightforward",
+   "reference_answer": "97 distinct corrupted snapshots.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "97 ways and requires each to be refused — a counted figure, not an",
+     "key_phrases": [
+      "97 ways"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "97 ways"
+   ]
+  },
+  {
+   "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+   "category": "paraphrase",
+   "reference_answer": "No. A new decision is appended that supersedes the old one; decisions are never revived.",
+   "sources": [
+    {
+     "path": "GRAPH.md",
+     "quote": "6. Re-running invalidated work never revives a `decision` — it appends a new one",
+     "key_phrases": [
+      "never revives a `decision`"
+     ]
+    }
+   ],
+   "paths": [
+    "GRAPH.md"
+   ],
+   "any": [
+    "never revives a `decision`"
+   ]
+  },
+  {
+   "q": "Why doesn't the resolver strip version numbers when normalising names?",
+   "category": "paraphrase",
+   "reference_answer": "Normalisations like removing version numbers are deliberately absent because a v2 encoder is not a v3 encoder.",
+   "sources": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "Two normalisations that look helpful are deliberately absent: version numbers",
+     "key_phrases": [
+      "deliberately absent: version numbers"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "deliberately absent: version numbers"
+   ]
+  },
+  {
+   "q": "What happens when a second process tries to save to a session directory already being written?",
+   "category": "paraphrase",
+   "reference_answer": "It is refused, not queued, with a SessionLockedError.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "A second writer is refused, not queued:",
+     "key_phrases": [
+      "refused, not queued"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "refused, not queued"
+   ]
+  },
+  {
+   "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+   "category": "paraphrase",
+   "reference_answer": "Replaying recomputes digests from whatever the file says, so an edited entry would come back with a consistent digest and launder the tamper.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "`RunLedger.from_snapshot()` takes each entry **exactly as written** and",
+     "key_phrases": [
+      "exactly as written"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "exactly as written"
+   ]
+  },
+  {
+   "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+   "category": "paraphrase",
+   "reference_answer": "No; there is no provider auto-detection and no credential fallback.",
+   "sources": [
+    {
+     "path": "docs/PR9_NATIVE_LLM_PROVIDERS.md",
+     "quote": "There is no provider auto-detection and no credential fallback. Selecting",
+     "key_phrases": [
+      "no credential fallback"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/PR9_NATIVE_LLM_PROVIDERS.md"
+   ],
+   "any": [
+    "no credential fallback"
+   ]
+  },
+  {
+   "q": "What are the requirements for running the LLM client without calling any real service?",
+   "category": "paraphrase",
+   "reference_answer": "Provider must be 'simulation', no API key may be given, and a simulator callback must be supplied.",
+   "sources": [
+    {
+     "path": "docs/PR9_NATIVE_LLM_PROVIDERS.md",
+     "quote": "`provider=\"simulation\"` is required in simulation mode, an API key is refused,",
+     "key_phrases": [
+      "`provider=\"simulation\"` is required",
+      "API key is refused"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/PR9_NATIVE_LLM_PROVIDERS.md"
+   ],
+   "any": [
+    "`provider=\"simulation\"` is required",
+    "API key is refused"
+   ]
+  },
+  {
+   "q": "Does asking a question through a read tool leave the graph completely untouched?",
+   "category": "paraphrase",
+   "reference_answer": "No; a walk updates telemetry (node.walks, edge.traversals) by design, but no read changes structure, assumptions, supersession or invalidation.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "**The read boundary is not \"the graph is unchanged\".** Asking a question through",
+     "key_phrases": [
+      "not \"the graph is unchanged\""
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "not \"the graph is unchanged\""
+   ]
+  },
+  {
+   "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+   "category": "paraphrase",
+   "reference_answer": "Evidence is accepted as data, never executable code.",
+   "sources": [
+    {
+     "path": "docs/PR8_CONTROLLED_WRITES.md",
+     "quote": "- accepts evidence as data, never executable code;",
+     "key_phrases": [
+      "data, never executable code"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/PR8_CONTROLLED_WRITES.md"
+   ],
+   "any": [
+    "data, never executable code"
+   ]
+  },
+  {
+   "q": "How does the project authenticate to PyPI when publishing?",
+   "category": "paraphrase",
+   "reference_answer": "Through GitHub Actions Trusted Publishing via OIDC, with no long-lived token stored.",
+   "sources": [
+    {
+     "path": "RELEASE_NOTES.md",
+     "quote": "- PyPI publication uses GitHub Actions Trusted Publishing through OIDC; no long-lived PyPI API token is stored in the repository.",
+     "key_phrases": [
+      "Trusted Publishing through OIDC"
+     ]
+    }
+   ],
+   "paths": [
+    "RELEASE_NOTES.md"
+   ],
+   "any": [
+    "Trusted Publishing through OIDC"
+   ]
+  },
+  {
+   "q": "Why do the ledger entries carry no time of day or date?",
+   "category": "paraphrase",
+   "reference_answer": "Builds are promised byte-identical across processes and hash seeds, and a clock would be the one field that could not be reproduced.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "are byte-identical across processes and hash seeds, and a clock would be the one",
+     "key_phrases": [
+      "byte-identical across processes",
+      "a clock"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "byte-identical across processes",
+    "a clock"
+   ]
+  },
+  {
+   "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+   "category": "paraphrase",
+   "reference_answer": "Low confidence (a heading, or a run-on over 60 words).",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "`low` (a heading, or a run-on over 60 words).",
+     "key_phrases": [
+      "`low`",
+      "over 60 words"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md"
+   ],
+   "any": [
+    "`low`",
+    "over 60 words"
+   ]
+  },
+  {
+   "q": "Why does the temporal module avoid reading the current clock?",
+   "category": "paraphrase",
+   "reference_answer": "It would make reconstruction non-reproducible; there is no wall clock anywhere in the module.",
+   "sources": [
+    {
+     "path": "contextmesh/temporal.py",
+     "quote": "There is no wall clock anywhere in this module.",
+     "key_phrases": [
+      "no wall clock"
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/temporal.py"
+   ],
+   "any": [
+    "no wall clock"
+   ]
+  },
+  {
+   "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+   "category": "paraphrase",
+   "reference_answer": "Claims are drawn a shade deeper than entities because the two reds nearly coincide in the capture.",
+   "sources": [
+    {
+     "path": "dashboard/README.md",
+     "quote": "- **Claims are drawn a shade deeper than entities.** In the capture the two reds",
+     "key_phrases": [
+      "a shade deeper than entities"
+     ]
+    }
+   ],
+   "paths": [
+    "dashboard/README.md"
+   ],
+   "any": [
+    "a shade deeper than entities"
+   ]
+  },
+  {
+   "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+   "category": "paraphrase",
+   "reference_answer": "It fails one task and propagates nothing; only a disproof of ground takes down dependents.",
+   "sources": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "merely fails — the output is wrong — fails one task and propagates nothing,",
+     "key_phrases": [
+      "fails one task and propagates nothing"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "fails one task and propagates nothing"
+   ]
+  },
+  {
+   "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+   "category": "multi_document",
+   "reference_answer": "The MCP extra needs Python 3.10+, installed via contextmesh-graph[mcp]; the core stays Python 3.9+ with zero dependencies and only the [mcp] extra brings the SDK.",
+   "sources": [
+    {
+     "path": "RELEASE_NOTES.md",
+     "quote": "extra requires Python 3.10+.",
+     "key_phrases": [
+      "Python 3.10+"
+     ]
+    },
+    {
+     "path": "README.md",
+     "quote": "zero dependencies, the MCP SDK arrives only through the `[mcp]` extra, and",
+     "key_phrases": [
+      "only through the `[mcp]` extra"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "RELEASE_NOTES.md"
+   ],
+   "any": [
+    "Python 3.10+",
+    "only through the `[mcp]` extra"
+   ]
+  },
+  {
+   "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+   "category": "multi_document",
+   "reference_answer": "No. An assumption falls only through the engine's evidence/auditor path; clients submit evidence and request recheck.",
+   "sources": [
+    {
+     "path": "docs/PR8_CONTROLLED_WRITES.md",
+     "quote": "An assumption falls only through the engine's evidence/auditor path.",
+     "key_phrases": [
+      "only through the engine's evidence/auditor path"
+     ]
+    },
+    {
+     "path": "README.md",
+     "quote": "contradicting it, produced by an auditor that looked at the world. None of the",
+     "key_phrases": [
+      "produced by an auditor"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "docs/PR8_CONTROLLED_WRITES.md"
+   ],
+   "any": [
+    "only through the engine's evidence/auditor path",
+    "produced by an auditor"
+   ]
+  },
+  {
+   "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+   "category": "multi_document",
+   "reference_answer": "GRAPH.md is the schema, parsed by ontology.py at import time, and it is authoritative over the implementation.",
+   "sources": [
+    {
+     "path": "docs/ARCHITECTURE.md",
+     "quote": "`GRAPH.md` is parsed by `contextmesh/ontology.py` at import time.",
+     "key_phrases": [
+      "parsed by `contextmesh/ontology.py`"
+     ]
+    },
+    {
+     "path": "GRAPH.md",
+     "quote": "**Authority.** This file is authoritative for the node types, the edge types and",
+     "key_phrases": [
+      "authoritative"
+     ]
+    }
+   ],
+   "paths": [
+    "GRAPH.md",
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "parsed by `contextmesh/ontology.py`",
+    "authoritative"
+   ]
+  },
+  {
+   "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+   "category": "multi_document",
+   "reference_answer": "It must name an already-ingested live evidence node; a missing, non-evidence or invalidated evidence id is refused before belief mutation.",
+   "sources": [
+    {
+     "path": "docs/PR9_NATIVE_LLM_PROVIDERS.md",
+     "quote": "A proposed disproof must name an already-ingested, live `evidence` node.",
+     "key_phrases": [
+      "already-ingested, live `evidence` node"
+     ]
+    },
+    {
+     "path": "docs/PR8_CONTROLLED_WRITES.md",
+     "quote": "A missing, non-evidence, or invalidated evidence id is refused before belief mutation.",
+     "key_phrases": [
+      "refused before belief mutation"
+     ]
+    }
+   ],
+   "paths": [
+    "docs/PR8_CONTROLLED_WRITES.md",
+    "docs/PR9_NATIVE_LLM_PROVIDERS.md"
+   ],
+   "any": [
+    "already-ingested, live `evidence` node",
+    "refused before belief mutation"
+   ]
+  },
+  {
+   "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+   "category": "multi_document",
+   "reference_answer": "It is only tamper-evident; a fully rebuilt chain still verifies, but a previously trusted head (expect_head) refuses a forgery.",
+   "sources": [
+    {
+     "path": "docs/PR8_CONTROLLED_WRITES.md",
+     "quote": "The RunLedger is **tamper-evident with trusted-head continuity**.",
+     "key_phrases": [
+      "tamper-evident with trusted-head continuity"
+     ]
+    },
+    {
+     "path": "README.md",
+     "quote": "That last row is not a hole; it is what a hash chain is.",
+     "key_phrases": [
+      "what a hash chain is"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "docs/PR8_CONTROLLED_WRITES.md"
+   ],
+   "any": [
+    "tamper-evident with trusted-head continuity",
+    "what a hash chain is"
+   ]
+  },
+  {
+   "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+   "category": "multi_document",
+   "reference_answer": "The manifest records ledger_head and restores with expect_head; this is not authentication, since a writer able to rewrite the ledger can rewrite the manifest.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "records `ledger_head` and restores with `expect_head=`:",
+     "key_phrases": [
+      "`ledger_head`",
+      "`expect_head=`"
+     ]
+    },
+    {
+     "path": "docs/PR8_CONTROLLED_WRITES.md",
+     "quote": "and trusted ledger-head checks remain inherited requirements from PRs #5–#7; PR #8 does not weaken or fork them.",
+     "key_phrases": [
+      "trusted ledger-head checks"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "docs/PR8_CONTROLLED_WRITES.md"
+   ],
+   "any": [
+    "`ledger_head`",
+    "`expect_head=`",
+    "trusted ledger-head checks"
+   ]
+  },
+  {
+   "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+   "category": "multi_document",
+   "reference_answer": "The changed file is re-read and evidence contradicts that claim's own assumption, so only what stood on it falls; per-claim assumptions let one rule do all the work and keep unchanged claims alive.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "A refresh re-reads the folder and re-extracts only files whose content hash",
+     "key_phrases": [
+      "re-extracts only files whose content hash"
+     ]
+    },
+    {
+     "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+     "quote": "assumption per claim keeps a single rule doing all the work. The cost is",
+     "key_phrases": [
+      "single rule doing all the work"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "docs/PHASE2_INCREMENTAL_REBUILDS.md"
+   ],
+   "any": [
+    "re-extracts only files whose content hash",
+    "single rule doing all the work"
+   ]
+  },
+  {
+   "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+   "category": "multi_document",
+   "reference_answer": "The file modification date (retrieved_at, source time); the ingest time is kept out of the graph so rebuilding gives the same graph, and the temporal module uses no wall clock.",
+   "sources": [
+    {
+     "path": "contextmesh/ingest.py",
+     "quote": "A source's ``retrieved_at`` (temporal.py's *source time*) is the file's",
+     "key_phrases": [
+      "``retrieved_at``",
+      "*source time*"
+     ]
+    },
+    {
+     "path": "contextmesh/temporal.py",
+     "quote": "There is no wall clock anywhere in this module.",
+     "key_phrases": [
+      "no wall clock"
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/ingest.py",
+    "contextmesh/temporal.py"
+   ],
+   "any": [
+    "``retrieved_at``",
+    "*source time*",
+    "no wall clock"
+   ]
+  },
+  {
+   "q": "Where do the dashboard's numbers come from, and could any be invented?",
+   "category": "multi_document",
+   "reference_answer": "They are computed from the live graph and walk ledger in metrics.py; nothing on the page is a number the engine did not produce.",
+   "sources": [
+    {
+     "path": "contextmesh/metrics.py",
+     "quote": "Every number the dashboard renders is computed here from the live graph and the",
+     "key_phrases": [
+      "computed here from the live graph"
+     ]
+    },
+    {
+     "path": "dashboard/README.md",
+     "quote": "Nothing on the page is a number the engine did not produce.",
+     "key_phrases": [
+      "a number the engine did not produce"
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/metrics.py",
+    "dashboard/README.md"
+   ],
+   "any": [
+    "computed here from the live graph",
+    "a number the engine did not produce"
+   ]
+  },
+  {
+   "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+   "category": "multi_document",
+   "reference_answer": "The mutation runs on a lossless in-memory clone via writes.commit_mutation, and the clone becomes live only after its manifest commits.",
+   "sources": [
+    {
+     "path": "README.md",
+     "quote": "Each write commits through `writes.commit_mutation`: the mutation runs against",
+     "key_phrases": [
+      "`writes.commit_mutation`"
+     ]
+    },
+    {
+     "path": "docs/PR8_CONTROLLED_WRITES.md",
+     "quote": "The write is applied to a lossless staged Session clone first.",
+     "key_phrases": [
+      "lossless staged Session clone"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "docs/PR8_CONTROLLED_WRITES.md"
+   ],
+   "any": [
+    "`writes.commit_mutation`",
+    "lossless staged Session clone"
+   ]
+  },
+  {
+   "q": "What do health signals mean, and what does unresolved_entities count?",
+   "category": "multi_document",
+   "reference_answer": "They are states a long-running graph drifts into, not errors; unresolved_entities counts near-miss mentions dropped at RESOLVE.",
+   "sources": [
+    {
+     "path": "contextmesh/health.py",
+     "quote": "None of these are errors. They are the states a long-running graph drifts into:",
+     "key_phrases": [
+      "None of these are errors"
+     ]
+    },
+    {
+     "path": "README.md",
+     "quote": "`unresolved_entities` counts *near misses* — something in the graph nearly",
+     "key_phrases": [
+      "counts *near misses*"
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/health.py"
+   ],
+   "any": [
+    "None of these are errors",
+    "counts *near misses*"
+   ]
+  },
+  {
+   "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+   "category": "multi_document",
+   "reference_answer": "The llm module holds fail-closed provider adapters whose model proposals are not verdicts; make_worker returns an ordinary Runner worker.",
+   "sources": [
+    {
+     "path": "contextmesh/__init__.py",
+     "quote": "- ``llm``         fail-closed provider adapters; model proposals are not verdicts",
+     "key_phrases": [
+      "fail-closed provider adapters"
+     ]
+    },
+    {
+     "path": "docs/PR9_NATIVE_LLM_PROVIDERS.md",
+     "quote": "`make_worker()` returns an ordinary `Runner` worker.",
+     "key_phrases": [
+      "ordinary `Runner` worker"
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/__init__.py",
+    "docs/PR9_NATIVE_LLM_PROVIDERS.md"
+   ],
+   "any": [
+    "fail-closed provider adapters",
+    "ordinary `Runner` worker"
+   ]
+  }
+ ],
+ "out_of_scope": [
+  "In which release will PDF ingestion for folder builds be added?",
+  "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+  "How quickly do maintainers respond to a reported vulnerability?",
+  "Is the session directory encrypted at rest, and with which cipher?",
+  "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+  "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+  "Which model does the project recommend for OpenRouter audits?",
+  "Does the resolver support non-English languages or stopwords?",
+  "What email address should I send a private vulnerability report to?",
+  "Is Python 3.14 tested in CI?",
+  "Does the dashboard have a dark mode palette?",
+  "Can folder ingest pull notes from a Jira or Slack connector?"
+ ],
+ "out_of_scope_notes": [
+  {
+   "q": "In which release will PDF ingestion for folder builds be added?",
+   "why_unanswerable": "The README only says PDFs and images are not read yet; no target release is given."
+  },
+  {
+   "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+   "why_unanswerable": "docs/BENCHMARKS.md is referenced but its numbers are not in the corpus."
+  },
+  {
+   "q": "How quickly do maintainers respond to a reported vulnerability?",
+   "why_unanswerable": "SECURITY.md gives no response-time commitment."
+  },
+  {
+   "q": "Is the session directory encrypted at rest, and with which cipher?",
+   "why_unanswerable": "Nothing in the files mentions encryption of session files."
+  },
+  {
+   "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+   "why_unanswerable": "Only the stdio server and its single-session deployment model are described, not other transports."
+  },
+  {
+   "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+   "why_unanswerable": "No container or Docker instructions exist."
+  },
+  {
+   "q": "Which model does the project recommend for OpenRouter audits?",
+   "why_unanswerable": "The docs list endpoints and credentials only, with no recommended model."
+  },
+  {
+   "q": "Does the resolver support non-English languages or stopwords?",
+   "why_unanswerable": "Resolution normalisation is described only for English articles and corporate forms; multilingual support is not mentioned."
+  },
+  {
+   "q": "What email address should I send a private vulnerability report to?",
+   "why_unanswerable": "SECURITY.md names GitHub advisories and a request for a private channel, but gives no address."
+  },
+  {
+   "q": "Is Python 3.14 tested in CI?",
+   "why_unanswerable": "CI is described for 3.9 through 3.13 only; 3.14 is not discussed."
+  },
+  {
+   "q": "Does the dashboard have a dark mode palette?",
+   "why_unanswerable": "DASHBOARD_SPEC lists a single light palette; no dark mode is mentioned."
+  },
+  {
+   "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+   "why_unanswerable": "Only local Markdown, text and Python files are described as inputs; no connectors exist."
+  }
+ ]
+}

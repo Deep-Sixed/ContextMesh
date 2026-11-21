@@ -34,6 +34,7 @@ import hashlib
 import json
 import shutil
 import statistics
+import tarfile
 import tempfile
 import time
 import tracemalloc
@@ -103,21 +104,63 @@ def _fingerprint(root: Path, rels: Sequence[str]) -> str:
     return digest.hexdigest()[:16]
 
 
+def extract_archive(archive: Path, dest: Path, sha256: Optional[str] = None) -> Path:
+    """Unpack a frozen corpus archive into ``dest``; regular files only.
+
+    A suite whose questions were frozen against a snapshot names that snapshot
+    rather than the live repository, so editing the docs cannot move the
+    corpus under its answers. The archive's hash is checked when the suite
+    gives one, and members that are not plain relative files are refused.
+    """
+    data = archive.read_bytes()
+    if sha256 is not None and hashlib.sha256(data).hexdigest() != sha256:
+        raise ValueError(f"corpus archive {archive} does not match its recorded sha256")
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive, "r:gz") as tar:
+        for member in tar.getmembers():
+            name = member.name
+            parts = Path(name).parts
+            if not member.isfile() or name.startswith("/") or ".." in parts or "\\" in name:
+                raise ValueError(f"corpus archive {archive} has an unsafe member {name!r}")
+            target = dest.joinpath(*parts)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source = tar.extractfile(member)
+            assert source is not None
+            target.write_bytes(source.read())
+    return dest
+
+
 def build_corpus(suite: Dict[str, Any], base: Any = ".") -> Dict[str, Any]:
-    """Copy and build a suite's corpus once; ``evaluate`` can then run on it many times."""
-    root = (Path(base) / suite["corpus"].get("root", ".")).resolve()
-    exclude = list(suite["corpus"].get("exclude", []))
+    """Copy and build a suite's corpus once; ``evaluate`` can then run on it many times.
+
+    The corpus is a folder (``root``, relative to ``base``) or a frozen archive
+    (``archive``). When the suite records a ``fingerprint``, a corpus that does
+    not match it is refused: its answers were written against that text.
+    """
+    spec = suite["corpus"]
+    exclude = list(spec.get("exclude", []))
     # A suite names the file types it covers, so a new default (code files)
     # cannot quietly change what an existing suite measures. Prose only when
     # unsaid, which is what suites meant before code was read.
-    suffixes = list(suite["corpus"].get("suffixes", sorted(PROSE_SUFFIXES)))
+    suffixes = list(spec.get("suffixes", sorted(PROSE_SUFFIXES)))
     with tempfile.TemporaryDirectory() as tmp:
+        if "archive" in spec:
+            root = extract_archive(
+                Path(base) / spec["archive"], Path(tmp) / "archive", spec.get("archive_sha256")
+            )
+        else:
+            root = (Path(base) / spec.get("root", ".")).resolve()
         corpus = Path(tmp) / "corpus"
         rels = _copy_corpus(root, exclude, corpus, suffixes)
+        fingerprint = _fingerprint(corpus, rels)
+        if spec.get("fingerprint") and spec["fingerprint"] != fingerprint:
+            raise ValueError(
+                f"suite {suite['name']!r} was frozen against corpus {spec['fingerprint']}, "
+                f"this corpus is {fingerprint}"
+            )
         started = time.perf_counter()
         built = build_folder(corpus)
         build_seconds = time.perf_counter() - started
-        fingerprint = _fingerprint(corpus, rels)
     return {
         "built": built,
         "files": len(rels),
