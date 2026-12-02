@@ -16,7 +16,7 @@ PR #36 is a release-engineering gate only. It does not authorize tagging or publ
       namespace and console scripts stay `contextmesh` / `contextmesh-mcp`.
 - [ ] `contextmesh-mcp --help` and launcher imports run from the installed wheel.
 - [ ] Installed MCP launcher can create and restore a persistent session across fresh processes.
-- [x] Package/repository metadata points to `Deep-Sixed/Context-Mesh`.
+- [x] Package/repository metadata points to `Deep-Sixed/ContextMesh`.
 - [x] Release notes and security-reporting guidance are present.
 - [ ] Existing full CI and LLM provider contracts pass on the exact PR head.
 - [ ] Final P0/P1-only audit passes on the exact merged release-candidate commit.

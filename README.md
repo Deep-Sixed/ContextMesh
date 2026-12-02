@@ -250,16 +250,13 @@ rather than a second copy of it.
 ```
 $ python -m contextmesh execute
 
+PLAN · tasks, and the ground each one currently stands on
+  …
+
 ROUND 1 · 5 executed, 0 cached
   layer 1: schema, hashing, tokens
   layer 2: routes
   layer 3: rate_limit
-
-THE GROUND MOVED · discovered by an auditor, not announced
-  hashing: argon2-cffi has an open advisory — CVE-2026-9999: memory-hard
-           parameters silently downgraded
-  rejected: argon2-cffi has no open advisory
-  blast radius 8, preserved 15
 
 ROUND 3 · 3 executed, 2 cached
   layer 1: hashing
@@ -267,7 +264,19 @@ ROUND 3 · 3 executed, 2 cached
   layer 3: rate_limit
   cached  schema — untouched, previous result stands
   cached  tokens — untouched, previous result stands
+
+THE GROUND MOVED · discovered by an auditor, not announced
+  hashing: argon2-cffi has an open advisory — CVE-2026-9999: memory-hard
+           parameters silently downgraded
+  rejected: argon2-cffi has no open advisory
+  blast radius 8, preserved 15
+  …
 ```
+
+The report prints the rounds first and then explains them: round 1 ran
+everything, round 2 was the recheck that found the advisory and executed
+nothing, and round 3 re-ran only what the rejection felled. It continues with
+the artefacts, the assumption lineage, the ledger and the receipt.
 
 Three properties are worth being precise about, because they are the ones a
 demo can fake:
@@ -601,8 +610,9 @@ has not run, and many for one that has, so neither count is an invariant. Nor is
 there an event-shape matrix: which events carry which ids is not universal, so
 only the ids that are *present* are required to resolve.
 
-**The manifest commits to a history, not a filename.** 7B showed a whole chain
-can be rewritten and still verify, so `"ledger": "runledger-000003.json"` on its
+**The manifest commits to a history, not a filename.** As *A restored ledger
+has to be the ledger* above showed, a whole chain can be rewritten and still
+verify, so `"ledger": "runledger-000003.json"` on its
 own commits to nothing — swap the file for another internally perfect ledger and
 the session loads a different history under the same generation. The manifest
 records `ledger_head` and restores with `expect_head=`:
@@ -660,13 +670,28 @@ The states a long-running graph drifts into, none of which are errors:
 
 ```
 $ python -m contextmesh health
-     untyped_edges               0  edges stored without a type from GRAPH.md
-   ! unresolved_entities       301  near-miss mentions dropped at RESOLVE
-   ! missing_relationships      10  resolved entities no claim ever mentions
-   ! open_contradictions         4  claims contradicted with no decision on top
-   ! dead_ends                   9  entity_unresolved=3; wrong_node_type=4; pruned_too_early=2
-     invalidated_nodes           3  work invalidated by a rejected assumption, kept for audit
+   untyped_edges (0)
+   edges stored without a type from GRAPH.md
+   remedy: none needed; add_edge has no untyped code path
+
+ ! unresolved_entities (301)
+   near-miss mentions dropped at RESOLVE (965 unresolved in total, most of which are not entities at all)
+   remedy: extend the alias table or lower the resolver threshold
+     · 'An HNSW' — best candidate 'HNSW index' scored 0.50 < 0.62
+     …
+
+ ! missing_relationships (10)
+   resolved entities no claim ever mentions
+ ! open_contradictions (4)
+   claims contradicted by another claim with no decision on top
+ ! dead_ends (9)
+   entity_unresolved=3; wrong_node_type=4; pruned_too_early=2
+   invalidated_nodes (3)
+   work invalidated by a rejected assumption, kept for audit
 ```
+
+Each signal is printed with a remedy and up to five examples; most are cut
+from the excerpt above.
 
 `unresolved_entities` counts *near misses* — something in the graph nearly
 matched. The extractor offers the resolver every phrase in every sentence, and
@@ -782,9 +807,15 @@ session/
   session-000003.json    contextmesh.session  v2  — the immutable commit manifest
   session.json           latest-manifest pointer for humans and older tooling
   session.lock           the writer lock, created once and never deleted
+  session.lock.meta      who holds the lock (pid, host), for the refusal message
   graph-000003.json      contextmesh.graph    v1
   resolver-000003.json   contextmesh.resolver v1
 ```
+
+That is a session with no execution plan, which is what `--demo` writes. A
+session that carries one adds `execution-NNNNNN.json` and
+`runledger-NNNNNN.json` beside these (see *One session, four companions, one
+commit* above); without one, the manifest records them as `null`.
 
 Three formats rather than one because graph snapshot v1 is **closed**. Query
 resolution is not graph state, and folding the resolver in would mean reopening
@@ -936,9 +967,12 @@ contextmesh-mcp --session ./session --checkpoint never    # serve it, never writ
 serialisation per question is a real cost, and a silently lost question is a
 worse one. `on-exit` is cheaper and worth nothing if the process is killed
 rather than asked to stop. `never` is the honest choice for a directory you were
-handed and do not own. `mesh_ask` is the only tool that triggers a commit —
-which is asserted at the call site rather than inferred, so a sixth tool forces
-a decision about whether it writes.
+handed and do not own. Of the seven read tools, `mesh_ask` is the only one that
+checkpoints, because it is the only one that moves telemetry — which is
+asserted at the call site (`mutates=True`) rather than inferred, so a new read
+tool forces a decision about whether it writes. The four controlled write tools
+(see **MCP** below) do not go through this policy at all: each commits its own
+mutation through `writes.commit_mutation`, and a success means it is durable.
 
 **What a restart still does not restore**, stated plainly because the suite pins
 it: the walker's in-process walk list, and the assumption ledger's event log.
@@ -951,102 +985,15 @@ the *only* one.
 
 ## MCP — controlled writes, narrow authority
 
+An MCP server over the graph, so an agent can query it as memory instead of
+being handed chunks.
+
 ```bash
 pip install 'contextmesh-graph[mcp]'
-contextmesh-mcp --demo               # a graph rebuilt for this process
-contextmesh-mcp --session ./session  # a graph that outlives it
+contextmesh-mcp --demo --rounds 8 --save ./session   # write a session
+contextmesh-mcp --session ./session                  # serve it; it outlives the process
+contextmesh-mcp --demo                               # serve a throwaway graph for this process
 ```
-
-A session that contains a durable execution plan also contains worker and
-auditor *keys*, never callables. The deployment that serves that session must
-therefore bring the `TaskRegistry` that gives those keys meaning. The plain
-console command deliberately has no way to invent or import implementations
-from checkpoint text; embed the launcher and pass the deployment-owned registry:
-
-```python
-from contextmesh.execute import TaskRegistry
-from contextmesh_mcp.server import main as mcp_main
-
-registry = TaskRegistry()
-registry.register_worker("auth.hash.bcrypt.v1", bcrypt_worker)
-registry.register_auditor("auth.hash.audit.v1", advisory_auditor)
-raise SystemExit(mcp_main(["--session", "./session"], registry=registry))
-```
-
-If the session has execution state and no registry is supplied, or a required
-key is absent, startup fails closed before the MCP transport starts. Registry
-selection is deployment configuration; no MCP request, checkpoint field, module
-path, or import string can choose executable code.
-
-An MCP server over the graph, so an agent can query it as memory instead of
-being handed chunks. Seven read tools — `mesh_ask`, `mesh_get_node`,
-`mesh_health`, `mesh_lineage`, `mesh_blast_radius`, `mesh_explain_as_of`,
-`mesh_reconstruct_decision` — plus four controlled structural writes —
-`mesh_submit_evidence`, `mesh_recheck`, `mesh_repair`, `mesh_resume` — and
-`contextmesh://schema`, `health`, `session`, `assumptions`, and templates for
-`node/{id}` and `assumption/{id}`.
-
-The last two answer from the graph *as it stood* rather than as it is. They
-are wrappers and nothing else: every temporal rule lives in
-`contextmesh/temporal.py` and `contextmesh/reconstruct.py`, and
-`tests/test_mcp.py` asserts the tool returns exactly what the engine returns,
-so a rule cannot start living in two places.
-
-```json
-{
-  "mcpServers": {
-    "context-mesh": { "command": "contextmesh-mcp", "args": ["--demo"] }
-  }
-}
-```
-
-**Writes exist now, and they are deliberately narrow — one boundary stays
-permanent regardless.** *No rejection by client fiat* was never a phase to
-grow out of: under GRAPH.md rule 7 an assumption falls only to evidence
-contradicting it, produced by an auditor that looked at the world. None of the
-four write tools lets a caller name an assumption and have it rejected
-directly — `mesh_submit_evidence` stores a raw observation and expresses no
-verdict; `mesh_recheck` asks the registered auditors to interpret current
-state and the client supplies none; `mesh_repair` can select only
-deployment-owned `TaskRegistry` keys already registered — no callable, module
-path or import string crosses MCP; `mesh_resume` delegates to the native
-selective scheduler, rerunning only pending or stale work. Submitting evidence
-and letting ContextMesh decide is the different thing a rejection tool would
-not have been.
-
-Each write commits through `writes.commit_mutation`: the mutation runs against
-a lossless in-memory clone of the session first, and only that clone is made
-live once its manifest has committed — so a failed write never leaves the
-served session half-mutated, and a controlled write refuses an ephemeral
-`--demo` session outright, since there is nothing durable to commit it into.
-
-`mesh_blast_radius` still sits exactly on the rejection line as a pure dry
-run. It answers *what would fall if this assumption were false* — the
-closure, the reason chain for each node, and the preserved complement — and
-changes nothing.
-
-**The read boundary is not "the graph is unchanged".** Asking a question through
-one of the seven read tools moves walk telemetry — `node.walks`,
-`edge.traversals` — and PRUNE later drops what nothing walked, so a walk is a
-write by design. The invariant tested instead is that no *read* changes graph
-structure, ontology state, assumptions, supersession or invalidation, while
-telemetry is free to move; that is a narrower guarantee than the four
-structural write tools make, which commit exactly the mutation their name
-describes and nothing else. `tests/test_mcp.py` asserts both halves
-separately.
-
-**It can now serve a saved session**, and it makes you say which:
-
-```bash
-contextmesh-mcp --demo --rounds 8 --save ./session   # write one
-contextmesh-mcp --session ./session                  # serve it
-```
-
-`--demo` used to be what you got by saying nothing. It has to be said now,
-because the alternative is no longer *nothing* but a real session on disk, and
-silently serving a throwaway graph when someone meant to serve theirs is the one
-failure the format exists to prevent. `contextmesh://session` reports which it
-is and whether anything a client reads outlives the server.
 
 ```json
 {
@@ -1059,20 +1006,112 @@ is and whether anything a client reads outlives the server.
 }
 ```
 
-What a client does to a served session now survives it — see **Checkpoints**
-above, and that now includes execution state: a session's execution plan and
-run ledger persist in their own versioned format, `contextmesh.execution` v1,
-alongside the graph and resolver. What is still narrow is *how* a client can
-change belief: `mesh_submit_evidence` is the one write that adds a node, and
-it is deliberately confined to a raw evidence observation backed by a source —
-nothing crosses MCP that names an edge, an assumption verdict, or a rejection
-target directly. Structure and belief still change only through the engine
-interpreting what was submitted, never through a client-supplied verdict.
+You have to say which graph to serve: `--demo`, `--folder DIR` or
+`--session DIR`. Serving the demo graph by default would mean that someone
+who meant to serve their own session could get a throwaway graph without
+noticing. That is the one failure the session format exists to prevent.
+`contextmesh://session` reports which kind is being served and whether
+anything a client reads outlives the server.
 
-The core stays untouched by all of this: `contextmesh` remains Python 3.9+ with
-zero dependencies, the MCP SDK arrives only through the `[mcp]` extra, and
-`contextmesh_mcp.server` is the only module that imports it — which is why the
-safety tests above run on the whole 3.9–3.13 matrix with nothing installed.
+### Tools and resources
+
+| Kind | Name | What it does |
+|---|---|---|
+| Read | `mesh_ask` | Walk the graph to answer a question (moves walk telemetry; see below) |
+| Read | `mesh_get_node` | One node with its typed edges, including edges into invalidated work |
+| Read | `mesh_health` | The graph health signals |
+| Read | `mesh_lineage` | What the graph used to believe about an assumption, oldest first, following `supersedes` |
+| Read | `mesh_blast_radius` | Dry run: what would fall if this assumption were false, with the reason chain for each node and the preserved complement. Changes nothing |
+| Read | `mesh_explain_as_of` | Answer from the graph as it stood on a date |
+| Read | `mesh_reconstruct_decision` | Why a decision was made as of a date, and what happened to its reasons afterwards |
+| Write | `mesh_submit_evidence` | Store a raw observation, backed by a source; expresses no verdict |
+| Write | `mesh_recheck` | Ask the registered auditors to interpret current state; the client supplies none |
+| Write | `mesh_repair` | Re-ground a task on a replacement, choosing only already-registered `TaskRegistry` keys |
+| Write | `mesh_resume` | Run the native selective scheduler: only pending or stale work reruns |
+
+Resources: `contextmesh://schema`, `contextmesh://health`,
+`contextmesh://session`, `contextmesh://assumptions`, and the templates
+`contextmesh://node/{node_id}` and `contextmesh://assumption/{assumption_id}`.
+
+`mesh_explain_as_of` and `mesh_reconstruct_decision` only wrap the engine.
+Every temporal rule lives in `contextmesh/temporal.py` and
+`contextmesh/reconstruct.py`, and `tests/test_mcp.py` asserts that each tool
+returns exactly what the engine returns, so a rule cannot end up implemented
+in two places.
+
+### No rejection by client fiat
+
+Under GRAPH.md rule 7, an assumption falls only to evidence that contradicts
+it, produced by an auditor that looked at the world. That boundary is
+permanent, not a limitation of an early version. None of the four write tools
+lets a caller name an assumption and have it rejected. The client can submit
+evidence and ask for a recheck, and ContextMesh decides. Nothing that crosses
+MCP names an edge, an assumption verdict or a rejection target, and
+`mesh_submit_evidence` is the only write that adds a node.
+
+Each write commits through `writes.commit_mutation`. The mutation runs against
+a lossless in-memory clone of the session first, and that clone goes live only
+once its manifest has committed. A failed write therefore never leaves the
+served session half-mutated. A controlled write refuses an ephemeral `--demo`
+or `--folder` session outright, since there is nothing durable to commit it
+into, and so does a session served with `--checkpoint never`.
+
+**The read boundary is not "the graph is unchanged".** Asking a question moves
+walk telemetry (`node.walks`, `edge.traversals`), and PRUNE later drops what
+nothing walked, so a walk is a write by design. The tested invariant is that
+no *read* changes graph structure, ontology state, assumptions, supersession
+or invalidation, while telemetry is free to move. That is a narrower guarantee
+than the write tools make: each commits exactly the mutation its name
+describes and nothing else. `tests/test_mcp.py` asserts both halves
+separately.
+
+What a client does to a served session survives the server, including
+execution state (see **Checkpoints** above, and *One session, four
+companions, one commit*).
+
+### Sessions with an execution plan need a registry
+
+A session that holds a durable execution plan holds worker and auditor
+*keys*, never callables. The deployment that serves it must bring the
+`TaskRegistry` that gives those keys meaning. The plain console command
+deliberately has no way to invent or import implementations from checkpoint
+text, so embed the launcher and pass the deployment-owned registry:
+
+```python
+from contextmesh.execute import TaskRegistry
+from contextmesh_mcp.server import main as mcp_main
+
+registry = TaskRegistry()
+registry.register_worker("auth.hash.bcrypt.v1", bcrypt_worker)
+registry.register_auditor("auth.hash.audit.v1", advisory_auditor)
+raise SystemExit(mcp_main(["--session", "./session"], registry=registry))
+```
+
+If the session has execution state and no registry is supplied, or a required
+key is absent, startup fails closed before the MCP transport starts. Choosing
+the registry is deployment configuration: no MCP request, checkpoint field,
+module path or import string can choose executable code.
+
+### The core stays dependency-free
+
+`contextmesh` remains Python 3.9+ with zero dependencies. The MCP SDK arrives
+only through the `[mcp]` extra (Python 3.10+), and `contextmesh_mcp.server` is
+the only module that imports it. That is why the safety tests above run on the
+whole 3.9–3.13 matrix with nothing installed.
+
+## Model output is data, not authority
+
+`contextmesh/llm.py` adapts four providers (`openai`, `gemini`, `anthropic`,
+`openrouter`) for structured output, using only `urllib`, so the core keeps
+zero dependencies. It sits below execution authority. A worker may use
+validated structured output as its result. A model used for auditing returns
+only an `AuditProposal`, never a `Verdict`. Deployment-owned auditor code
+decides whether a proposal justifies `ctx.ok`, `ctx.fail` or an evidence-bound
+`ctx.disproved`, and a proposed disproof must name evidence already in the
+graph. There is no provider auto-detection and no fallback from a live
+provider to simulation. Requests and responses are size-bounded, and
+redirects are refused. [`docs/PR9_NATIVE_LLM_PROVIDERS.md`](docs/PR9_NATIVE_LLM_PROVIDERS.md)
+has the design.
 
 ## Layout
 
@@ -1085,16 +1124,24 @@ contextmesh/
   resolve.py                 entity resolution — one id per real-world thing,
                              and the alias table it learns and reloads
   pipeline.py                CHUNK → EXTRACT → RESOLVE → LINK → EMBED → PRUNE
+  embed.py                   a deterministic, dependency-free embedding
+  ingest.py                  build a graph from a folder of your own files
+  refresh.py                 re-extract only what changed in that folder, and
+                             retire what a file stopped saying
   traverse.py                walks, evidence paths, the four dead-end reasons
   assumptions.py             versioned assumptions, blast radius, rejection
+  evidence.py  recheck.py    evidence intake and auditor rechecks for
+                             controlled writes
   execute.py                 re-runs exactly the closure an invalidation felled
   decisions.py               append-only decision history
   temporal.py                source time vs processing time, and the graph as
                              it stood on a given date
   reconstruct.py             answering from that past graph, and walking back
                              from a decision to the reasons it stood on
+  llm.py                     provider adapters; model output is a proposal
   health.py                  the signals that make a graph quietly useless
-  metrics.py                 the dashboard payload
+  metrics.py  telemetry.py   the dashboard payload, and read-only projections
+  bench.py                   graph walk vs BM25 vs reading everything
   corpus.py  demo.py  cli.py the worked example
 contextmesh_mcp/             MCP server: seven read tools, four controlled
                              structural writes (optional extra, 3.10+)
@@ -1106,10 +1153,13 @@ contextmesh_mcp/             MCP server: seven read tools, four controlled
                              lossless session clone, no SDK import
   __main__.py                write or inspect a session without the SDK
   server.py                  the only file that needs the SDK
+bench/                       labelled question suites for `contextmesh bench`
 dashboard/                   the rebuilt dashboard
-docs/                        the capture spec and the architecture notes
+docs/                        architecture, benchmarks, design records, and the
+                             dashboard capture spec
 examples/                    the original standalone control-layer sketch
-tests/                       805 tests over the invariants above
+ops/                         leak check and live LLM acceptance script
+tests/                       1,100+ tests over the invariants above
 ```
 
 ## Staying publishable
@@ -1135,9 +1185,12 @@ case. An address that is not listed and not a no-reply still fails.
 
 ContextMesh complements retrieval and agent memory rather than replacing them.
 Retrieval supplies the source material; memory supplies history; ContextMesh
-supplies the typed relations and the provenance that make an answer auditable —
-and, on this corpus, does it for about 0.7% of the tokens flat top-k would
-spend, because it sends the nodes on the path instead of the top forty chunks.
+supplies the typed relations and the provenance that make an answer auditable.
+It is not a cheaper retriever. On this repository's documentation, the walk
+gets about as many questions right as one BM25 result, at about twice the tokens
+(see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)). What it adds is the path:
+every answer comes with the typed chain that justifies it, and a way to see
+what falls when a ground gives way.
 
 > The graph should remember not only what is connected, but why it is connected.
 
