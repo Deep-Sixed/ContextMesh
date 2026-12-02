@@ -1,7 +1,17 @@
 # Architecture
 
-Nine modules, each one idea. This is the reasoning behind them — the code is the
-reference, this is why it looks the way it does.
+The reasoning behind the core engine: the ontology, the graph, resolution, the
+pipeline, the walker, invalidation and re-execution. The code is the
+reference; this is why it looks the way it does.
+
+Other parts of the system are documented elsewhere:
+
+- folder ingest, sessions, checkpoints and the MCP server: the
+  [README](../README.md);
+- incremental folder refresh: [`PHASE2_INCREMENTAL_REBUILDS.md`](PHASE2_INCREMENTAL_REBUILDS.md);
+- controlled MCP writes: [`PR8_CONTROLLED_WRITES.md`](PR8_CONTROLLED_WRITES.md);
+- LLM provider adapters: [`PR9_NATIVE_LLM_PROVIDERS.md`](PR9_NATIVE_LLM_PROVIDERS.md);
+- measured accuracy and token cost: [`BENCHMARKS.md`](BENCHMARKS.md).
 
 ## The ontology is loaded, not written down twice
 
@@ -163,14 +173,17 @@ still answers "what did we used to believe, and why did we stop".
 
 ## Token accounting
 
-`tokens ≈ words × 1.3`. A walk carries the nodes on its path and nothing else. A
-flat top-k answer carries `k` chunks plus 160 tokens of window each — and it
-carries the same budget whatever the question, which is its whole problem. The
-sample is keyed on a stable hash of the question so an export is reproducible.
+Each node's text costs `words × 1.3 + 8` tokens (`Walker._text_tokens`). A walk
+carries the nodes on its path and nothing else. The "flat" figure the CLI
+prints beside it is 40 claims sampled by a stable hash of the question, plus
+160 tokens of window each. It is the same budget whatever the question, and
+nothing checks whether those claims hold the answer.
 
-On the shipped corpus that is roughly 60 tokens against 7,300. The ratio is
-large partly because these claims are single sentences; a corpus of long
-documents would narrow it.
+On the shipped corpus that is roughly 60 tokens against 7,300, but the 7,300
+is a fixed budget, not a measured alternative. Against a real retriever the
+advantage disappears: on this repository's docs, BM25 top-1 gets about as
+many questions right as the walk for about half the tokens. See
+[`BENCHMARKS.md`](BENCHMARKS.md).
 
 ## What the dashboard is allowed to invent
 

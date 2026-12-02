@@ -20,7 +20,7 @@ two things: **was the answer right**, and **what did it cost**.
 
 ## Method
 
-**Corpus.** This repository's own Markdown: 12 files, 805 claims. It is real
+**Corpus.** This repository's own Markdown: 12 files, 835 claims. It is real
 documentation written to explain the project, not text written for the test.
 `docs/BENCHMARKS.md` itself is excluded, because it quotes the questions.
 Every result records a fingerprint of the exact files it ran on.
@@ -53,39 +53,48 @@ with a fresh walker per question and with the questions reversed.
 
 ## Results
 
-Corpus `92c57aeb78f8236b`: 12 files, 805 claims, 27,147 tokens. 32 answerable
-questions, 29 covered, 8 out of scope.
+Corpus `08c7e618fea20039`: 12 files, 835 claims, 27,683 tokens. 32 answerable
+questions, 30 covered, 8 out of scope.
 
 | Method | Correct | Of covered | Mean tokens / question | Out-of-scope refused |
 |---|---|---|---|---|
-| Graph walk | 17/32 (53%) | 17/29 (59%) | 60 | 5/8 |
-| BM25 top-1 | 17/32 (53%) | 17/29 (59%) | 26 | 3/8 |
-| BM25 top-3 | 22/32 (69%) | 22/29 (76%) | 91 | 3/8 |
-| BM25 top-5 | 22/32 (69%) | 22/29 (76%) | 151 | 3/8 |
-| Read everything | 29/32 (91%) | 29/29 (100%) | 27,147 | 0/8 |
+| Graph walk | 16/32 (50%) | 16/30 (53%) | 56 | 5/8 |
+| BM25 top-1 | 17/32 (53%) | 17/30 (57%) | 28 | 3/8 |
+| BM25 top-3 | 21/32 (66%) | 21/30 (70%) | 88 | 3/8 |
+| BM25 top-5 | 23/32 (72%) | 23/30 (77%) | 147 | 3/8 |
+| Read everything | 30/32 (94%) | 30/30 (100%) | 27,683 | 0/8 |
 
-The README's "flat" figure averaged about 7,840 tokens on the same questions.
+The README's "flat" figure averaged about 7,720 tokens on the same questions.
+
+The previous run of this suite (corpus `92c57aeb78f8236b`, 805 claims) had
+the walk and BM25 top-1 tied at 17, with 29 questions covered. A
+documentation review then changed the corpus: it added a sentence giving the
+token formula with a verb, which made one more question answerable, and it
+rewrote prose near two answers, which moved the rankings. The walk lost
+"Is the RunLedger cryptographically authenticated?" to a neighbouring
+sentence in the same file. That swing of one question either way is the
+noise level of a 32-question suite.
 
 ## What it says
 
 - **Against a real retriever, the token advantage is gone.** The walk spends
-  about 60 tokens per question; BM25 top-1 spends 26 for the same number of
-  correct answers. BM25 top-3 gets 5 more questions right for 91 tokens.
+  about 56 tokens per question; BM25 top-1 spends 28 and gets one more right.
+  BM25 top-3 gets 5 more questions right than the walk, for 88 tokens.
   "Roughly 120× fewer tokens" was a comparison with padding, not with search.
-- **Accuracy is the same as one keyword search.** The walk and BM25 top-1
-  each get 17 right, but not the same 17. The walk alone answered "Which edges
-  carry invalidation backwards?"; BM25 alone answered "What is an assumption
-  rejected by?".
+- **Accuracy is about the same as one keyword search.** The walk gets 16
+  right and BM25 top-1 gets 17, and they are not nested. The walk alone
+  answered "Which edges carry invalidation backwards?"; BM25 alone answered
+  "What is an assumption rejected by?" and "Is the RunLedger cryptographically
+  authenticated?".
 - **The walk refuses better, but not reliably.** It refused 5 of the 8
   out-of-scope questions, where BM25 refused 3. It answered three it should
-  have refused, and it never refused an in-scope question, even the 12 covered
+  have refused, and it never refused an in-scope question, even the 14 covered
   ones it got wrong. A wrong answer comes back looking like a right one, with
   a path.
-- **Reading everything is the only way to reach the ceiling,** at about 450
+- **Reading everything is the only way to reach the ceiling,** at about 490
   times the walk's cost.
-- **The extractor loses answers before retrieval starts.** 3 of 32 questions
+- **The extractor loses answers before retrieval starts.** 2 of 32 questions
   have no correct claim at all:
-  - "`tokens ≈ words × 1.3`" has no verb;
   - "`supersedes` never deletes." is under four words;
   - "It never becomes an import, a callable…" uses a verb, *becomes*, that
     isn't on the extractor's list of assertive verbs.
@@ -99,7 +108,7 @@ It scores only whether the right sentence comes back, and at what token cost.
 
 `python -m contextmesh bench --suite bench/contextmesh-code.json` asks 18
 questions answered by the docstrings and comments of `contextmesh/`, plus 6
-out-of-scope ones. Corpus `843be1ee936a360c`: 25 files, 980 claims.
+out-of-scope ones. Corpus `6ba761c47b04ae7d`: 25 files, 980 claims.
 
 | Method | Correct | Mean tokens / question | Out-of-scope refused |
 |---|---|---|---|
@@ -107,7 +116,7 @@ out-of-scope ones. Corpus `843be1ee936a360c`: 25 files, 980 claims.
 | BM25 top-1 | 12/18 (67%) | 31 | 2/6 |
 | BM25 top-3 | 15/18 (83%) | 96 | 2/6 |
 | BM25 top-5 | 15/18 (83%) | 158 | 2/6 |
-| Read everything | 18/18 (100%) | 33,134 | 0/6 |
+| Read everything | 18/18 (100%) | 33,138 | 0/6 |
 
 The walk beats one keyword result by one question, trails three, and refuses
 every out-of-scope question. BM25 refuses two.
@@ -157,9 +166,9 @@ repo's Markdown does.
 ## Directions the results point to
 
 1. **Use lexical search to seed the walk.** BM25 top-1 matches the walk's
-   accuracy at under half its cost, and they get different questions right.
+   accuracy at half its cost, and they get different questions right.
 2. **Teach the walk to refuse in-scope questions it can't answer.** For
    example, refuse below a relevance score. Right now it never does.
-3. **Widen the extractor's verb test.** Three of 32 answers never became
+3. **Widen the extractor's verb test.** Two of 32 answers never became
    claims.
 4. **Add independently labelled suites,** including a user's own notes folder.
