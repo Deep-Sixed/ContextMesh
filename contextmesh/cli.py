@@ -6,7 +6,7 @@
     python -m contextmesh export        # write the dashboard's data
     python -m contextmesh invalidate    # break an assumption, show the fallout
     python -m contextmesh execute       # break one, then re-run only what fell
-    python -m contextmesh ingest DIR    # build from your own Markdown/text files
+    python -m contextmesh ingest DIR    # build from your own Markdown, text and Python files
     python -m contextmesh ask --folder DIR "..."   # ask your files, not the demo
 """
 
@@ -453,7 +453,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sub.add_parser("demo", help="build, walk, break an assumption, report").set_defaults(
         func=cmd_demo
     )
-    folder_help = "build from Markdown/text files under DIR instead of the demo"
+    folder_help = "build from Markdown, text and Python files under DIR instead of the demo"
     cap_help = (
         "most text to read from --folder, in MB (default 4); each MB costs "
         "roughly 350 MB of memory and 15 seconds to build"

@@ -34,7 +34,7 @@ a 1.0 stability claim.
 - Selective assumption invalidation, execution-plan persistence, repair/resume, and append-only run history.
 - MCP read tools plus narrow controlled writes backed by deployment-owned registries.
 - Native structured-output adapters with bounded request/response sizes and redirect refusal.
-- Windows, Linux, and macOS CI coverage, including cross-process persistence contracts.
+- Linux and Windows CI coverage, including cross-process persistence contracts.
 
 ## Release boundary
 
