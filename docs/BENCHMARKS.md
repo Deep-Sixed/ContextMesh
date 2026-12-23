@@ -331,7 +331,7 @@ lowered it to 10.
   only reports a wrong output do to the plan?" returned "What an auditor is
   handed: the output, and the assumption it must hold under."
 - **The gain is in what gets accepted, not in the order.** Hit@1 is 11 or 12 in
-  every configuration. Embeddings let through answers the word threshold threw
+  all five configurations. Embeddings let through answers the word threshold threw
   away; they did not rank them better.
 - **Better accuracy than #52's hybrid is not shown.** That hybrid got 13 right
   with 16 confident errors; BM25 + semantic got 12 right with 10. It is more
@@ -351,7 +351,7 @@ does not test those features, or a graph built differently.
 ### How far to trust it
 
 - **40 questions is few.** A graph effect of one or two questions could be
-  missed. The dozen or so ways the graph was tried all point the same way.
+  missed. None of the five graph variants run here gained a single answer.
 - **The refusal step can hide reordering.** Few claims pass it, so changing
   their order rarely changes the answer. Hit@k is measured before refusal for
   that reason, and shows no gain either.
