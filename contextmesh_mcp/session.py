@@ -1294,7 +1294,7 @@ def add_source_arguments(parser: Any) -> Any:
         "--folder",
         metavar="DIR",
         help=(
-            "build from your own Markdown/text files under DIR "
+            "build from your own Markdown, text and Python files under DIR "
             "(not persistent; add --save to keep it)"
         ),
     )
