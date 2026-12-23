@@ -108,7 +108,7 @@ It scores only whether the right sentence comes back, and at what token cost.
 
 `python -m contextmesh bench --suite bench/contextmesh-code.json` asks 18
 questions answered by the docstrings and comments of `contextmesh/`, plus 6
-out-of-scope ones. Corpus `6ba761c47b04ae7d`: 25 files, 980 claims.
+out-of-scope ones. Corpus `f3fa7bf35d839675`: 25 files, 990 claims.
 
 | Method | Correct | Mean tokens / question | Out-of-scope refused |
 |---|---|---|---|
@@ -116,7 +116,7 @@ out-of-scope ones. Corpus `6ba761c47b04ae7d`: 25 files, 980 claims.
 | BM25 top-1 | 12/18 (67%) | 31 | 2/6 |
 | BM25 top-3 | 15/18 (83%) | 96 | 2/6 |
 | BM25 top-5 | 15/18 (83%) | 158 | 2/6 |
-| Read everything | 18/18 (100%) | 33,138 | 0/6 |
+| Read everything | 18/18 (100%) | 33,482 | 0/6 |
 
 The walk beats one keyword result by one question, trails three, and refuses
 every out-of-scope question. BM25 refuses two.
