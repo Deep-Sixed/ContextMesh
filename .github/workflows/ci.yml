@@ -16,7 +16,7 @@ concurrency:
 jobs:
   test:
     name: tests · python ${{ matrix.python }}
-    # ubuntu-latest (26.04) has no CPython 3.9; 24.04 still does.
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
     runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
@@ -230,6 +230,7 @@ jobs:
 
   session:
     name: session · survives a restart
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -966,6 +967,7 @@ jobs:
 
   registry:
     name: registry · durable bindings
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -1159,6 +1161,7 @@ jobs:
 
   ledger:
     name: ledger · restore and continuity
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -1354,6 +1357,7 @@ jobs:
 
   execution:
     name: execution · restore and reschedule
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

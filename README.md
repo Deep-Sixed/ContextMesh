@@ -58,6 +58,13 @@ That path is the justification. There is no second pass that reconstructs a
 rationale after the fact — the walk *is* the reasoning, and it is stored, so the
 same question does not get re-guessed next time.
 
+The "7,307 flat" in that output is not a measured alternative. It is a fixed
+budget: 40 claims sampled by a hash of the question, plus 160 tokens of window
+each, and it is never checked for the answer. For measured accuracy and token
+cost against a real retriever (BM25 over the same sentences) on labelled
+questions, see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md), or run
+`python -m contextmesh bench`.
+
 When the graph cannot answer, it says which of exactly four things went wrong
 rather than returning its best guess:
 
@@ -66,6 +73,105 @@ Q: What is the refund policy for annual plans?
 A: dead end — entity_unresolved
    no mention resolved to a canonical entity: 'refund', 'policy', 'annual', 'plans'
 ```
+
+## Your own files
+
+Everything above runs on a small bundled corpus. To build from a folder of
+your own Markdown and text files instead:
+
+```bash
+python -m contextmesh ingest ~/notes                       # build it, report what went in
+python -m contextmesh ask --folder ~/notes "Why did we drop the old cache?"
+python -m contextmesh_mcp --folder ~/notes --save ./notes-session   # keep it
+python -m contextmesh_mcp --session ./notes-session                 # serve it over MCP
+
+# later, after editing the notes: apply only what changed, as the next generation
+python -m contextmesh_mcp --session ./notes-session --refresh ~/notes --dry-run
+python -m contextmesh_mcp --session ./notes-session --refresh ~/notes
+```
+
+A refresh re-reads the folder and re-extracts only files whose content hash
+changed. Sentences a file still says keep their claims, and whatever was built
+on them. A sentence a file stopped saying (or every claim of a deleted file) is
+retired by evidence naming the old and new file versions. Only what stood on it
+falls, and the report lists it with the chain explaining why. Nothing is
+deleted, and as-of queries still see the text of their time. A deleted file
+cannot date itself, so give `--as-of YYYY-MM-DD` or its retirement is recorded
+as undated. A file that is skipped this time (over a size limit, unreadable) is
+left as it was, never treated as deleted.
+
+```
+Q: Why does an assumption only fall to evidence?
+A: An assumption is only ever rejected by evidence that contradicts it.
+   [GRAPH.md:256 · medium confidence · unverified]
+```
+
+What it does, and deliberately does not do:
+
+- **Every claim is a verbatim sentence from a file, with its location.**
+  Markup is blanked out in place, so a claim's provenance span is an exact
+  character offset into the file's decoded text, with newlines normalised to
+  `\n`. For a UTF-8 file with `\n` line endings, that is the file itself.
+  Each source records its `encoding` and original `newlines`. Claims also
+  carry `path`, `line_start`, `line_end` and `location`
+  (`docs/a.md:12-13`), which match the file whatever its encoding.
+- **Nothing extracted is marked as verified.** Each claim carries
+  `verified: false` and a `confidence` of `high` (a whole sentence from a
+  paragraph), `medium` (a list item, or a line with no closing punctuation) or
+  `low` (a heading, or a run-on over 60 words). Confidence grades how cleanly
+  the text was lifted, not whether the author was right.
+- **Entities come from the files.** A name is an entity if the author marked
+  it up (a heading, a `code span`, link text) and it appears in prose, or if
+  it is a capitalised phrase that appears in at least two files. Entity nodes
+  carry their own `confidence` for how they were found.
+- **Dates say what they rest on.** A source's `retrieved_at` (the date
+  as-of queries use) is the file's modification date. It is labelled
+  `source_time_basis: "file-modified"`, with the full `modified_at` beside
+  it, because a modification time shows when the content existed in this
+  form, not when it was written or verified. When the build ran is reported
+  as `ingested_at` but kept out of the graph, so rebuilding the same files
+  gives the same graph.
+- **Every claim rests on its file still saying it.** Each claim has its own
+  assumption, `"docs/a.md@3f9c… says: …"`, and a source is one *version* of a
+  file, named by its content hash. The same sentence in two files is two
+  claims. This is the groundwork for refreshing a saved session when files
+  change: a sentence a file stops saying can then be retired selectively,
+  through the same evidence-and-assumption mechanism as everything else (see
+  [`docs/PHASE2_INCREMENTAL_REBUILDS.md`](docs/PHASE2_INCREMENTAL_REBUILDS.md)).
+- **No relations are invented.** `contradicts`, `supersedes`, `supports`,
+  `depends_on` and `cites` edges are interpretations, so folder ingest writes
+  none. Files connect through the entities they share.
+- **Reads only what you pointed it at.** Symlinks are not followed, hidden
+  and vendored directories (`.git`, `node_modules`, …) are skipped, and so
+  are files that are not UTF-8, over 1 MB, or past a 2,000-file limit. Each
+  skipped file is listed with the reason.
+- **Reads at most 4 MB of text per build.** The whole graph lives in memory,
+  and each MB of Markdown costs roughly 350 MB of RAM and 15 seconds to build.
+  Files are admitted in path order while they fit; the rest are listed as
+  skipped. Raise the cap with `--max-total-mb` (on `ingest`, `ask`, `health`
+  and `contextmesh_mcp`), or point it at a narrower folder.
+
+Markdown (`.md`, `.markdown`, `.mdx`), plain text (`.txt`, `.rst`) and Python
+(`.py`) are read, as UTF-8, or as UTF-16 when the file starts with a
+byte-order mark (as Notepad and PowerShell write it). UTF-16 without a
+byte-order mark is skipped with a reason rather than guessed at. PDFs and
+images are not read yet.
+
+**Python files contribute their prose, not their code.** Docstring paragraphs
+and comment runs become claims, located like any other, and each records the
+definition it documents or sits in (`symbol: "Pipeline.build"`). Docstring
+sentences are graded like paragraphs; comments are graded no higher than
+`medium`, because comments drift from the code they describe. Code itself is
+never a claim: examples, doctests, `::` blocks, commented-out code, pragmas
+(`# noqa`, `# type:`…) and shebangs are left out. Names that are distinctive as
+written count as marked-up names: qualified names (`Walker.ask`), snake_case
+or capitalised definitions (`build_folder`, `ShardStore`), the module's dotted
+path, and names imported from the project itself. So `ShardStore` becomes an
+entity wherever prose mentions it. Plain lowercase words (`read`, `build`) and
+standard-library imports (`json`, `Path`) don't, because as entities they would
+match every prose use of the word. A file that is not valid Python is skipped
+with the line it failed on. The parser is the standard library's `ast` and
+`tokenize`, so there are still no dependencies.
 
 ## The ontology is a file
 

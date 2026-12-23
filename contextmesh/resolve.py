@@ -11,6 +11,7 @@ import json
 import re
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Set, Tuple
 
@@ -43,6 +44,9 @@ def _is_distinctive(token: str) -> bool:
     return len(token) >= 7 and token not in _GENERIC
 
 
+# Pure functions of their argument, called on the same strings many times per
+# resolve; a real folder can mean millions of calls without the cache.
+@lru_cache(maxsize=65536)
 def normalise(text: str) -> str:
     """Casefold, strip punctuation, drop articles and corporate noise."""
     lowered = _NOISE.sub(" ", text.lower())
@@ -51,9 +55,27 @@ def normalise(text: str) -> str:
     return " ".join(parts)
 
 
+@lru_cache(maxsize=65536)
 def acronym(text: str) -> str:
     parts = normalise(text).split()
     return "".join(p[0] for p in parts) if len(parts) > 1 else ""
+
+
+@lru_cache(maxsize=65536)
+def block_keys(name: str) -> Tuple[str, ...]:
+    """The blocks a name is filed under; a mention is only ever compared with
+    entities sharing one. Pure, so cached like ``normalise``."""
+    norm = normalise(name)
+    if not norm:
+        return ()
+    toks = norm.split()
+    keys = {toks[0][:4], toks[-1][:4]}
+    acr = acronym(name)
+    if acr:
+        keys.add(acr[:4])
+    if len(norm) >= 4:
+        keys.add(norm.replace(" ", "")[:4])
+    return tuple(keys)
 
 
 def _token_set(text: str) -> Set[str]:
@@ -233,17 +255,7 @@ class Resolver:
                 self.blocks.setdefault(block, set()).add(entity_id)
 
     def _block_keys(self, name: str) -> Sequence[str]:
-        norm = normalise(name)
-        if not norm:
-            return ()
-        toks = norm.split()
-        keys = {toks[0][:4], toks[-1][:4]}
-        acr = acronym(name)
-        if acr:
-            keys.add(acr[:4])
-        if len(norm) >= 4:
-            keys.add(norm.replace(" ", "")[:4])
-        return tuple(keys)
+        return block_keys(name)
 
     # ── resolution ───────────────────────────────────────────────────────
     def match(self, mention: str) -> Optional[Tuple[str, float, str]]:
