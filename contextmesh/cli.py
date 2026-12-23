@@ -26,7 +26,6 @@ from .execute import demo as execute_demo
 from .health import check
 from .model import AssumptionStatus, NodeType
 
-DEFAULT_EXPORT = Path(__file__).resolve().parent.parent / "dashboard" / "data" / "mesh.json"
 DASHBOARD_HTML = Path(__file__).resolve().parent.parent / "dashboard" / "index.html"
 DEFAULT_SUITE = Path(__file__).resolve().parent.parent / "bench" / "contextmesh-docs.json"
 
@@ -390,15 +389,32 @@ def cmd_execute(args: argparse.Namespace) -> int:
     return 0
 
 
+def _default_export() -> Path:
+    """Where ``export`` writes without ``--out``.
+
+    The dashboard ships in the repository, not in the wheel. In a checkout its
+    data file is the target; installed, the same relative path would be inside
+    ``site-packages``, so the payload goes to the current directory instead.
+    """
+    if DASHBOARD_HTML.is_file():
+        return DASHBOARD_HTML.parent / "data" / "mesh.json"
+    return Path("mesh.json")
+
+
 def cmd_export(args: argparse.Namespace) -> int:
+    if args.inline and not DASHBOARD_HTML.is_file():
+        print("contextmesh: --inline needs dashboard/index.html, which is only in a "
+              "repository checkout; drop --inline to write the JSON alone",
+              file=sys.stderr)
+        return 2
     result = run(rounds=args.rounds)
     payload = result.payload()
-    out = Path(args.out) if args.out else DEFAULT_EXPORT
+    out = Path(args.out) if args.out else _default_export()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size:,} bytes)")
 
-    if args.inline and DASHBOARD_HTML.exists():
+    if args.inline:
         _inline(DASHBOARD_HTML, payload)
         print(f"inlined into {DASHBOARD_HTML}")
     return 0
@@ -495,7 +511,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default=45,
         help="walk rounds; the default fills the dashboard's 1,008-cell grid",
     )
-    export.add_argument("--out", help=f"output path (default: {DEFAULT_EXPORT})")
+    export.add_argument("--out", help=(
+        "output path (default: dashboard/data/mesh.json in a repository checkout, "
+        "otherwise mesh.json in the current directory)"
+    ))
     export.add_argument(
         "--inline",
         action="store_true",
