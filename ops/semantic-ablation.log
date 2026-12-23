@@ -1,0 +1,26 @@
+contextmesh-docs.json: corpus 92c57aeb78f8236b, token cap 90.9 (BM25 top-3)
+contextmesh-code.json: corpus 60d6a62cf60e8405, token cap 93.1 (BM25 top-3)
+
+bm25
+  chosen: {"pool": 10, "coverage": 0.0, "semantic": 0.5, "entity": 0.0, "neighbour": 0.0, "source": 0.0, "min_coverage": 0.5, "min_similarity": 1.01, "max_answers": 2, "margin": 0.5}
+  on dev: {"correct": 27, "refused_out_of_scope": 14, "confident_errors": 6, "objective": 35, "tokens": 2298}
+
+semantic
+  chosen: {"pool": 10, "coverage": 0.0, "semantic": 0.5, "entity": 0.0, "neighbour": 0.0, "source": 0.0, "min_coverage": 1.01, "min_similarity": 0.6, "max_answers": 3, "margin": 0.5}
+  on dev: {"correct": 30, "refused_out_of_scope": 14, "confident_errors": 9, "objective": 35, "tokens": 3052}
+
+bm25+semantic
+  chosen: {"pool": 10, "coverage": 0.0, "semantic": 0.25, "entity": 0.0, "neighbour": 0.0, "source": 0.0, "min_coverage": 0.6, "min_similarity": 0.65, "max_answers": 2, "margin": 0.5}
+  on dev: {"correct": 32, "refused_out_of_scope": 14, "confident_errors": 5, "objective": 41, "tokens": 2319}
+
+bm25+graph
+  chosen: {"pool": 10, "coverage": 0.0, "semantic": 0.5, "entity": 0.0, "neighbour": 0.0, "source": 0.0, "min_coverage": 0.5, "min_similarity": 1.01, "max_answers": 2, "margin": 0.5}
+  on dev: {"correct": 27, "refused_out_of_scope": 14, "confident_errors": 6, "objective": 35, "tokens": 2298}
+  best with graph weight: {"pool": 10, "coverage": 0.0, "semantic": 0.5, "entity": 0.0, "neighbour": 0.0, "source": 0.1, "min_coverage": 0.5, "min_similarity": 1.01, "max_answers": 2, "margin": 0.5}
+  on dev: {"correct": 27, "refused_out_of_scope": 14, "confident_errors": 6, "objective": 35, "tokens": 2298}
+
+bm25+semantic+graph
+  chosen: {"pool": 10, "coverage": 0.0, "semantic": 0.25, "entity": 0.0, "neighbour": 0.0, "source": 0.0, "min_coverage": 0.6, "min_similarity": 0.65, "max_answers": 2, "margin": 0.5}
+  on dev: {"correct": 32, "refused_out_of_scope": 14, "confident_errors": 5, "objective": 41, "tokens": 2319}
+  best with graph weight: {"pool": 10, "coverage": 0.0, "semantic": 0.25, "entity": 0.0, "neighbour": 0.0, "source": 0.1, "min_coverage": 0.6, "min_similarity": 0.65, "max_answers": 2, "margin": 0.5}
+  on dev: {"correct": 32, "refused_out_of_scope": 14, "confident_errors": 5, "objective": 41, "tokens": 2301}

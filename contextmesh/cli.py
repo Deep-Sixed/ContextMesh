@@ -241,6 +241,39 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_semantic(args: argparse.Namespace) -> int:
+    """Report on, or download, the optional embedding model."""
+    from .semantic import (
+        EXTRA_HINT,
+        INSTALL_HINT,
+        MODEL_FILES,
+        SemanticUnavailable,
+        install_model,
+        status,
+    )
+
+    if args.action == "install":
+        size = sum(f.size for f in MODEL_FILES) / 1e6
+        print(f"fetching the pinned model from huggingface.co (up to {size:.0f} MB)")
+        try:
+            report = install_model()
+        except (SemanticUnavailable, OSError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print("fetched: " + (", ".join(report["fetched"]) or "nothing, already installed"))
+    else:
+        report = status()
+    print(f"model:     {report['model']} ({report['license']}, {report['revision'][:12]})")
+    print(f"directory: {report['directory']}")
+    print(f"available: {'yes' if report['available'] else 'no'}")
+    if report["missing_packages"]:
+        print(f"  missing packages: {', '.join(report['missing_packages'])}; {EXTRA_HINT}")
+    if report["missing_files"] or report["corrupt_files"]:
+        bad = report["missing_files"] + report["corrupt_files"]
+        print(f"  missing or altered files: {', '.join(bad)}; {INSTALL_HINT}")
+    return 0
+
+
 def cmd_bench(args: argparse.Namespace) -> int:
     from .bench import load_suite, render
     from .bench import run as run_bench
@@ -474,6 +507,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                        help="benchmark suite JSON (default: this repo's docs suite)")
     bench.add_argument("--json", metavar="FILE", help="also write the full result as JSON")
     bench.set_defaults(func=cmd_bench)
+    semantic = sub.add_parser(
+        "semantic", help="the optional local embedding model: check it, or download it"
+    )
+    semantic.add_argument("action", choices=("status", "install"))
+    semantic.set_defaults(func=cmd_semantic)
     ingest = sub.add_parser("ingest", help="build a graph from your own files and report it")
     ingest.add_argument("folder", metavar="DIR")
     ingest.add_argument("--json", action="store_true", help="machine-readable summary")

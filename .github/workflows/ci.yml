@@ -228,6 +228,25 @@ jobs:
           fi
           grep -q "cannot be read by this build" /tmp/bad.txt
 
+  semantic:
+    name: semantic · optional local model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install with the optional semantic extra
+        run: pip install -e '.[semantic]'
+      - name: Nothing is downloaded until it is asked for
+        run: |
+          python -m contextmesh semantic status | tee /tmp/before.txt
+          grep -q "available: no" /tmp/before.txt
+      - name: Download the pinned model
+        run: python -m contextmesh semantic install
+      - name: It answers offline, and says so when it cannot
+        run: python ops/semantic-acceptance.py
+
   session:
     name: session · survives a restart
     # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
