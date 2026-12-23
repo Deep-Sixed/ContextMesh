@@ -165,7 +165,7 @@ class RepositorySuiteTest(unittest.TestCase):
         for name in ("heldout-docs.json", "heldout-code.json"):
             self.assertFalse(questions(name) & development, name)
 
-    def test_the_independent_suite_is_frozen_and_its_quotes_are_verbatim(self):
+    def test_the_independent_suites_are_frozen_and_their_quotes_are_verbatim(self):
         path = REPO / "bench" / "independent-v1.json"
         data = load_suite(path)
         others = set()
@@ -185,6 +185,18 @@ class RepositorySuiteTest(unittest.TestCase):
                     for phrase in source["key_phrases"]:
                         self.assertIn(phrase, source["quote"])
                     self.assertIn(source["path"], expected["paths"])
+            second = load_suite(REPO / "bench" / "independent-v2.json")
+            self.assertEqual(second["corpus"], data["corpus"])
+            asked = {q["q"] for q in second["answerable"]} | set(second["out_of_scope"])
+            self.assertFalse(asked & (mine | others))
+            for expected in second["answerable"]:
+                for source in expected["sources"]:
+                    for stated in source["alternatives"]:
+                        text = (root / stated["path"]).read_text(encoding="utf-8")
+                        self.assertIn(stated["quote"], text)
+                        self.assertTrue(stated["key_phrases"])
+                        for phrase in stated["key_phrases"]:
+                            self.assertIn(phrase, stated["quote"])
         # The retrievers and the benchmark were kept from the question author.
         names = set()
         with tarfile.open(path.parent / data["corpus"]["archive"]) as tar:

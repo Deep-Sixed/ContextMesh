@@ -272,7 +272,9 @@ class FusionRetriever(HybridRetriever):
             ) / total if total else 0.0
 
     # ── asking ───────────────────────────────────────────────────────────
-    def ask(self, question: str) -> FusionAnswer:
+    def ranked(self, question: str) -> FusionAnswer:
+        """The candidates in order, before any is accepted: ``scored`` is filled and
+        nothing is answered. Refused only when there is no candidate at all."""
         mode, fallback = self.mode, None
         if mode == AUTO:
             mode = COMBINED
@@ -282,14 +284,33 @@ class FusionRetriever(HybridRetriever):
                 mode, fallback = LEXICAL, str(exc)
         params = self.params or default_params(mode)
         candidates = self.candidates(question, mode, params.pool)
-
         answer = FusionAnswer(question, mode=mode, fallback=fallback)
         if not candidates:
             answer.refused = REFUSED_NO_CANDIDATE
             answer.detail = "no live claim shares a content word with the question"
             return answer
-        q_entities = self._question_entities(question)
-        answer.scored = self.score(candidates, q_entities, mode, params)
+        answer.scored = self.score(candidates, self._question_entities(question), mode, params)
+        return answer
+
+    def accept(self, answer: FusionAnswer, claim_ids: Sequence[str]) -> FusionAnswer:
+        """Fill in an answer: the claims, the first one's evidence path, and the cost."""
+        answer.refused, answer.detail = None, ""
+        answer.answer_ids = list(claim_ids)
+        answer.answer_id = answer.answer_ids[0]
+        answer.path = self._path(answer.answer_id, self._question_entities(answer.question))
+        answer.tokens = sum(self.claim_cost(c) for c in answer.answer_ids)
+        return answer
+
+    def ask(self, question: str) -> FusionAnswer:
+        answer = self.ranked(question)
+        if answer.refused:
+            return answer
+        return self.verify(answer)
+
+    def verify(self, answer: FusionAnswer) -> FusionAnswer:
+        """Answer from ranked candidates by their own words and meaning, or refuse."""
+        mode = answer.mode
+        params = self.params or default_params(mode)
         chosen = pick(answer.scored, mode, params)
         if not chosen:
             best = answer.scored[0]
@@ -303,11 +324,7 @@ class FusionRetriever(HybridRetriever):
             answer.refused = REFUSED_UNVERIFIED
             answer.detail = "the best candidate " + " and ".join(measured)
             return answer
-        answer.answer_ids = [c.claim_id for c in chosen]
-        answer.answer_id = answer.answer_ids[0]
-        answer.path = self._path(answer.answer_id, q_entities)
-        answer.tokens = sum(self.claim_cost(c.claim_id) for c in chosen)
-        return answer
+        return self.accept(answer, [c.claim_id for c in chosen])
 
     def claim_cost(self, claim_id: str) -> int:
         """A returned claim and the source it cites, in the walker's token accounting."""

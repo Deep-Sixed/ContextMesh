@@ -89,14 +89,18 @@ def _plain(text: str) -> str:
 
 def matched_sources(item: Item, expected: Dict[str, Any]) -> List[int]:
     """Which of a question's sources this claim states: same file, and a key phrase of
-    *that* source. Suites without per-source phrases have one combined source."""
+    *that* source. Suites without per-source phrases have one combined source; a
+    source may list ``alternatives``, the other sentences that state the same fact."""
     if "sources" not in expected:
         return [0] if is_correct(item, expected) else []
     text = _plain(item.label)
     return [
         i for i, source in enumerate(expected["sources"])
-        if item.path == source["path"]
-        and any(_plain(phrase) in text for phrase in source["key_phrases"])
+        if any(
+            item.path == stated["path"]
+            and any(_plain(phrase) in text for phrase in stated["key_phrases"])
+            for stated in source.get("alternatives", [source])
+        )
     ]
 
 
@@ -435,6 +439,25 @@ def ablate(
     A *confident error* is any answer that is wrong: no returned claim is
     correct, or the question had no answer in the corpus.
     """
+    built = corpus["built"]
+    retrievers = {}
+    for name, (mode, params) in (configs or PRESETS).items():
+        retriever = FusionRetriever(
+            built.graph, built.resolver, mode=mode, params=params, embedder=embedder
+        )
+        retriever.ask("warm the index")  # so latency is per question, not per build
+        retrievers[name] = retriever
+    out = score_retrievers(suite, corpus, retrievers)
+    out["embedder"] = embedder.name
+    for name, (mode, params) in (configs or PRESETS).items():
+        out["configs"][name].update(mode=mode, params=dict(params.__dict__))
+    return out
+
+
+def score_retrievers(
+    suite: Dict[str, Any], corpus: Dict[str, Any], retrievers: Dict[str, Any]
+) -> Dict[str, Any]:
+    """Score anything whose ``ask`` returns a ``FusionAnswer``; the rules ``ablate`` describes."""
     graph = corpus["built"].graph
     items = {
         n.id: Item(n.label, n.attrs["path"])
@@ -445,13 +468,9 @@ def ablate(
     out: Dict[str, Any] = {
         "suite": suite["name"], "fingerprint": corpus["fingerprint"], "claims": len(items),
         "answerable": len(answerable), "covered": sum(covered),
-        "out_of_scope": len(suite["out_of_scope"]), "embedder": embedder.name, "configs": {},
+        "out_of_scope": len(suite["out_of_scope"]), "configs": {},
     }
-    for name, (mode, params) in (configs or PRESETS).items():
-        retriever = FusionRetriever(
-            graph, corpus["built"].resolver, mode=mode, params=params, embedder=embedder
-        )
-        retriever.ask("warm the index")  # so latency is per question, not per build
+    for name, retriever in retrievers.items():
         rows, seconds = [], []
         for expected, is_covered in zip(answerable, covered):
             started = time.perf_counter()
@@ -482,7 +501,6 @@ def ablate(
         categories = sorted({r["category"] for r in rows if r["category"]})
         multi = [r for r in rows if r["category"] == "multi_document"]
         out["configs"][name] = {
-            "mode": mode, "params": dict(params.__dict__),
             "correct": sum(r["correct"] for r in rows),
             "wrong": wrong,
             "refused_answerable": sum(not r["answered"] for r in rows),
