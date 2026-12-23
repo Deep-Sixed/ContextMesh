@@ -148,7 +148,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install with the optional MCP extra
-        run: pip install -e '.[mcp]'
+        # setuptools and wheel are for tests/test_packaging.py, which builds a
+        # wheel and would otherwise skip; this job allows no skips.
+        run: pip install -e '.[mcp]' "setuptools>=77" wheel
 
       - name: Installing the core alone pulls no dependencies
         run: |
