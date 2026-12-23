@@ -1,0 +1,4921 @@
+[
+ {
+  "suite": "independent-v1",
+  "fingerprint": "b98a35e3ae4ad1c0",
+  "claims": 1947,
+  "answerable": 40,
+  "covered": 39,
+  "out_of_scope": 12,
+  "embedder": "all-MiniLM-L6-v2",
+  "configs": {
+   "bm25": {
+    "mode": "lexical",
+    "params": {
+     "pool": 10,
+     "coverage": 0.0,
+     "semantic": 0.5,
+     "entity": 0.0,
+     "neighbour": 0.0,
+     "source": 0.0,
+     "min_coverage": 0.5,
+     "min_similarity": 0.5,
+     "max_answers": 2,
+     "margin": 0.5
+    },
+    "correct": 5,
+    "wrong": 3,
+    "refused_answerable": 32,
+    "refused_out_of_scope": 10,
+    "confident_errors": 5,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      1,
+      12
+     ],
+     "paraphrase": [
+      0,
+      14
+     ],
+     "straightforward": [
+      4,
+      14
+     ]
+    },
+    "hit_at_1": 12,
+    "hit_at_3": 19,
+    "mrr": 0.396,
+    "mean_tokens": 17.9,
+    "mean_latency_ms": 2.84,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 111,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp ."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 31,
+      "answers": [
+       "The core distribution supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 75,
+      "answers": [
+       "A build reads at most DEFAULT_MAX_TOTAL_BYTES of text in all (4 MB unless raised), because the whole graph lives in memory; files past the cap are skipped and reported, never silently dropped."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 128,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means .",
+       "Set it to see walk-driven PRUNE actually exercised against the corpus, once the full question stream has closed the observation window."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 82,
+      "answers": [
+       "The core stays untouched by all of this: contextmesh remains Python 3.9+ with zero dependencies, the MCP SDK arrives only through the [mcp] extra, and contextmesh_mcp.server is the only module that imports it — which is why the safety tests above run on the whole 3.9–3.13 matrix with nothing installed."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 193,
+      "answers": [
+       "What is still narrow is how a client can change belief: mesh_submit_evidence is the one write that adds a node, and it is deliberately confined to a raw evidence observation backed by a source — nothing crosses MCP that names an edge, an assumption verdict, or a rejection target directly.",
+       "None of the four write tools lets a caller name an assumption and have it rejected directly — mesh_submit_evidence stores a raw observation and expresses no verdict; mesh_recheck asks the registered auditors to interpret current state and the client supplies none; mesh_repair can select only deployment-owned TaskRegistry keys already registered — no callable, module path or import string crosses MCP; mesh_resume delegates to the native selective scheduler, rerunning only pending or stale work."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": false,
+      "answers": [
+       "For measured accuracy and token cost against a real retriever (BM25 over the same sentences) on labelled questions, see docs/BENCHMARKS.md , or run python -m contextmesh bench ."
+      ]
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": false,
+      "answers": [
+       "Serving needs the MCP SDK and Python 3.10+; writing a session needs neither, so this entry point works everywhere the core does and can be tested on every supported version."
+      ]
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   },
+   "semantic": {
+    "mode": "semantic",
+    "params": {
+     "pool": 10,
+     "coverage": 0.33,
+     "semantic": 0.5,
+     "entity": 0.0,
+     "neighbour": 0.0,
+     "source": 0.0,
+     "min_coverage": 0.3,
+     "min_similarity": 0.6,
+     "max_answers": 3,
+     "margin": 0.5
+    },
+    "correct": 14,
+    "wrong": 14,
+    "refused_answerable": 12,
+    "refused_out_of_scope": 11,
+    "confident_errors": 15,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      3,
+      12
+     ],
+     "paraphrase": [
+      4,
+      14
+     ],
+     "straightforward": [
+      7,
+      14
+     ]
+    },
+    "hit_at_1": 11,
+    "hit_at_3": 18,
+    "mrr": 0.398,
+    "mean_tokens": 65.7,
+    "mean_latency_ms": 22.03,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 143,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp .",
+       "contextmesh/evidence.py is the graph/data boundary for observations."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 3,
+      "tokens": 162,
+      "answers": [
+       "The core stays untouched by all of this: contextmesh remains Python 3.9+ with zero dependencies, the MCP SDK arrives only through the [mcp] extra, and contextmesh_mcp.server is the only module that imports it — which is why the safety tests above run on the whole 3.9–3.13 matrix with nothing installed.",
+       "It uses only the Python standard library, so the core package remains Python 3.9+ with zero required runtime dependencies.",
+       "The core package supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 148,
+      "answers": [
+       "Reads at most 4 MB of text per build.",
+       "The most text one build reads, across all files.",
+       "A build reads at most DEFAULT_MAX_TOTAL_BYTES of text in all (4 MB unless raised), because the whole graph lives in memory; files past the cap are skipped and reported, never silently dropped."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 116,
+      "answers": [
+       "Each skipped file is listed with the reason.",
+       "Files are admitted in path order while they fit under max_total_bytes ; one that would take the total past it is skipped and the walk goes on, so a single large file early in the listing does not shut out everything after it."
+      ]
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 5,
+      "tokens": 74,
+      "answers": [
+       "llm fail-closed provider adapters; model proposals are not verdicts",
+       "Fail-closed LLM provider adapters for Context Mesh."
+      ]
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 201,
+      "answers": [
+       "Invalidation is rule 2's propagation direction, machine-readable: backward means the edge is walked from target to source when an assumption falls (the thing that depends falls when its ground falls), forward means source to target (an artefact falls with the decision that made it), and none means the edge never propagates a fall.",
+       "Invalidation propagates along three edges and no others, and direction matters: depends_on and derived_from are followed backwards (the thing that depends falls when its ground falls), produces is followed forwards (an artefact falls with the decision that made it).",
+       "Every edge type an invalidation can travel along, either direction."
+      ]
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 5,
+      "tokens": 67,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means ."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 73,
+      "answers": [
+       "Release notes and security-reporting guidance are present.",
+       "Reports that can affect durable session integrity, controlled-write authority, package installation, or recovery behavior are treated as release blockers until triaged."
+      ]
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 158,
+      "answers": [
+       "Re-running invalidated work never revives a decision — it appends a new one that supersedes it, so rule 3 holds through re-execution.",
+       "A rerun never revives the old decision — it appends a new one that supersedes it, so the superseded reasoning is still walkable.",
+       "Measured against the live lifecycle rather than assumed: a STALE task legitimately points at an invalidated decision — that is what selective invalidation leaves behind."
+      ]
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 5,
+      "tokens": 37,
+      "answers": [
+       "The resolver itself is no longer called for them (see above)."
+      ]
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 89,
+      "answers": [
+       "Raised when another process is already writing this session directory.",
+       "Decides when a served session is written back to its directory."
+      ]
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 145,
+      "answers": [
+       "A restored ledger has to be the ledger, not a ledger",
+       "7B showed a whole chain can be rewritten and still verify, so \"ledger\": \"runledger-000003.json\" on its own commits to nothing — swap the file for another internally perfect ledger and the session loads a different history under the same generation.",
+       "A ledger that saves is one another tool can read and re-check."
+      ]
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 5,
+      "tokens": 44,
+      "answers": [
+       "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or OpenRouter key."
+      ]
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 148,
+      "answers": [
+       "The evidence submission is an observation, not a conclusion.",
+       "accepts evidence as data, never executable code;",
+       "What is still narrow is how a client can change belief: mesh_submit_evidence is the one write that adds a node, and it is deliberately confined to a raw evidence observation backed by a source — nothing crosses MCP that names an edge, an assumption verdict, or a rejection target directly."
+      ]
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 42,
+      "answers": [
+       "PyPI publication uses GitHub Actions Trusted Publishing through OIDC; no long-lived PyPI API token is stored in the repository."
+      ]
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 41,
+      "answers": [
+       "A temporal input this build will not reason from."
+      ]
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 122,
+      "answers": [
+       "What an auditor is handed: the output, and the assumption it must hold under.",
+       "An auditor that merely fails — the output is wrong — fails one task and propagates nothing, because \"this result is bad\" and \"this ground is false\" have different blast radii and the engine should not have to infer which one it was handed."
+      ]
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 96,
+      "answers": [
+       "The optional MCP extra requires Python 3.10+.",
+       "Requires Python 3.10+, because the MCP SDK does.",
+       "The optional MCP extra requires Python 3.10+ and is installed with contextmesh-graph[mcp] ."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 102,
+      "answers": [
+       "Deciding an assumption is false is not offered over MCP.",
+       "PR #8 adds the next boundary: an MCP client may introduce new information and request controlled execution changes without receiving raw authority to rewrite belief or inject executable code."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 56,
+      "answers": [
+       "It is not cryptographically authenticated or immutable: a writer able to rewrite both a ledger and its trusted anchor can construct a different internally consistent history."
+      ]
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 70,
+      "answers": [
+       "What a client does to a served session now survives it — see Checkpoints above, and that now includes execution state: a session's execution plan and run ledger persist in their own versioned format, contextmesh.execution v1, alongside the graph and resolver."
+      ]
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 187,
+      "answers": [
+       "After any sequence of edits, the live claims are exactly the sentences a fresh Phase 2 build of the final folder would extract, compared as (path, sentence) pairs.",
+       "A refresh retires a sentence a file stopped saying by rejecting this assumption with re-read evidence (GRAPH.md rule 7), so exactly what was built on that claim falls with it and nothing else does (rule 2).",
+       "A sentence a file stopped saying (or every claim of a deleted file) is retired by evidence naming the old and new file versions."
+      ]
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 33,
+      "answers": [
+       "A source's retrieved_at (the date as-of queries use) is the file's modification date."
+      ]
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 100,
+      "answers": [
+       "What the dashboard is allowed to invent",
+       "Every number the dashboard renders is computed here from the live graph and the walk ledger.",
+       "These are the claims the dashboard makes."
+      ]
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 5,
+      "tokens": 48,
+      "answers": [
+       "The one field that does not is health's dead_ends signal, computed from the walk list and so absent until the new process has walked."
+      ]
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 32,
+      "answers": [
+       "make_worker() returns an ordinary Runner worker."
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": false,
+      "answers": [
+       "CI runs it on 3.9 through 3.13, plus Windows, ruff and a set of end-to-end smoke checks — including that a build is byte-identical across PYTHONHASHSEED , and that dashboard/data/mesh.json still matches what the engine produces."
+      ]
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   },
+   "bm25+semantic": {
+    "mode": "combined",
+    "params": {
+     "pool": 10,
+     "coverage": 0.0,
+     "semantic": 0.25,
+     "entity": 0.0,
+     "neighbour": 0.0,
+     "source": 0.0,
+     "min_coverage": 0.6,
+     "min_similarity": 0.65,
+     "max_answers": 2,
+     "margin": 0.5
+    },
+    "correct": 12,
+    "wrong": 10,
+    "refused_answerable": 18,
+    "refused_out_of_scope": 12,
+    "confident_errors": 10,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      2,
+      12
+     ],
+     "paraphrase": [
+      3,
+      14
+     ],
+     "straightforward": [
+      7,
+      14
+     ]
+    },
+    "hit_at_1": 11,
+    "hit_at_3": 20,
+    "mrr": 0.411,
+    "mean_tokens": 39.9,
+    "mean_latency_ms": 26.33,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 111,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp ."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 62,
+      "answers": [
+       "The core distribution supports Python 3.9+ with no runtime dependencies.",
+       "The core package supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 73,
+      "answers": [
+       "Reads at most 4 MB of text per build.",
+       "The most text one build reads, across all files."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 10,
+      "tokens": 74,
+      "answers": [
+       "Fail-closed LLM provider adapters for Context Mesh.",
+       "llm fail-closed provider adapters; model proposals are not verdicts"
+      ]
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 4,
+      "tokens": 111,
+      "answers": [
+       "Every edge type an invalidation can travel along, either direction.",
+       "Invalidation propagates along three edges and no others, and direction matters: depends_on and derived_from are followed backwards (the thing that depends falls when its ground falls), produces is followed forwards (an artefact falls with the decision that made it)."
+      ]
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 67,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means ."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 73,
+      "answers": [
+       "Release notes and security-reporting guidance are present.",
+       "Reports that can affect durable session integrity, controlled-write authority, package installation, or recovery behavior are treated as release blockers until triaged."
+      ]
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 11,
+      "tokens": 96,
+      "answers": [
+       "A rerun never revives the old decision — it appends a new one that supersedes it, so the superseded reasoning is still walkable.",
+       "Re-running invalidated work never revives a decision — it appends a new one that supersedes it, so rule 3 holds through re-execution."
+      ]
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 89,
+      "answers": [
+       "Raised when another process is already writing this session directory.",
+       "Decides when a served session is written back to its directory."
+      ]
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 100,
+      "answers": [
+       "A restored ledger has to be the ledger, not a ledger",
+       "7B showed a whole chain can be rewritten and still verify, so \"ledger\": \"runledger-000003.json\" on its own commits to nothing — swap the file for another internally perfect ledger and the session loads a different history under the same generation."
+      ]
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 15,
+      "tokens": 44,
+      "answers": [
+       "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or OpenRouter key."
+      ]
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 9,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 3,
+      "tokens": 66,
+      "answers": [
+       "The evidence submission is an observation, not a conclusion.",
+       "accepts evidence as data, never executable code;"
+      ]
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 42,
+      "answers": [
+       "PyPI publication uses GitHub Actions Trusted Publishing through OIDC; no long-lived PyPI API token is stored in the repository."
+      ]
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 48,
+      "answers": [
+       "What an auditor is handed: the output, and the assumption it must hold under."
+      ]
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 62,
+      "answers": [
+       "The optional MCP extra requires Python 3.10+.",
+       "Requires Python 3.10+, because the MCP SDK does."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 153,
+      "answers": [
+       "Deciding an assumption is false is not offered over MCP.",
+       "None of the four write tools lets a caller name an assumption and have it rejected directly — mesh_submit_evidence stores a raw observation and expresses no verdict; mesh_recheck asks the registered auditors to interpret current state and the client supplies none; mesh_repair can select only deployment-owned TaskRegistry keys already registered — no callable, module path or import string crosses MCP; mesh_resume delegates to the native selective scheduler, rerunning only pending or stale work."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 139,
+      "answers": [
+       "A refresh retires a sentence a file stopped saying by rejecting this assumption with re-read evidence (GRAPH.md rule 7), so exactly what was built on that claim falls with it and nothing else does (rule 2).",
+       "After any sequence of edits, the live claims are exactly the sentences a fresh Phase 2 build of the final folder would extract, compared as (path, sentence) pairs."
+      ]
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 13,
+      "tokens": 33,
+      "answers": [
+       "A source's retrieved_at (the date as-of queries use) is the file's modification date."
+      ]
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 14,
+      "tokens": 26,
+      "answers": [
+       "What the dashboard is allowed to invent"
+      ]
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 32,
+      "answers": [
+       "make_worker() returns an ordinary Runner worker."
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   },
+   "bm25+graph": {
+    "mode": "lexical",
+    "params": {
+     "pool": 10,
+     "coverage": 0.0,
+     "semantic": 0.5,
+     "entity": 0.0,
+     "neighbour": 0.0,
+     "source": 0.1,
+     "min_coverage": 0.5,
+     "min_similarity": 0.5,
+     "max_answers": 2,
+     "margin": 0.5
+    },
+    "correct": 5,
+    "wrong": 3,
+    "refused_answerable": 32,
+    "refused_out_of_scope": 10,
+    "confident_errors": 5,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      1,
+      12
+     ],
+     "paraphrase": [
+      0,
+      14
+     ],
+     "straightforward": [
+      4,
+      14
+     ]
+    },
+    "hit_at_1": 12,
+    "hit_at_3": 19,
+    "mrr": 0.398,
+    "mean_tokens": 17.9,
+    "mean_latency_ms": 5.41,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 111,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp ."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 31,
+      "answers": [
+       "The core distribution supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 75,
+      "answers": [
+       "A build reads at most DEFAULT_MAX_TOTAL_BYTES of text in all (4 MB unless raised), because the whole graph lives in memory; files past the cap are skipped and reported, never silently dropped."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 128,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means .",
+       "Set it to see walk-driven PRUNE actually exercised against the corpus, once the full question stream has closed the observation window."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 5,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 82,
+      "answers": [
+       "The core stays untouched by all of this: contextmesh remains Python 3.9+ with zero dependencies, the MCP SDK arrives only through the [mcp] extra, and contextmesh_mcp.server is the only module that imports it — which is why the safety tests above run on the whole 3.9–3.13 matrix with nothing installed."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 193,
+      "answers": [
+       "What is still narrow is how a client can change belief: mesh_submit_evidence is the one write that adds a node, and it is deliberately confined to a raw evidence observation backed by a source — nothing crosses MCP that names an edge, an assumption verdict, or a rejection target directly.",
+       "None of the four write tools lets a caller name an assumption and have it rejected directly — mesh_submit_evidence stores a raw observation and expresses no verdict; mesh_recheck asks the registered auditors to interpret current state and the client supplies none; mesh_repair can select only deployment-owned TaskRegistry keys already registered — no callable, module path or import string crosses MCP; mesh_resume delegates to the native selective scheduler, rerunning only pending or stale work."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": false,
+      "answers": [
+       "For measured accuracy and token cost against a real retriever (BM25 over the same sentences) on labelled questions, see docs/BENCHMARKS.md , or run python -m contextmesh bench ."
+      ]
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": false,
+      "answers": [
+       "Serving needs the MCP SDK and Python 3.10+; writing a session needs neither, so this entry point works everywhere the core does and can be tested on every supported version."
+      ]
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   },
+   "bm25+semantic+graph": {
+    "mode": "combined",
+    "params": {
+     "pool": 10,
+     "coverage": 0.0,
+     "semantic": 0.25,
+     "entity": 0.0,
+     "neighbour": 0.0,
+     "source": 0.1,
+     "min_coverage": 0.6,
+     "min_similarity": 0.65,
+     "max_answers": 2,
+     "margin": 0.5
+    },
+    "correct": 12,
+    "wrong": 10,
+    "refused_answerable": 18,
+    "refused_out_of_scope": 12,
+    "confident_errors": 10,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      2,
+      12
+     ],
+     "paraphrase": [
+      3,
+      14
+     ],
+     "straightforward": [
+      7,
+      14
+     ]
+    },
+    "hit_at_1": 11,
+    "hit_at_3": 20,
+    "mrr": 0.412,
+    "mean_tokens": 39.9,
+    "mean_latency_ms": 23.54,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 111,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp ."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 62,
+      "answers": [
+       "The core distribution supports Python 3.9+ with no runtime dependencies.",
+       "The core package supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 73,
+      "answers": [
+       "Reads at most 4 MB of text per build.",
+       "The most text one build reads, across all files."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 10,
+      "tokens": 74,
+      "answers": [
+       "Fail-closed LLM provider adapters for Context Mesh.",
+       "llm fail-closed provider adapters; model proposals are not verdicts"
+      ]
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 4,
+      "tokens": 111,
+      "answers": [
+       "Every edge type an invalidation can travel along, either direction.",
+       "Invalidation propagates along three edges and no others, and direction matters: depends_on and derived_from are followed backwards (the thing that depends falls when its ground falls), produces is followed forwards (an artefact falls with the decision that made it)."
+      ]
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 67,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means ."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 73,
+      "answers": [
+       "Release notes and security-reporting guidance are present.",
+       "Reports that can affect durable session integrity, controlled-write authority, package installation, or recovery behavior are treated as release blockers until triaged."
+      ]
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 11,
+      "tokens": 96,
+      "answers": [
+       "A rerun never revives the old decision — it appends a new one that supersedes it, so the superseded reasoning is still walkable.",
+       "Re-running invalidated work never revives a decision — it appends a new one that supersedes it, so rule 3 holds through re-execution."
+      ]
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 89,
+      "answers": [
+       "Raised when another process is already writing this session directory.",
+       "Decides when a served session is written back to its directory."
+      ]
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 100,
+      "answers": [
+       "A restored ledger has to be the ledger, not a ledger",
+       "7B showed a whole chain can be rewritten and still verify, so \"ledger\": \"runledger-000003.json\" on its own commits to nothing — swap the file for another internally perfect ledger and the session loads a different history under the same generation."
+      ]
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 13,
+      "tokens": 44,
+      "answers": [
+       "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or OpenRouter key."
+      ]
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 3,
+      "tokens": 66,
+      "answers": [
+       "The evidence submission is an observation, not a conclusion.",
+       "accepts evidence as data, never executable code;"
+      ]
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 42,
+      "answers": [
+       "PyPI publication uses GitHub Actions Trusted Publishing through OIDC; no long-lived PyPI API token is stored in the repository."
+      ]
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 48,
+      "answers": [
+       "What an auditor is handed: the output, and the assumption it must hold under."
+      ]
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 62,
+      "answers": [
+       "The optional MCP extra requires Python 3.10+.",
+       "Requires Python 3.10+, because the MCP SDK does."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 153,
+      "answers": [
+       "Deciding an assumption is false is not offered over MCP.",
+       "None of the four write tools lets a caller name an assumption and have it rejected directly — mesh_submit_evidence stores a raw observation and expresses no verdict; mesh_recheck asks the registered auditors to interpret current state and the client supplies none; mesh_repair can select only deployment-owned TaskRegistry keys already registered — no callable, module path or import string crosses MCP; mesh_resume delegates to the native selective scheduler, rerunning only pending or stale work."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 139,
+      "answers": [
+       "A refresh retires a sentence a file stopped saying by rejecting this assumption with re-read evidence (GRAPH.md rule 7), so exactly what was built on that claim falls with it and nothing else does (rule 2).",
+       "After any sequence of edits, the live claims are exactly the sentences a fresh Phase 2 build of the final folder would extract, compared as (path, sentence) pairs."
+      ]
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 13,
+      "tokens": 33,
+      "answers": [
+       "A source's retrieved_at (the date as-of queries use) is the file's modification date."
+      ]
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 14,
+      "tokens": 26,
+      "answers": [
+       "What the dashboard is allowed to invent"
+      ]
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 32,
+      "answers": [
+       "make_worker() returns an ordinary Runner worker."
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   },
+   "probe: entity": {
+    "mode": "combined",
+    "params": {
+     "pool": 10,
+     "coverage": 0.0,
+     "semantic": 0.25,
+     "entity": 0.25,
+     "neighbour": 0.0,
+     "source": 0.0,
+     "min_coverage": 0.6,
+     "min_similarity": 0.65,
+     "max_answers": 2,
+     "margin": 0.5
+    },
+    "correct": 12,
+    "wrong": 10,
+    "refused_answerable": 18,
+    "refused_out_of_scope": 12,
+    "confident_errors": 10,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      2,
+      12
+     ],
+     "paraphrase": [
+      3,
+      14
+     ],
+     "straightforward": [
+      7,
+      14
+     ]
+    },
+    "hit_at_1": 10,
+    "hit_at_3": 18,
+    "mrr": 0.387,
+    "mean_tokens": 39.9,
+    "mean_latency_ms": 23.76,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 111,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp ."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 62,
+      "answers": [
+       "The core distribution supports Python 3.9+ with no runtime dependencies.",
+       "The core package supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 73,
+      "answers": [
+       "Reads at most 4 MB of text per build.",
+       "The most text one build reads, across all files."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 10,
+      "tokens": 74,
+      "answers": [
+       "Fail-closed LLM provider adapters for Context Mesh.",
+       "llm fail-closed provider adapters; model proposals are not verdicts"
+      ]
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 6,
+      "tokens": 111,
+      "answers": [
+       "Every edge type an invalidation can travel along, either direction.",
+       "Invalidation propagates along three edges and no others, and direction matters: depends_on and derived_from are followed backwards (the thing that depends falls when its ground falls), produces is followed forwards (an artefact falls with the decision that made it)."
+      ]
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 10,
+      "tokens": 67,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means ."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 73,
+      "answers": [
+       "Release notes and security-reporting guidance are present.",
+       "Reports that can affect durable session integrity, controlled-write authority, package installation, or recovery behavior are treated as release blockers until triaged."
+      ]
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 7,
+      "tokens": 96,
+      "answers": [
+       "A rerun never revives the old decision — it appends a new one that supersedes it, so the superseded reasoning is still walkable.",
+       "Re-running invalidated work never revives a decision — it appends a new one that supersedes it, so rule 3 holds through re-execution."
+      ]
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 89,
+      "answers": [
+       "Raised when another process is already writing this session directory.",
+       "Decides when a served session is written back to its directory."
+      ]
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 12,
+      "tokens": 100,
+      "answers": [
+       "A restored ledger has to be the ledger, not a ledger",
+       "7B showed a whole chain can be rewritten and still verify, so \"ledger\": \"runledger-000003.json\" on its own commits to nothing — swap the file for another internally perfect ledger and the session loads a different history under the same generation."
+      ]
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 15,
+      "tokens": 44,
+      "answers": [
+       "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or OpenRouter key."
+      ]
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 3,
+      "tokens": 66,
+      "answers": [
+       "The evidence submission is an observation, not a conclusion.",
+       "accepts evidence as data, never executable code;"
+      ]
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 42,
+      "answers": [
+       "PyPI publication uses GitHub Actions Trusted Publishing through OIDC; no long-lived PyPI API token is stored in the repository."
+      ]
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 48,
+      "answers": [
+       "What an auditor is handed: the output, and the assumption it must hold under."
+      ]
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 62,
+      "answers": [
+       "The optional MCP extra requires Python 3.10+.",
+       "Requires Python 3.10+, because the MCP SDK does."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 153,
+      "answers": [
+       "Deciding an assumption is false is not offered over MCP.",
+       "None of the four write tools lets a caller name an assumption and have it rejected directly — mesh_submit_evidence stores a raw observation and expresses no verdict; mesh_recheck asks the registered auditors to interpret current state and the client supplies none; mesh_repair can select only deployment-owned TaskRegistry keys already registered — no callable, module path or import string crosses MCP; mesh_resume delegates to the native selective scheduler, rerunning only pending or stale work."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 5,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 139,
+      "answers": [
+       "A refresh retires a sentence a file stopped saying by rejecting this assumption with re-read evidence (GRAPH.md rule 7), so exactly what was built on that claim falls with it and nothing else does (rule 2).",
+       "After any sequence of edits, the live claims are exactly the sentences a fresh Phase 2 build of the final folder would extract, compared as (path, sentence) pairs."
+      ]
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 13,
+      "tokens": 33,
+      "answers": [
+       "A source's retrieved_at (the date as-of queries use) is the file's modification date."
+      ]
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 26,
+      "answers": [
+       "What the dashboard is allowed to invent"
+      ]
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 32,
+      "answers": [
+       "make_worker() returns an ordinary Runner worker."
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   },
+   "probe: neighbour": {
+    "mode": "combined",
+    "params": {
+     "pool": 10,
+     "coverage": 0.0,
+     "semantic": 0.25,
+     "entity": 0.0,
+     "neighbour": 0.25,
+     "source": 0.0,
+     "min_coverage": 0.6,
+     "min_similarity": 0.65,
+     "max_answers": 2,
+     "margin": 0.5
+    },
+    "correct": 12,
+    "wrong": 10,
+    "refused_answerable": 18,
+    "refused_out_of_scope": 12,
+    "confident_errors": 10,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      2,
+      12
+     ],
+     "paraphrase": [
+      3,
+      14
+     ],
+     "straightforward": [
+      7,
+      14
+     ]
+    },
+    "hit_at_1": 11,
+    "hit_at_3": 19,
+    "mrr": 0.403,
+    "mean_tokens": 39.9,
+    "mean_latency_ms": 35.46,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 111,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp ."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 62,
+      "answers": [
+       "The core distribution supports Python 3.9+ with no runtime dependencies.",
+       "The core package supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 73,
+      "answers": [
+       "Reads at most 4 MB of text per build.",
+       "The most text one build reads, across all files."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 11,
+      "tokens": 74,
+      "answers": [
+       "Fail-closed LLM provider adapters for Context Mesh.",
+       "llm fail-closed provider adapters; model proposals are not verdicts"
+      ]
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 5,
+      "tokens": 111,
+      "answers": [
+       "Every edge type an invalidation can travel along, either direction.",
+       "Invalidation propagates along three edges and no others, and direction matters: depends_on and derived_from are followed backwards (the thing that depends falls when its ground falls), produces is followed forwards (an artefact falls with the decision that made it)."
+      ]
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 67,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means ."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 73,
+      "answers": [
+       "Release notes and security-reporting guidance are present.",
+       "Reports that can affect durable session integrity, controlled-write authority, package installation, or recovery behavior are treated as release blockers until triaged."
+      ]
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 11,
+      "tokens": 96,
+      "answers": [
+       "A rerun never revives the old decision — it appends a new one that supersedes it, so the superseded reasoning is still walkable.",
+       "Re-running invalidated work never revives a decision — it appends a new one that supersedes it, so rule 3 holds through re-execution."
+      ]
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 89,
+      "answers": [
+       "Raised when another process is already writing this session directory.",
+       "Decides when a served session is written back to its directory."
+      ]
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 100,
+      "answers": [
+       "A restored ledger has to be the ledger, not a ledger",
+       "7B showed a whole chain can be rewritten and still verify, so \"ledger\": \"runledger-000003.json\" on its own commits to nothing — swap the file for another internally perfect ledger and the session loads a different history under the same generation."
+      ]
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 16,
+      "tokens": 44,
+      "answers": [
+       "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or OpenRouter key."
+      ]
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 10,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 3,
+      "tokens": 66,
+      "answers": [
+       "The evidence submission is an observation, not a conclusion.",
+       "accepts evidence as data, never executable code;"
+      ]
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 42,
+      "answers": [
+       "PyPI publication uses GitHub Actions Trusted Publishing through OIDC; no long-lived PyPI API token is stored in the repository."
+      ]
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 7,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 48,
+      "answers": [
+       "What an auditor is handed: the output, and the assumption it must hold under."
+      ]
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 62,
+      "answers": [
+       "The optional MCP extra requires Python 3.10+.",
+       "Requires Python 3.10+, because the MCP SDK does."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 153,
+      "answers": [
+       "Deciding an assumption is false is not offered over MCP.",
+       "None of the four write tools lets a caller name an assumption and have it rejected directly — mesh_submit_evidence stores a raw observation and expresses no verdict; mesh_recheck asks the registered auditors to interpret current state and the client supplies none; mesh_repair can select only deployment-owned TaskRegistry keys already registered — no callable, module path or import string crosses MCP; mesh_resume delegates to the native selective scheduler, rerunning only pending or stale work."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 139,
+      "answers": [
+       "A refresh retires a sentence a file stopped saying by rejecting this assumption with re-read evidence (GRAPH.md rule 7), so exactly what was built on that claim falls with it and nothing else does (rule 2).",
+       "After any sequence of edits, the live claims are exactly the sentences a fresh Phase 2 build of the final folder would extract, compared as (path, sentence) pairs."
+      ]
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 13,
+      "tokens": 33,
+      "answers": [
+       "A source's retrieved_at (the date as-of queries use) is the file's modification date."
+      ]
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 14,
+      "tokens": 26,
+      "answers": [
+       "What the dashboard is allowed to invent"
+      ]
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 32,
+      "answers": [
+       "make_worker() returns an ordinary Runner worker."
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   },
+   "probe: source": {
+    "mode": "combined",
+    "params": {
+     "pool": 10,
+     "coverage": 0.0,
+     "semantic": 0.25,
+     "entity": 0.0,
+     "neighbour": 0.0,
+     "source": 0.25,
+     "min_coverage": 0.6,
+     "min_similarity": 0.65,
+     "max_answers": 2,
+     "margin": 0.5
+    },
+    "correct": 12,
+    "wrong": 10,
+    "refused_answerable": 18,
+    "refused_out_of_scope": 12,
+    "confident_errors": 10,
+    "complete_multi_document": [
+     0,
+     12
+    ],
+    "by_category": {
+     "multi_document": [
+      2,
+      12
+     ],
+     "paraphrase": [
+      3,
+      14
+     ],
+     "straightforward": [
+      7,
+      14
+     ]
+    },
+    "hit_at_1": 11,
+    "hit_at_3": 20,
+    "mrr": 0.413,
+    "mean_tokens": 39.9,
+    "mean_latency_ms": 29.92,
+    "rows": [
+     {
+      "q": "Why is the PyPI distribution named contextmesh-graph?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 111,
+      "answers": [
+       "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+       "Distribution name contextmesh-graph checked against the real PyPI index (not assumed from the import name): contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph while the import namespace and console scripts stay contextmesh / contextmesh-mcp ."
+      ]
+     },
+     {
+      "q": "What Python version does the core ContextMesh distribution support, and does it have runtime dependencies?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 62,
+      "answers": [
+       "The core distribution supports Python 3.9+ with no runtime dependencies.",
+       "The core package supports Python 3.9+ with no runtime dependencies."
+      ]
+     },
+     {
+      "q": "What similarity threshold does the Resolver use, and is it high or low?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why is the embedding DIM set to 512 rather than 96?",
+      "category": "straightforward",
+      "covered": false,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How is answer selection weighted between cosine similarity and token overlap?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 33,
+      "answers": [
+       "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55."
+      ]
+     },
+     {
+      "q": "How much text does a folder build read at most by default?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 73,
+      "answers": [
+       "The most text one build reads, across all files.",
+       "Reads at most 4 MB of text per build."
+      ]
+     },
+     {
+      "q": "Which files does folder ingest skip based on size and count?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the default checkpoint mode for contextmesh-mcp?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which failures are retried by the LLM provider adapter?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 9,
+      "tokens": 74,
+      "answers": [
+       "Fail-closed LLM provider adapters for Context Mesh.",
+       "llm fail-closed provider adapters; model proposals are not verdicts"
+      ]
+     },
+     {
+      "q": "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Along which edges does invalidation propagate according to the graph rules?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 4,
+      "tokens": 111,
+      "answers": [
+       "Every edge type an invalidation can travel along, either direction.",
+       "Invalidation propagates along three edges and no others, and direction matters: depends_on and derived_from are followed backwards (the thing that depends falls when its ground falls), produces is followed forwards (an artefact falls with the decision that made it)."
+      ]
+     },
+     {
+      "q": "Which constant gates the walk-driven PRUNE pass on an observation window?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 67,
+      "answers": [
+       "PRUNE has two halves: the build-time pass drops what nothing linked (degree zero), and a second pass, Pipeline.prune_unwalked_nodes , drops what an observation window of walks left untouched — see What walk-driven PRUNE means ."
+      ]
+     },
+     {
+      "q": "What kinds of reports does the security policy treat as release blockers?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 2,
+      "tokens": 73,
+      "answers": [
+       "Release notes and security-reporting guidance are present.",
+       "Reports that can affect durable session integrity, controlled-write authority, package installation, or recovery behavior are treated as release blockers until triaged."
+      ]
+     },
+     {
+      "q": "How many distinct corrupted snapshots does the persistence suite reject?",
+      "category": "straightforward",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 61,
+      "answers": [
+       "The suite corrupts a good snapshot 97 ways and requires each to be refused — a counted figure, not an estimate: tests/test_persistence.py builds and rejects that many distinct corrupted snapshots across 55 test methods."
+      ]
+     },
+     {
+      "q": "If a decision is rerun after being invalidated, is the old one brought back to life?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 11,
+      "tokens": 96,
+      "answers": [
+       "A rerun never revives the old decision — it appends a new one that supersedes it, so the superseded reasoning is still walkable.",
+       "Re-running invalidated work never revives a decision — it appends a new one that supersedes it, so rule 3 holds through re-execution."
+      ]
+     },
+     {
+      "q": "Why doesn't the resolver strip version numbers when normalising names?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What happens when a second process tries to save to a session directory already being written?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 89,
+      "answers": [
+       "Raised when another process is already writing this session directory.",
+       "Decides when a served session is written back to its directory."
+      ]
+     },
+     {
+      "q": "Why does the run ledger loader not simply re-record each entry when restoring?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 6,
+      "tokens": 100,
+      "answers": [
+       "A restored ledger has to be the ledger, not a ledger",
+       "7B showed a whole chain can be rewritten and still verify, so \"ledger\": \"runledger-000003.json\" on its own commits to nothing — swap the file for another internally perfect ledger and the session loads a different history under the same generation."
+      ]
+     },
+     {
+      "q": "If I pick OpenAI as provider and its key is missing, will the client try another vendor's key?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 11,
+      "tokens": 44,
+      "answers": [
+       "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or OpenRouter key."
+      ]
+     },
+     {
+      "q": "What are the requirements for running the LLM client without calling any real service?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Does asking a question through a read tool leave the graph completely untouched?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What kind of input does the evidence-submission module accept, and what must it never be?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 3,
+      "tokens": 66,
+      "answers": [
+       "The evidence submission is an observation, not a conclusion.",
+       "accepts evidence as data, never executable code;"
+      ]
+     },
+     {
+      "q": "How does the project authenticate to PyPI when publishing?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": true,
+      "first_correct_rank": 1,
+      "tokens": 42,
+      "answers": [
+       "PyPI publication uses GitHub Actions Trusted Publishing through OIDC; no long-lived PyPI API token is stored in the repository."
+      ]
+     },
+     {
+      "q": "Why do the ledger entries carry no time of day or date?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Which grade does a folder-ingested claim get when it comes from a section title or a very long run-on?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Why does the temporal module avoid reading the current clock?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "In the dashboard rebuild, how are claim nodes coloured relative to entities and why?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 8,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What does an auditor that only reports a wrong output do to the rest of the plan?",
+      "category": "paraphrase",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 4,
+      "tokens": 48,
+      "answers": [
+       "What an auditor is handed: the output, and the assumption it must hold under."
+      ]
+     },
+     {
+      "q": "What is the MCP extra's Python requirement and how is the SDK kept out of the core?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 62,
+      "answers": [
+       "The optional MCP extra requires Python 3.10+.",
+       "Requires Python 3.10+, because the MCP SDK does."
+      ]
+     },
+     {
+      "q": "Can an MCP client directly reject an assumption, and what is the sanctioned path?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 153,
+      "answers": [
+       "Deciding an assumption is false is not offered over MCP.",
+       "None of the four write tools lets a caller name an assumption and have it rejected directly — mesh_submit_evidence stores a raw observation and expresses no verdict; mesh_recheck asks the registered auditors to interpret current state and the client supplies none; mesh_repair can select only deployment-owned TaskRegistry keys already registered — no callable, module path or import string crosses MCP; mesh_resume delegates to the native selective scheduler, rerunning only pending or stale work."
+      ]
+     },
+     {
+      "q": "Where is the schema defined, and which wins if the code and that file disagree?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": null,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What must an LLM-proposed disproof reference, and what happens to a missing or invalidated evidence id at recheck?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "Is the run ledger tamper-proof, and what extra anchor makes forgery detectable?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a session manifest bind the ledger to a generation, and what is it explicitly not?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 3,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "How does a folder refresh retire a removed sentence, and why is there one assumption per claim?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 139,
+      "answers": [
+       "A refresh retires a sentence a file stopped saying by rejecting this assumption with re-read evidence (GRAPH.md rule 7), so exactly what was built on that claim falls with it and nothing else does (rule 2).",
+       "After any sequence of edits, the live claims are exactly the sentences a fresh Phase 2 build of the final folder would extract, compared as (path, sentence) pairs."
+      ]
+     },
+     {
+      "q": "Which date do as-of queries use for folder-ingested files, and why is it kept separate from when the build ran?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 13,
+      "tokens": 33,
+      "answers": [
+       "A source's retrieved_at (the date as-of queries use) is the file's modification date."
+      ]
+     },
+     {
+      "q": "Where do the dashboard's numbers come from, and could any be invented?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 15,
+      "tokens": 26,
+      "answers": [
+       "What the dashboard is allowed to invent"
+      ]
+     },
+     {
+      "q": "How does an MCP controlled write avoid leaving the served session half-changed?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What do health signals mean, and what does unresolved_entities count?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": false,
+      "correct": false,
+      "complete": false,
+      "first_correct_rank": 2,
+      "tokens": 0,
+      "answers": []
+     },
+     {
+      "q": "What is the llm module for, and how does a make_worker worker relate to the Runner?",
+      "category": "multi_document",
+      "covered": true,
+      "answered": true,
+      "correct": true,
+      "complete": false,
+      "first_correct_rank": 1,
+      "tokens": 32,
+      "answers": [
+       "make_worker() returns an ordinary Runner worker."
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "q": "In which release will PDF ingestion for folder builds be added?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What top-1 accuracy does ContextMesh achieve against BM25 in the bench command?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "How quickly do maintainers respond to a reported vulnerability?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is the session directory encrypted at rest, and with which cipher?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can the MCP server be exposed over HTTP or SSE transport instead of stdio?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is there a Docker image or container deployment recipe for contextmesh-mcp?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Which model does the project recommend for OpenRouter audits?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the resolver support non-English languages or stopwords?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "What email address should I send a private vulnerability report to?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Is Python 3.14 tested in CI?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Does the dashboard have a dark mode palette?",
+      "refused": true,
+      "answers": []
+     },
+     {
+      "q": "Can folder ingest pull notes from a Jira or Slack connector?",
+      "refused": true,
+      "answers": []
+     }
+    ]
+   }
+  },
+  "comparisons": [
+   {
+    "from": "bm25",
+    "to": "bm25+graph",
+    "key": "correct",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25",
+    "to": "bm25+graph",
+    "key": "hit_at_1",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25",
+    "to": "bm25+semantic",
+    "key": "correct",
+    "gained": [
+     "How much text does a folder build read at most by default?",
+     "Along which edges does invalidation propagate according to the graph rules?",
+     "What kinds of reports does the security policy treat as release blockers?",
+     "If a decision is rerun after being invalidated, is the old one brought back to life?",
+     "What kind of input does the evidence-submission module accept, and what must it never be?",
+     "How does the project authenticate to PyPI when publishing?",
+     "What is the llm module for, and how does a make_worker worker relate to the Runner?"
+    ],
+    "lost": [],
+    "p": 0.016
+   },
+   {
+    "from": "bm25",
+    "to": "bm25+semantic",
+    "key": "hit_at_1",
+    "gained": [],
+    "lost": [
+     "What does CI do about the committed dashboard/context-mesh.html drifting from its sources?"
+    ],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "bm25+semantic+graph",
+    "key": "correct",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "bm25+semantic+graph",
+    "key": "hit_at_1",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "probe: entity",
+    "key": "correct",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "probe: entity",
+    "key": "hit_at_1",
+    "gained": [
+     "What is the MCP extra's Python requirement and how is the SDK kept out of the core?"
+    ],
+    "lost": [
+     "How does the project authenticate to PyPI when publishing?",
+     "Why does the temporal module avoid reading the current clock?"
+    ],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "probe: neighbour",
+    "key": "correct",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "probe: neighbour",
+    "key": "hit_at_1",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "probe: source",
+    "key": "correct",
+    "gained": [],
+    "lost": [],
+    "p": 1.0
+   },
+   {
+    "from": "bm25+semantic",
+    "to": "probe: source",
+    "key": "hit_at_1",
+    "gained": [
+     "What is the MCP extra's Python requirement and how is the SDK kept out of the core?"
+    ],
+    "lost": [
+     "How much text does a folder build read at most by default?"
+    ],
+    "p": 1.0
+   }
+  ]
+ }
+]
