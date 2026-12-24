@@ -9,8 +9,9 @@ For a machine where ``agy`` is signed in and no API key exists. Three steps:
 
 ``agy`` is an agent, not a bare model: it adds its own instructions (about
 23,000 tokens) and holds tools. Each request runs in a new empty directory, in
-its sandbox, with every tool denied (``contextmesh/agy.py``). Results measure the model behind ``agy``,
-not the provider adapters in ``contextmesh/llm.py``.
+its sandbox, with every tool denied (``contextmesh/agy.py``). Results
+measure the model behind ``agy``, not the provider adapters in
+``contextmesh/llm.py``.
 
 A setup that rewords questions needs the three steps twice: the first export has
 the rewordings, and only once those are imported can the second have the verdicts.
