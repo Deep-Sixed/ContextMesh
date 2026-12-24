@@ -10,6 +10,7 @@ from contextmesh.answercheck import (
     REFUSED_NOT_ANSWERED,
     CheckedRetriever,
     judge,
+    reword,
 )
 from contextmesh.bench import Item, matched_sources, score_retrievers
 from contextmesh.fusion import FusionRetriever, Params
@@ -142,6 +143,61 @@ class FailureTest(Fixture):
                                simulator=lambda *a, rows=rows: {"judgements": rows})
             with self.assertRaises(LLMSchemaError):
                 judge(client, "q", claims)
+
+
+class RewordTest(Fixture):
+    #: Shares no content word with any claim, so word search alone finds nothing.
+    QUESTION = "Is a different vendor contacted?"
+    GUESS = "The adapter never falls back to another provider when one fails."
+
+    def model(self, sentences, verdicts):
+        """Guesses for the first request, then verdicts, keeping what each was sent."""
+        self.sent = []
+
+        def simulate(prompt, schema, system):
+            self.sent.append(json.loads(prompt))
+            if "sentences" in schema["properties"]:
+                return {"sentences": sentences}
+            return {"judgements": [
+                {"id": p["id"], "verdict": v, "quote": q} for p in self.sent[-1]["passages"]
+                for v, q in [verdicts.get(p["text"], ("insufficient", ""))]
+            ]}
+        return LLMClient(LLMConfig.simulation(), simulator=simulate)
+
+    def test_a_rewording_finds_a_claim_the_question_shares_no_words_with(self):
+        client = self.model([self.GUESS], {NEVER: ("supported", "never falls back")})
+        self.assertTrue(self.checked(client).ask(self.QUESTION).refused)
+        answer = self.checked(client, reword=True).ask(self.QUESTION)
+        self.assertEqual(self.labels(answer), [NEVER])
+        self.assertEqual(answer.phrasings, [self.GUESS])
+        self.assertEqual(answer.to_dict()["reword_version"], 1)
+
+    def test_a_guess_is_neither_shown_to_the_judge_nor_returned(self):
+        client = self.model([self.GUESS], {})
+        answer = self.checked(client, reword=True).ask(self.QUESTION)
+        self.assertEqual(answer.refused, REFUSED_NOT_ANSWERED)
+        self.assertEqual(self.sent[0], {"question": self.QUESTION})
+        self.assertNotIn(self.GUESS, json.dumps(self.sent[1]))
+
+    def test_blank_and_surplus_sentences_are_dropped(self):
+        client = self.model([" ", "one", "two\n words", "three", "four"], {})
+        self.assertEqual(reword(client, "q")[0], ["one", "two words", "three"])
+
+    def test_without_rewordings_the_ranking_is_the_plain_one(self):
+        client = self.model([], {NEVER: ("supported", "never falls back")})
+        question = "Does the adapter use another provider?"
+        plain = self.checked(client).ask(question)
+        answer = self.checked(client, reword=True).ask(question)
+        self.assertEqual(answer.scored, plain.scored)
+
+    def test_a_failure_to_reword_raises_unless_fallback_is_permitted(self):
+        question = "How many times does the adapter retry a failed request?"
+        with self.assertRaises(LLMProviderError):
+            self.checked(self.failing(), reword=True).ask(question)
+        answer = self.checked(self.failing(), reword=True, allow_fallback=True,
+                              params=Params(min_coverage=0.3)).ask(question)
+        self.assertEqual(self.labels(answer)[0], RETRIES)
+        self.assertIn("LLMProviderError", answer.check_fallback)
 
 
 class AuthorityTest(Fixture):

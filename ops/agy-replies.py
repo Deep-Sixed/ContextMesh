@@ -12,6 +12,9 @@ For a machine where ``agy`` is signed in and no API key exists. Three steps:
 its sandbox, with no permission granted. Results measure the model behind ``agy``,
 not the provider adapters in ``contextmesh/llm.py``.
 
+A setup that rewords questions needs the three steps twice: the first export has
+the rewordings, and only once those are imported can the second have the verdicts.
+
 ``R.txt`` holds one short line per reply, quotes as offsets into the passage,
 and a checksum, so it can be carried between machines by hand and still verified.
 ``run`` resumes: requests already in ``R.txt`` are not sent again.
@@ -67,6 +70,19 @@ def decode(request, codes):
     return rows
 
 
+def pack(request, data):
+    """Verdicts in the short form; any other reply as JSON."""
+    if "judgements" in request["schema"]["properties"]:
+        return encode(request, data["judgements"])
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def unpack(request, text):
+    if "judgements" in request["schema"]["properties"]:
+        return {"judgements": decode(request, text)}
+    return json.loads(text)
+
+
 def read_lines(path):
     path = Path(path)
     lines = path.read_text(encoding="utf-8").split("\n") if path.exists() else []
@@ -92,7 +108,7 @@ def ask(request, model, timeout):
         )
         reply = json.loads(done.stdout)
     usage = reply["usage"]
-    return encode(request, reply["structured_output"]["judgements"]), [
+    return pack(request, reply["structured_output"]), [
         usage["input_tokens"], usage["output_tokens"], round(reply["duration_seconds"], 1),
         reply["num_turns"]]
 
@@ -137,9 +153,9 @@ def load(args):
     if (held["provider"], held["model"]) != (data["provider"], data["model"]):
         raise SystemExit("that replies file belongs to another model")
     for key, line in lines.items():
-        codes, tokens_in, tokens_out, seconds, turns = line.split(" ")
+        codes, tokens_in, tokens_out, seconds, turns = line.rsplit(" ", 4)
         held["replies"][key] = {
-            "data": {"judgements": decode(data["requests"][key], codes)},
+            "data": unpack(data["requests"][key], codes),
             "usage": {"input_tokens": int(tokens_in), "output_tokens": int(tokens_out),
                       "total_tokens": int(tokens_in) + int(tokens_out)},
             "attempts": 1, "seconds": float(seconds), "turns": int(turns)}

@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .graph import ContextGraph
 from .hybrid import HybridAnswer, HybridRetriever
@@ -89,6 +89,15 @@ PRESETS: Dict[str, Tuple[str, Params]] = {
         coverage=0.0, semantic=0.25, source=0.1, min_coverage=0.6, min_similarity=0.65,
         max_answers=2, margin=0.5)),
 }
+
+
+#: For filling a shortlist that something else will judge, rather than for
+#: answering directly. It trusts meaning more than words and looks further down,
+#: which finds more right claims and more wrong ones. Chosen on suites already
+#: inspected; docs/BENCHMARKS.md has the measurements.
+SHORTLIST = Params(
+    pool=40, coverage=0.0, semantic=0.75, min_coverage=0.6, min_similarity=0.65,
+    max_answers=2, margin=0.5)
 
 
 def default_params(mode: str) -> Params:
@@ -193,14 +202,19 @@ class FusionRetriever(HybridRetriever):
         return [self._vectors[n.label] for n in claims]
 
     # ── signals ──────────────────────────────────────────────────────────
-    def candidates(self, question: str, mode: str, pool: int) -> List[Scored]:
-        """The pool, with every signal the mode allows measured on each claim."""
+    def candidates(
+        self, question: str, mode: str, pool: int, include: Iterable[int] = ()
+    ) -> List[Scored]:
+        """The pool, with every signal the mode allows measured on each claim.
+
+        ``include`` adds claims by index, measured the same way.
+        """
         claims, bm25 = self._index()
-        found: Dict[int, Scored] = {}
+        found: Dict[int, Scored] = {i: Scored(claims[i].id, i) for i in include}
         if mode != SEMANTIC:
             hits = bm25.scored(question, pool)
             for i, _ in hits:
-                found[i] = Scored(claims[i].id, i)
+                found.setdefault(i, Scored(claims[i].id, i))
         if mode != LEXICAL:
             vectors = self._semantic_index()
             similarities = [
@@ -233,11 +247,32 @@ class FusionRetriever(HybridRetriever):
         provenance = self.graph.node(claim_id).provenance
         return provenance.source_id if provenance else None
 
+    def reworded(
+        self, question: str, phrasings: Sequence[str], mode: str, p: Params
+    ) -> Tuple[List[Scored], List[float]]:
+        """Candidates found by the question or any rewording, and their scores.
+
+        Half of a score is how well the claim matches the question itself, half
+        its mean match with the rewordings. The signals on each candidate are
+        the question's own, so ``verify`` never accepts a claim for resembling
+        a rewording.
+        """
+        texts = [question, *phrasings]
+        indices = sorted({c.index for t in texts for c in self.candidates(t, mode, p.pool)})
+        measured = [self.candidates(t, mode, 1, indices) for t in texts]
+        scores = []
+        for own, *others in zip(*measured):
+            guessed = sum(blend(c, mode, p) for c in others) / len(others)
+            scores.append((blend(own, mode, p) + guessed) / 2)
+        return measured[0], scores
+
     def score(
-        self, candidates: Sequence[Scored], q_entities: Sequence[str], mode: str, p: Params
+        self, candidates: Sequence[Scored], q_entities: Sequence[str], mode: str, p: Params,
+        base: Optional[Sequence[float]] = None,
     ) -> List[Scored]:
         """Score and rank in place. Graph signals are read only if they carry weight."""
-        base = [blend(c, mode, p) for c in candidates]
+        if base is None:
+            base = [blend(c, mode, p) for c in candidates]
         if p.uses_graph:
             self.graph_signals(candidates, base, q_entities)
         for c, b in zip(candidates, base):
@@ -272,9 +307,11 @@ class FusionRetriever(HybridRetriever):
             ) / total if total else 0.0
 
     # ── asking ───────────────────────────────────────────────────────────
-    def ranked(self, question: str) -> FusionAnswer:
+    def ranked(self, question: str, phrasings: Sequence[str] = ()) -> FusionAnswer:
         """The candidates in order, before any is accepted: ``scored`` is filled and
-        nothing is answered. Refused only when there is no candidate at all."""
+        nothing is answered. Refused only when there is no candidate at all.
+
+        ``phrasings`` are other texts to search with as well; see ``reworded``."""
         mode, fallback = self.mode, None
         if mode == AUTO:
             mode = COMBINED
@@ -283,13 +320,18 @@ class FusionRetriever(HybridRetriever):
             except SemanticUnavailable as exc:
                 mode, fallback = LEXICAL, str(exc)
         params = self.params or default_params(mode)
-        candidates = self.candidates(question, mode, params.pool)
+        base = None
+        if phrasings:
+            candidates, base = self.reworded(question, phrasings, mode, params)
+        else:
+            candidates = self.candidates(question, mode, params.pool)
         answer = FusionAnswer(question, mode=mode, fallback=fallback)
         if not candidates:
             answer.refused = REFUSED_NO_CANDIDATE
             answer.detail = "no live claim shares a content word with the question"
             return answer
-        answer.scored = self.score(candidates, self._question_entities(question), mode, params)
+        entities = self._question_entities(question)
+        answer.scored = self.score(candidates, entities, mode, params, base)
         return answer
 
     def accept(self, answer: FusionAnswer, claim_ids: Sequence[str]) -> FusionAnswer:
