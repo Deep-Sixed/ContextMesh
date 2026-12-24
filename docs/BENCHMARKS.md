@@ -469,9 +469,14 @@ To use it, with the provider's API key in the environment (`GEMINI_API_KEY`,
     contextmesh ask --checked gemini:MODEL --folder DIR "your question"
 
 That sends each question, and up to 20 sentences with their file paths, to the
-provider. If the key, the model or the provider is missing or fails, it says so
+provider. Without a key, on a machine signed in to the Antigravity CLI, use
+`--checked agy:MODEL` (`agy models` lists them). `agy` is an agent with tools of
+its own, so each request denies all of them; expect about 90 seconds a question.
+
+If the key, the model or the provider is missing or fails, it says so
 and stops; it never falls back to the graph walk. Plain `ask` is unchanged. The
-command calls the provider's API directly, which the measurements below did not.
+command calls a provider's API directly, which the measurements below did not;
+they went through `agy`, before its tools were denied by rule as well as by prompt.
 
 ### How it was run
 

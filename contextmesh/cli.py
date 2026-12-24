@@ -298,14 +298,19 @@ def _provider_model(value: str) -> Tuple[str, str]:
     from .llm import LIVE_PROVIDERS
 
     provider, _, model = value.partition(":")
-    if provider not in LIVE_PROVIDERS or not model.strip():
+    known = (*LIVE_PROVIDERS, "agy")
+    if provider not in known or not model.strip():
         raise argparse.ArgumentTypeError(
-            f"{value!r} is not PROVIDER:MODEL, with PROVIDER one of {', '.join(LIVE_PROVIDERS)}"
+            f"{value!r} is not PROVIDER:MODEL, with PROVIDER one of {', '.join(known)}"
         )
     return provider, model
 
 
 def _checked_client(provider: str, model: str) -> Any:
+    if provider == "agy":
+        from .agy import AgyClient
+
+        return AgyClient(model)
     from .llm import LLMClient, LLMConfig
 
     return LLMClient(LLMConfig.live_from_env(
@@ -339,6 +344,8 @@ def _ask_checked(args: argparse.Namespace) -> int:
     )
     print(f"sending to {provider} ({model}): each question, and up to {CHECKED_SHORTLIST} "
           "sentences with their file paths", file=sys.stderr)
+    if provider == "agy":
+        print("agy takes about 90 seconds a question", file=sys.stderr)
     for question in args.question:
         print(f"\nQ: {question}")
         try:
@@ -571,7 +578,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "--checked", type=_provider_model, metavar="PROVIDER:MODEL",
         help="search by meaning and let a language model accept or refuse each answer; sends "
              "the question and up to 20 sentences to PROVIDER. Needs its API key in the "
-             "environment and 'contextmesh semantic install'",
+             "environment, or PROVIDER agy for a signed-in Antigravity CLI, and "
+             "'contextmesh semantic install'",
     )
     ask.set_defaults(func=cmd_ask)
     health = sub.add_parser("health", help="graph health signals")
