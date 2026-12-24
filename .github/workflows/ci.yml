@@ -16,7 +16,8 @@ concurrency:
 jobs:
   test:
     name: tests · python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -110,7 +111,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install build
+      - run: python -m pip install build "setuptools>=77" wheel
+      - name: The wheel installs nothing outside its own packages
+        env:
+          CONTEXTMESH_REQUIRE_PACKAGING_TESTS: "1"
+        run: python -m unittest -v tests.test_packaging
       - name: Build both distributions without deprecated license metadata
         run: |
           python -m build 2>&1 | tee /tmp/build.txt
@@ -143,7 +148,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install with the optional MCP extra
-        run: pip install -e '.[mcp]'
+        # setuptools and wheel are for tests/test_packaging.py, which builds a
+        # wheel and would otherwise skip; this job allows no skips.
+        run: pip install -e '.[mcp]' "setuptools>=77" wheel
 
       - name: Installing the core alone pulls no dependencies
         run: |
@@ -229,7 +236,8 @@ jobs:
 
   session:
     name: session · survives a restart
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -965,7 +973,8 @@ jobs:
 
   registry:
     name: registry · durable bindings
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1158,7 +1167,8 @@ jobs:
 
   ledger:
     name: ledger · restore and continuity
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1353,7 +1363,8 @@ jobs:
 
   execution:
     name: execution · restore and reschedule
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for ubuntu-latest (26.04); 24.04 still has one.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
