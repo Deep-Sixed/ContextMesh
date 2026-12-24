@@ -117,29 +117,23 @@ class HybridRetriever:
         self.min_coverage = min_coverage
         self.max_answers = max_answers
         self.margin = margin
-        self._index_key: Optional[Tuple[int, int, int]] = None
+        self._index_key: Optional[Tuple[Tuple[str, str], ...]] = None
         self._claims: List[Node] = []
         self._bm25: Optional[BM25] = None
 
     # ── the index follows the graph ──────────────────────────────────────
     def _index(self) -> Tuple[List[Node], BM25]:
-        """BM25 over the live claims, rebuilt whenever that set can have moved.
+        """BM25 over the live claims, rebuilt whenever that set has changed.
 
-        Keyed on the build counter (a refresh is one build), the node count and
-        the number of invalidated nodes (a rejection invalidates without a
-        build), so a claim retired since the last question is never served.
+        Keyed on the claims themselves. Counting them is not enough: a rerun can
+        restore one node while a rejection retires another, which leaves every
+        count the same and a retired claim in the index.
         """
-        graph = self.graph
-        key = (
-            graph.build,
-            len(graph.nodes),
-            sum(1 for n in graph.nodes.values() if n.invalidated or n.pruned),
-        )
+        live = [n for n in self.graph.nodes.values() if n.type is NodeType.CLAIM and n.live]
+        key = tuple((n.id, n.label) for n in live)
         if key != self._index_key or self._bm25 is None:
-            self._claims = [
-                n for n in graph.nodes.values() if n.type is NodeType.CLAIM and n.live
-            ]
-            self._bm25 = BM25([n.label for n in self._claims])
+            self._claims = live
+            self._bm25 = BM25([n.label for n in live])
             self._index_key = key
         return self._claims, self._bm25
 

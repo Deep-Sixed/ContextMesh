@@ -152,6 +152,17 @@ class LiveEvidenceTest(HybridFixture):
         self.assertNotIn(target, again.answer_ids)
         self.assertNotIn(target, [c.claim_id for c in again.candidates])
 
+    def test_retiring_one_claim_while_restoring_another_is_noticed(self):
+        # As a rerun does: the counts of nodes and of retired nodes do not move.
+        claims = {n.label: n for n in self.built.graph.by_type(NodeType.CLAIM)}
+        retired = claims["The Cache Layer holds entries for an hour."]
+        restored = claims["The Index Builder writes shards every night."]
+        question = "How long does the Cache Layer hold entries for, an hour?"
+        restored.invalidated = True
+        self.assertEqual(self.retriever.ask(question).answer_id, retired.id)
+        restored.invalidated, retired.invalidated = False, True
+        self.assertNotIn(retired.id, self.retriever.ask(question).answer_ids)
+
     def test_a_refresh_retires_old_text_and_serves_new_text(self):
         question = "How many times does the Index Builder retry a failed shard?"
         old = self.retriever.ask(question).answer_id
