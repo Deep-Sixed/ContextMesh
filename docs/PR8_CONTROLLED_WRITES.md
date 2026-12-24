@@ -1,5 +1,9 @@
 # PR #8 — Controlled MCP writes
 
+> A design record of the change as it was made. The read-tool list below is
+> the surface at the time. `mesh_explain_as_of` and `mesh_reconstruct_decision`
+> were added later. The README's **MCP** section has the current tools.
+
 PR #7 made execution resumable across process death. PR #8 adds the next boundary: an MCP client may introduce new information and request controlled execution changes without receiving raw authority to rewrite belief or inject executable code.
 
 ## Non-negotiable invariant

@@ -16,6 +16,7 @@ validated locally after provider-native JSON-schema controls are requested.
 
 from __future__ import annotations
 
+import http.client
 import json
 import math
 import os
@@ -325,31 +326,38 @@ class UrllibTransport:
             headers=request.headers,
             method=request.method,
         )
+        # ``http.client.HTTPException`` (a body cut short, a malformed status
+        # line) is not an ``OSError``. It is caught here, including while an
+        # error body is read, so every failure below this line leaves as an
+        # ``LLMError`` rather than escaping as a raw ``http.client`` type.
         try:
-            with self._opener.open(raw, timeout=request.timeout) as response:
-                status = int(response.status)
-                body = _bounded_read(response, request.max_response_bytes)
-                if body is None:
-                    raise LLMResponseTooLargeError(
-                        f"provider response (HTTP {status}) exceeded the "
-                        f"{request.max_response_bytes}-byte limit; refusing to buffer it",
+            try:
+                with self._opener.open(raw, timeout=request.timeout) as response:
+                    status = int(response.status)
+                    body = _bounded_read(response, request.max_response_bytes)
+                    if body is None:
+                        raise LLMResponseTooLargeError(
+                            f"provider response (HTTP {status}) exceeded the "
+                            f"{request.max_response_bytes}-byte limit; refusing to buffer it",
+                            status=status,
+                        )
+                    return HTTPResponse(
                         status=status,
+                        headers={str(k): str(v) for k, v in response.headers.items()},
+                        body=body,
                     )
-                return HTTPResponse(
-                    status=status,
-                    headers={str(k): str(v) for k, v in response.headers.items()},
-                    body=body,
+            except urllib.error.HTTPError as exc:
+                # Nothing reads an error body -- the client acts on the status
+                # alone -- so an oversized one is dropped after the bounded read
+                # and the status still decides: a 4xx fails closed at once, a
+                # 429/5xx is retried. Raising here turned every oversized error
+                # page into a retried "transport" failure that hid the status.
+                body = _bounded_read(exc, request.max_response_bytes) or b""
+                headers = (
+                    {str(k): str(v) for k, v in exc.headers.items()} if exc.headers else {}
                 )
-        except urllib.error.HTTPError as exc:
-            # Nothing reads an error body -- the client acts on the status
-            # alone -- so an oversized one is dropped after the bounded read
-            # and the status still decides: a 4xx fails closed at once, a
-            # 429/5xx is retried. Raising here turned every oversized error
-            # page into a retried "transport" failure that hid the status.
-            body = _bounded_read(exc, request.max_response_bytes) or b""
-            headers = {str(k): str(v) for k, v in exc.headers.items()} if exc.headers else {}
-            return HTTPResponse(status=int(exc.code), headers=headers, body=body)
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                return HTTPResponse(status=int(exc.code), headers=headers, body=body)
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
             raise LLMTransportError("provider request did not return an HTTP response") from exc
 
 

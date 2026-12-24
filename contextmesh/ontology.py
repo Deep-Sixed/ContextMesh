@@ -1,6 +1,6 @@
 """The ontology is a file, not a constant.
 
-``GRAPH.md``, shipped inside this package, is the schema. This module parses it on
+``GRAPH.md`` at the repository root is the schema. This module parses it on
 import so that a change to the documented edge table is immediately a change to
 what the engine will accept. That is the whole point of the "read on every
 write" line in the dashboard: the ontology cannot drift away from the docs
@@ -14,10 +14,20 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, FrozenSet, Iterable, Tuple
 
-# Inside the package, not beside it: the wheel used to install this as a
-# loose top-level site-packages/GRAPH.md, where any other distribution that
-# shipped or removed a file of that name would break `import contextmesh`.
-ONTOLOGY_FILE = Path(__file__).resolve().parent / "GRAPH.md"
+
+def _ontology_file(package: Path) -> Path:
+    """The schema this copy of the package reads.
+
+    A wheel carries it inside the package (``setup.py`` puts it there); a
+    checkout has only the original at the repository root. The packaged copy is
+    looked for first: once installed, the parent directory is
+    ``site-packages``, and a ``GRAPH.md`` there is somebody else's file.
+    """
+    packaged = package / "GRAPH.md"
+    return packaged if packaged.is_file() else package.parent / "GRAPH.md"
+
+
+ONTOLOGY_FILE = _ontology_file(Path(__file__).resolve().parent)
 
 _ROW = re.compile(r"^\|(?P<cells>.+)\|\s*$")
 _PAIR = re.compile(r"(?P<src>[a-z_]+)\s*(?:→|->)\s*(?P<dst>[a-z_]+)")
