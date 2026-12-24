@@ -22,6 +22,7 @@ from contextmesh.llm import (
     LLMProviderError,
     LLMRequestTooLargeError,
     LLMResponseError,
+    LLMResponseTooLargeError,
     LLMSchemaError,
     LLMTransportError,
     UrllibTransport,
@@ -955,12 +956,14 @@ class RedirectRefusalTest(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertEqual(json.loads(response.body), {"ok": True})
 
-    def oversized_server(self, *, status=200):
+    def oversized_server(self, *, status=200, hits=None):
         payload = b"x" * 4096
 
         class Oversized(BaseHTTPRequestHandler):
             def do_POST(self):
                 _drain_body(self)
+                if hits is not None:
+                    hits.append(status)
                 self.send_response(status)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
@@ -974,15 +977,55 @@ class RedirectRefusalTest(unittest.TestCase):
     def test_an_oversized_success_body_is_refused_without_buffering_it(self):
         port = self.oversized_server(status=200)
         request = self.request_to(port, max_response_bytes=1024)
-        with self.assertRaisesRegex(LLMTransportError, "1024-byte limit"):
+        pattern = r"HTTP 200.*1024-byte limit"
+        with self.assertRaisesRegex(LLMResponseTooLargeError, pattern) as caught:
             UrllibTransport()(request)
+        self.assertEqual(caught.exception.status, 200)
+        # Not a transport failure: a response was obtained, so it must not be
+        # retried as if the network had dropped.
+        self.assertNotIsInstance(caught.exception, LLMTransportError)
 
-    def test_an_oversized_error_body_is_refused_the_same_way(self):
-        """A provider returning a huge *error* page is the same memory risk."""
+    def test_an_oversized_error_body_is_dropped_and_the_status_kept(self):
+        """A huge *error* page is the same memory risk, but nothing reads an
+        error body, so it is discarded after the bounded read and the status
+        is what the client acts on."""
         port = self.oversized_server(status=500)
         request = self.request_to(port, max_response_bytes=1024)
-        with self.assertRaisesRegex(LLMTransportError, "1024-byte limit"):
-            UrllibTransport()(request)
+        response = UrllibTransport()(request)
+        self.assertEqual(response.status, 500)
+        self.assertEqual(response.body, b"")
+
+    def client(self):
+        return LLMClient(
+            LLMConfig(provider="openai", model="gpt-test", api_key="sk-not-a-real-key"),
+            transport=UrllibTransport(),
+            sleep=lambda _seconds: None,
+        )
+
+    def test_an_oversized_success_is_not_retried(self):
+        hits = []
+        port = self.oversized_server(status=200, hits=hits)
+        with self.assertRaisesRegex(LLMResponseTooLargeError, "1024-byte limit"):
+            self.client()._send(self.request_to(port, max_response_bytes=1024))
+        self.assertEqual(hits, [200])
+
+    def test_an_oversized_client_error_fails_closed_on_the_first_attempt(self):
+        hits = []
+        port = self.oversized_server(status=400, hits=hits)
+        with self.assertRaises(LLMProviderError) as caught:
+            self.client()._send(self.request_to(port, max_response_bytes=1024))
+        self.assertEqual(caught.exception.status, 400)
+        self.assertIn("failed closed", str(caught.exception))
+        self.assertEqual(hits, [400])
+
+    def test_an_oversized_server_error_keeps_its_retry_semantics(self):
+        hits = []
+        port = self.oversized_server(status=503, hits=hits)
+        client = self.client()
+        with self.assertRaises(LLMProviderError) as caught:
+            client._send(self.request_to(port, max_response_bytes=1024))
+        self.assertEqual(caught.exception.status, 503)
+        self.assertEqual(len(hits), client.config.max_attempts)
 
     def test_a_body_at_exactly_the_limit_is_accepted(self):
         port = self.oversized_server(status=200)
@@ -990,6 +1033,86 @@ class RedirectRefusalTest(unittest.TestCase):
         response = UrllibTransport()(request)
         self.assertEqual(response.status, 200)
         self.assertEqual(len(response.body), 4096)
+
+    def test_an_oversized_response_is_not_retried(self):
+        """The reply was generated and billed; asking again buys another one."""
+        hits: List[int] = []
+        payload = b"x" * 4096
+
+        class Counting(BaseHTTPRequestHandler):
+            def do_POST(self):
+                _drain_body(self)
+                hits.append(1)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(payload)
+
+            def log_message(self, *args):
+                pass
+
+        port = self.serve(Counting)
+        client = LLMClient(
+            LLMConfig(
+                provider="openai",
+                model="gpt-test",
+                api_key="sk-not-a-real-key",
+                max_attempts=3,
+            ),
+            transport=UrllibTransport(),
+            sleep=lambda _seconds: None,
+        )
+        with self.assertRaisesRegex(LLMResponseTooLargeError, "1024-byte limit"):
+            client._send(self.request_to(port, max_response_bytes=1024))
+        self.assertEqual(len(hits), 1)
+
+    def truncating_server(self, *, status):
+        """Announce a chunk, send less of it, hang up: ``IncompleteRead``.
+
+        Chunked on purpose: a short fixed-length body read with a size limit
+        just comes back short, while a short chunk raises from ``http.client``.
+        """
+
+        class Truncating(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def do_POST(self):
+                _drain_body(self)
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+                self.wfile.write(b'100\r\n{"partial":')
+                self.wfile.flush()
+                self.close_connection = True
+
+            def log_message(self, *args):
+                pass
+
+        return self.serve(Truncating)
+
+    def test_a_truncated_body_is_a_transport_error_not_a_raw_http_client_error(self):
+        for status in (200, 500):
+            with self.subTest(status=status):
+                port = self.truncating_server(status=status)
+                with self.assertRaises(LLMTransportError) as caught:
+                    UrllibTransport()(self.request_to(port))
+                self.assertNotIsInstance(caught.exception, LLMResponseTooLargeError)
+
+    def test_a_truncated_body_is_retried_then_fails_closed(self):
+        port = self.truncating_server(status=200)
+        client = LLMClient(
+            LLMConfig(
+                provider="openai",
+                model="gpt-test",
+                api_key="sk-not-a-real-key",
+                max_attempts=2,
+            ),
+            transport=UrllibTransport(),
+            sleep=lambda _seconds: None,
+        )
+        with self.assertRaisesRegex(LLMProviderError, "after 2 attempt"):
+            client._send(self.request_to(port))
 
 
 if __name__ == "__main__":
