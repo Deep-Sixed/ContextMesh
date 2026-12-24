@@ -36,7 +36,7 @@ claims, is sent to the configured provider; rewording sends the question once
 more, on its own. Nothing is sent until ``ask`` is called on a
 ``CheckedRetriever`` someone built with a live client.
 
-Experimental: nothing in ``ask``, the server or the command line uses this.
+Experimental: only ``ask --checked`` uses this. Plain ``ask`` and the server do not.
 """
 
 from __future__ import annotations

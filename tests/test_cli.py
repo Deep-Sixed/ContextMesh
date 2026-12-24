@@ -1,9 +1,16 @@
 import io
+import json
+import os
 import sys
+import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import ExitStack, contextmanager, redirect_stderr, redirect_stdout
+from pathlib import Path
+from unittest import mock
 
 from contextmesh import cli
+from contextmesh.llm import HTTPResponse, LLMClient, LLMConfig
+from contextmesh.semantic import Embedder, SemanticUnavailable
 
 
 class CliEncodingTest(unittest.TestCase):
@@ -24,6 +31,118 @@ class CliEncodingTest(unittest.TestCase):
         self.assertIn("committed -> walkable", output)
         self.assertIn("#", output)
         self.assertNotIn("─", output)
+
+
+NEVER = "The adapter never falls back to another provider."
+RETRIES = "The adapter retries a failed request three times."
+
+
+@contextmanager
+def entered(*managers):
+    with ExitStack() as stack:
+        for manager in managers:
+            stack.enter_context(manager)
+        yield
+
+
+class Letters(Embedder):
+    """A stand-in model: how often each letter occurs."""
+
+    def load(self):
+        pass
+
+    def encode(self, text):
+        v = [float(text.lower().count(c)) for c in "abcdefghijklmnopqrstuvwxyz"]
+        size = sum(x * x for x in v) ** 0.5 or 1.0
+        return [x / size for x in v]
+
+
+class NotInstalled(Embedder):
+    def load(self):
+        raise SemanticUnavailable(SemanticUnavailable.NOT_INSTALLED, "no model here")
+
+
+class CheckedAskTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        (self.folder / "adapter.md").write_text(
+            f"# Retries\n\n{RETRIES}\n{NEVER}\n", encoding="utf-8")
+        self.sent = []
+
+    def model(self, verdicts):
+        def simulate(prompt, schema, system):
+            self.sent.append(json.loads(prompt))
+            if "sentences" in schema["properties"]:
+                return {"sentences": ["No other vendor is tried."]}
+            return {"judgements": [
+                {"id": p["id"], "verdict": v, "quote": p["text"] if v != "insufficient" else ""}
+                for p in self.sent[-1]["passages"]
+                for v in [verdicts.get(p["text"], "insufficient")]
+            ]}
+        return LLMClient(LLMConfig.simulation(), simulator=simulate)
+
+    def ask(self, *argv, client=None, embedder=Letters):
+        out, err = io.StringIO(), io.StringIO()
+        with entered(
+            mock.patch("contextmesh.semantic.MiniLMEmbedder", embedder),
+            mock.patch.object(cli, "_checked_client", return_value=client)
+            if client else mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}),
+            redirect_stdout(out), redirect_stderr(err),
+        ):
+            code = cli.main(["ask", "--folder", str(self.folder), *argv])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_an_accepted_claim_is_printed_with_where_it_came_from(self):
+        code, out, err = self.ask("--checked", "gemini:m", "Which provider is tried next?",
+                                  client=self.model({NEVER: "contradicted"}))
+        self.assertEqual(code, 0)
+        self.assertIn(f"A: {NEVER}", out)
+        self.assertNotIn(RETRIES, out)
+        self.assertIn("adapter.md:", out)
+        self.assertIn("the question assumes is not so", out)
+        self.assertIn("sending to gemini (m)", err)
+        self.assertEqual(self.sent[0], {"question": "Which provider is tried next?"})
+
+    def test_no_accepted_claim_is_a_refusal_not_a_walk(self):
+        code, out, _ = self.ask("--checked", "gemini:m", "How many retries?",
+                                client=self.model({}))
+        self.assertEqual(code, 0)
+        self.assertIn("A: no answer found", out)
+        self.assertNotIn("hops", out)
+
+    def test_a_missing_key_or_model_stops_before_anything_is_sent(self):
+        code, out, err = self.ask("--checked", "gemini:m", "How many retries?")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("GEMINI_API_KEY", err)
+        code, out, err = self.ask("--checked", "gemini:m", "How many retries?",
+                                  client=self.model({}), embedder=NotInstalled)
+        self.assertEqual((code, out, self.sent), (2, "", []))
+        self.assertIn("model_not_installed", err)
+
+    def test_a_provider_failure_is_reported_and_nothing_is_answered(self):
+        failing = LLMClient(
+            LLMConfig(provider="gemini", model="m", api_key="secret-key", max_attempts=1),
+            transport=lambda request: HTTPResponse(500, {}, b"{}"))
+        code, out, err = self.ask("--checked", "gemini:m", "How many retries?", client=failing)
+        self.assertEqual(code, 1)
+        self.assertNotIn("A:", out)
+        self.assertIn("HTTP 500", err)
+        self.assertNotIn("secret-key", out + err)
+
+    def test_the_provider_and_model_must_both_be_named(self):
+        self.assertEqual(cli._provider_model("openrouter:a/b:free"), ("openrouter", "a/b:free"))
+        for value in ("gemini", "gemini:", "other:m"):
+            with self.subTest(value=value), self.assertRaises(SystemExit):
+                self.ask("--checked", value, "q")
+
+    def test_plain_ask_neither_loads_the_model_nor_builds_a_client(self):
+        with mock.patch.object(cli, "_checked_client", side_effect=AssertionError):
+            code, out, err = self.ask("How many times is a failed request retried?",
+                                      embedder=mock.Mock(side_effect=AssertionError))
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("Q: ", out)
 
 
 if __name__ == "__main__":
