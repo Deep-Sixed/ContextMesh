@@ -182,7 +182,7 @@ class FusionRetriever(HybridRetriever):
         self.embedder = embedder or MiniLMEmbedder()
         #: Claim text -> vector, for live claims only.
         self._vectors: Dict[str, Vector] = {}
-        self._vector_key: Optional[Tuple[int, int, int]] = None
+        self._vector_key: Optional[Tuple[Tuple[str, str], ...]] = None
 
     # ── indexes ──────────────────────────────────────────────────────────
     def _semantic_index(self) -> List[Vector]:
