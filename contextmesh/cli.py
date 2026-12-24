@@ -347,7 +347,7 @@ def _ask_checked(args: argparse.Namespace) -> int:
     if provider == "agy":
         print("agy takes about 90 seconds a question", file=sys.stderr)
     for question in args.question:
-        print(f"\nQ: {question}")
+        print(f"\nQ: {question}", flush=True)  # an answer can take a minute, even to a pipe
         try:
             answer = checked.ask(question)
         except LLMError as exc:
@@ -364,7 +364,7 @@ def _ask_checked(args: argparse.Namespace) -> int:
                 print(_where(node))
             if verdicts[claim_id] == "contradicted":
                 print("   (this says something the question assumes is not so)")
-        print(f"   (accepted by {provider} {model}; {answer.tokens} tokens)")
+        print(f"   (accepted by {provider} {model}; {answer.tokens} tokens)", flush=True)
     return 0
 
 
