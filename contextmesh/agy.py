@@ -7,7 +7,7 @@ here, only a local program with its own sign-in.
 **agy is an agent, not a bare model.** It has file, shell and web tools and
 whatever MCP servers its user attached, some perhaps always allowed. The text it
 is handed comes from documents, and a document can contain instructions. So each
-request runs in a new empty directory with every tool denied for that session.
+request runs in a new empty directory with its tools denied for that session.
 In agy a deny rule beats an allow rule. A version of agy that does not know
 ``--settings`` fails instead of running without the rules.
 
@@ -34,7 +34,9 @@ from .llm import (
 )
 
 PROVIDER = "agy"
-#: Every action agy has a permission for.
+#: The tool actions denied. Asked outright to use MCP, a shell, file reads, file writes
+#: and web access, agy 1.5.30 refused each one with these. An action agy adds later
+#: would not be covered until it is listed here.
 DENIED = ("command", "execute_url", "mcp", "read_file", "read_url", "unsandboxed", "write_file")
 SETTINGS = {"permissions": {"deny": [f"{action}(*)" for action in DENIED]}}
 
