@@ -5,6 +5,13 @@ restore (`supersedes`) and location-update parts of slice 3, because a refresh
 without them would reattach a returning sentence to its dead claim and leave
 kept claims pointing at stale lines.
 
+This document was written as the proposal and is kept in that form, so it
+reads in the future tense ("proposes", "will be updated"). Everything it
+proposes is now built: `contextmesh/refresh.py` implements it, and
+`contextmesh-mcp --session DIR --refresh DIR` runs it (see the README's
+*Your own files*). Where the code and this document disagree, the code and
+its tests are the reference.
+
 Phase 1 (PR #48) builds a graph from a folder in one pass. Every change to the
 folder means rebuilding from scratch, at roughly 15 seconds per MB of text, and
 throws away anything built on top of the old graph: decisions, walk history and
