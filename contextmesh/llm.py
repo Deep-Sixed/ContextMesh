@@ -43,16 +43,6 @@ class LLMTransportError(LLMError):
     """No HTTP response was obtained from the configured provider."""
 
 
-class LLMResponseTooLargeError(LLMTransportError):
-    """The provider's reply exceeded ``max_response_bytes``.
-
-    A transport error, because no usable response was obtained, but never
-    retried: the provider has already generated (and billed for) the reply,
-    and asking again for the same request would only buy another one the
-    same size.
-    """
-
-
 class LLMRequestTooLargeError(LLMError):
     """The assembled request body exceeds this client's own outbound limit.
 
@@ -72,6 +62,16 @@ class LLMProviderError(LLMError):
     def __init__(self, message: str, *, status: Optional[int] = None) -> None:
         super().__init__(message)
         self.status = status
+
+
+class LLMResponseTooLargeError(LLMProviderError):
+    """A successful provider response exceeded ``max_response_bytes``.
+
+    Deliberately not an :class:`LLMTransportError`: an HTTP response *was*
+    obtained, and the same request will draw the same oversized reply, so
+    retrying it only re-bills the completion. It fails closed on the first
+    attempt, with the status and the limit in the message.
+    """
 
 
 class LLMResponseError(LLMError):
@@ -295,7 +295,7 @@ class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def _bounded_read(readable: Any, max_bytes: int) -> bytes:
+def _bounded_read(readable: Any, max_bytes: int) -> Optional[bytes]:
     """Read at most ``max_bytes`` and refuse whatever comes after.
 
     ``.read()`` with no argument buffers the whole body regardless of how
@@ -307,9 +307,9 @@ def _bounded_read(readable: Any, max_bytes: int) -> bytes:
     """
     data = readable.read(max_bytes + 1)
     if len(data) > max_bytes:
-        raise LLMResponseTooLargeError(
-            f"provider response exceeded the {max_bytes}-byte limit; refusing to buffer it"
-        )
+        # What an oversized body means depends on the status, so the caller
+        # decides; this only guarantees nothing past limit + 1 is buffered.
+        return None
     return data
 
 
@@ -333,19 +333,30 @@ class UrllibTransport:
         try:
             try:
                 with self._opener.open(raw, timeout=request.timeout) as response:
+                    status = int(response.status)
+                    body = _bounded_read(response, request.max_response_bytes)
+                    if body is None:
+                        raise LLMResponseTooLargeError(
+                            f"provider response (HTTP {status}) exceeded the "
+                            f"{request.max_response_bytes}-byte limit; refusing to buffer it",
+                            status=status,
+                        )
                     return HTTPResponse(
-                        status=int(response.status),
+                        status=status,
                         headers={str(k): str(v) for k, v in response.headers.items()},
-                        body=_bounded_read(response, request.max_response_bytes),
+                        body=body,
                     )
             except urllib.error.HTTPError as exc:
-                body = _bounded_read(exc, request.max_response_bytes)
+                # Nothing reads an error body -- the client acts on the status
+                # alone -- so an oversized one is dropped after the bounded read
+                # and the status still decides: a 4xx fails closed at once, a
+                # 429/5xx is retried. Raising here turned every oversized error
+                # page into a retried "transport" failure that hid the status.
+                body = _bounded_read(exc, request.max_response_bytes) or b""
                 headers = (
                     {str(k): str(v) for k, v in exc.headers.items()} if exc.headers else {}
                 )
                 return HTTPResponse(status=int(exc.code), headers=headers, body=body)
-        except LLMTransportError:
-            raise
         except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
             raise LLMTransportError("provider request did not return an HTTP response") from exc
 
@@ -941,9 +952,6 @@ class LLMClient:
         for attempt in range(1, self.config.max_attempts + 1):
             try:
                 response = self.transport(request)
-            except LLMResponseTooLargeError:
-                # Deterministic for this request, and already paid for once.
-                raise
             except (LLMTransportError, TimeoutError, OSError):
                 if attempt == self.config.max_attempts:
                     raise LLMProviderError(
