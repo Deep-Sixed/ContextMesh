@@ -1,6 +1,6 @@
-# ContextMesh v0.1.2
+# ContextMesh v0.2.0
 
-`v0.1.2` builds the graph from your own files, and fixes the packaging and correctness
+`v0.2.0` builds the graph from your own files, and fixes the packaging and correctness
 bugs found in reviews of `v0.1.1`. A demo session saved by `v0.1.1` loads unchanged. Some
 behavior has changed; see **Changed** before upgrading code that calls the library.
 
