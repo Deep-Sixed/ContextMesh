@@ -1,0 +1,2425 @@
+{
+ "provider": "agy-cli",
+ "model": "gemini-4-neon-low",
+ "prompt_version": 1,
+ "replies": {
+  "008555a88686bc1ff56f06dc": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2055,
+    "output_tokens": 454,
+    "total_tokens": 2509
+   },
+   "attempts": 1,
+   "seconds": 39.4,
+   "turns": 1
+  },
+  "2197f98aa0ce8ac65596116f": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "A deleted file cannot date itself, so give --as-of YYYY-MM-DD or its retirement is recorded as undated.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "without it that evidence is undated , which temporal.py reports as uncertainty rather than guessing.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20956,
+    "output_tokens": 786,
+    "total_tokens": 21742
+   },
+   "attempts": 1,
+   "seconds": 42.5,
+   "turns": 1
+  },
+  "225b2a502b604f03851ee938": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2055,
+    "output_tokens": 472,
+    "total_tokens": 2527
+   },
+   "attempts": 1,
+   "seconds": 40.7,
+   "turns": 1
+  },
+  "27689ac88af4106bb94815aa": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "contradicts , supersedes , supports , depends_on and cites edges are interpretations, so folder ingest writes none.",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2054,
+    "output_tokens": 654,
+    "total_tokens": 2708
+   },
+   "attempts": 1,
+   "seconds": 41.7,
+   "turns": 1
+  },
+  "277c9d133a86bf2c8140f9c4": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2090,
+    "output_tokens": 464,
+    "total_tokens": 2554
+   },
+   "attempts": 1,
+   "seconds": 40.7,
+   "turns": 1
+  },
+  "2c49135b11c2631104b597bd": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2106,
+    "output_tokens": 502,
+    "total_tokens": 2608
+   },
+   "attempts": 1,
+   "seconds": 39.9,
+   "turns": 1
+  },
+  "341102f4d8b2758fb154b6a0": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20933,
+    "output_tokens": 410,
+    "total_tokens": 21343
+   },
+   "attempts": 1,
+   "seconds": 40.0,
+   "turns": 1
+  },
+  "3690d60c3ed8ed276150b6fc": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20986,
+    "output_tokens": 865,
+    "total_tokens": 21851
+   },
+   "attempts": 1,
+   "seconds": 42.4,
+   "turns": 1
+  },
+  "37af3f4175dc3679f364bad2": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20931,
+    "output_tokens": 313,
+    "total_tokens": 21244
+   },
+   "attempts": 1,
+   "seconds": 39.7,
+   "turns": 1
+  },
+  "3ca1ef8ef4981fe67855e6e8": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "Deciding an assumption is false is not offered over MCP.",
+      "verdict": "contradicted"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20921,
+    "output_tokens": 750,
+    "total_tokens": 21671
+   },
+   "attempts": 1,
+   "seconds": 42.1,
+   "turns": 1
+  },
+  "47185405fcd3662eccca82b5": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20986,
+    "output_tokens": 603,
+    "total_tokens": 21589
+   },
+   "attempts": 1,
+   "seconds": 41.3,
+   "turns": 1
+  },
+  "4952b2a61d64d529d610f4e7": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20985,
+    "output_tokens": 503,
+    "total_tokens": 21488
+   },
+   "attempts": 1,
+   "seconds": 40.6,
+   "turns": 1
+  },
+  "4f6d519f2735a3cd16626e37": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20964,
+    "output_tokens": 481,
+    "total_tokens": 21445
+   },
+   "attempts": 1,
+   "seconds": 40.8,
+   "turns": 1
+  },
+  "53e5be715f19ca6ee780ad31": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20930,
+    "output_tokens": 391,
+    "total_tokens": 21321
+   },
+   "attempts": 1,
+   "seconds": 39.7,
+   "turns": 1
+  },
+  "553974b6fcd8aedd49b99010": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20952,
+    "output_tokens": 604,
+    "total_tokens": 21556
+   },
+   "attempts": 1,
+   "seconds": 41.7,
+   "turns": 1
+  },
+  "55b7ba8b1612bae77c93c48a": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "It is not cryptographically authenticated or immutable",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20974,
+    "output_tokens": 664,
+    "total_tokens": 21638
+   },
+   "attempts": 1,
+   "seconds": 41.0,
+   "turns": 1
+  },
+  "5a0688ceea828472fc8238fb": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20923,
+    "output_tokens": 584,
+    "total_tokens": 21507
+   },
+   "attempts": 1,
+   "seconds": 41.7,
+   "turns": 1
+  },
+  "5e75445103c41cc3fbf8cbad": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "contextmesh is already an unrelated published package, so the distribution is named contextmesh-graph",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "The PyPI distribution is contextmesh-graph because the contextmesh distribution name is already owned by an unrelated project.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2132,
+    "output_tokens": 465,
+    "total_tokens": 2597
+   },
+   "attempts": 1,
+   "seconds": 40.4,
+   "turns": 1
+  },
+  "618d90218a710e30f1940640": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2651,
+    "output_tokens": 577,
+    "total_tokens": 3228
+   },
+   "attempts": 1,
+   "seconds": 41.9,
+   "turns": 1
+  },
+  "641226c61a0ed621aafabc09": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2535,
+    "output_tokens": 379,
+    "total_tokens": 2914
+   },
+   "attempts": 1,
+   "seconds": 42.9,
+   "turns": 1
+  },
+  "642a5c32425245c1a88f37f2": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "The id this mints is guaranteed unused in the graph, not merely unused in this DecisionLog object's own history, so it stays fresh across a new DecisionLog constructed over the same (possibly restored) graph.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "Deliberately reads self.graph.nodes , not self.records : the latter is this DecisionLog object's own history and resets to empty for a fresh instance over the same graph (a restored Runner with no decisions= given constructs exactly this).",
+      "verdict": "supported"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2111,
+    "output_tokens": 830,
+    "total_tokens": 2941
+   },
+   "attempts": 1,
+   "seconds": 42.6,
+   "turns": 1
+  },
+  "6a0d9a5017c605c601b837dc": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "UTF-16 is accepted only when a byte-order mark says so",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "UTF-16 is read when a byte-order mark declares it.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "UTF-16 without a byte-order mark is skipped with a reason rather than guessed at.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20981,
+    "output_tokens": 684,
+    "total_tokens": 21665
+   },
+   "attempts": 1,
+   "seconds": 41.3,
+   "turns": 1
+  },
+  "6e5be85a509fffd9376e99d2": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2054,
+    "output_tokens": 518,
+    "total_tokens": 2572
+   },
+   "attempts": 1,
+   "seconds": 40.9,
+   "turns": 1
+  },
+  "70db6d1b75d6535ccd70cd79": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2545,
+    "output_tokens": 369,
+    "total_tokens": 2914
+   },
+   "attempts": 1,
+   "seconds": 41.2,
+   "turns": 1
+  },
+  "7dc7534136ac8688a1640bda": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "its DRIFT node is a stub that reports alignment without checking anything",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p4",
+      "quote": "its DRIFT node is a stub that reports alignment without checking anything.",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 21026,
+    "output_tokens": 692,
+    "total_tokens": 21718
+   },
+   "attempts": 1,
+   "seconds": 42.0,
+   "turns": 1
+  },
+  "81ec2c94262f6a809f59493b": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20941,
+    "output_tokens": 496,
+    "total_tokens": 21437
+   },
+   "attempts": 1,
+   "seconds": 40.3,
+   "turns": 1
+  },
+  "82b5f9f803330226e58d648e": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2069,
+    "output_tokens": 451,
+    "total_tokens": 2520
+   },
+   "attempts": 1,
+   "seconds": 40.6,
+   "turns": 1
+  },
+  "838c1f63ac73a9e7ea2ec517": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "Answer selection blends cosine against the hashed embedding with literal token overlap, 45/55.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2070,
+    "output_tokens": 367,
+    "total_tokens": 2437
+   },
+   "attempts": 1,
+   "seconds": 39.2,
+   "turns": 1
+  },
+  "851927e3af8c2540ab64f85c": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2051,
+    "output_tokens": 695,
+    "total_tokens": 2746
+   },
+   "attempts": 1,
+   "seconds": 41.8,
+   "turns": 1
+  },
+  "860b9a2d891dbffa58aeb2d6": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "Registry selection is deployment configuration; no MCP request, checkpoint field, module path, or import string can choose executable code.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p4",
+      "quote": "A task may have either — a plain callable runs perfectly well in memory and simply cannot be checkpointed — but never both, because two sources of truth for \"which code is this\" can disagree, and the checkpoint would record the wrong one.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p5",
+      "quote": "A repair that swaps the code has to swap the name of the code too.",
+      "verdict": "supported"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2080,
+    "output_tokens": 1539,
+    "total_tokens": 3619
+   },
+   "attempts": 1,
+   "seconds": 46.7,
+   "turns": 1
+  },
+  "8801b19d8428c786b04911e9": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "--artifact additionally strips the document skeleton, for hosts that supply their own / / and wrap the fragment.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20932,
+    "output_tokens": 640,
+    "total_tokens": 21572
+   },
+   "attempts": 1,
+   "seconds": 41.9,
+   "turns": 1
+  },
+  "91269ca5448c83efa651816e": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2056,
+    "output_tokens": 524,
+    "total_tokens": 2580
+   },
+   "attempts": 1,
+   "seconds": 40.6,
+   "turns": 1
+  },
+  "92bd84317b9b65395041b84f": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2090,
+    "output_tokens": 454,
+    "total_tokens": 2544
+   },
+   "attempts": 1,
+   "seconds": 40.2,
+   "turns": 1
+  },
+  "9a9396a5ad0a16003819b583": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "Reports that can affect durable session integrity, controlled-write authority, package installation, or recovery behavior are treated as release blockers until triaged.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "Publication is triggered only by a published GitHub release whose tag exactly matches the package version.",
+      "verdict": "supported"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20963,
+    "output_tokens": 561,
+    "total_tokens": 21524
+   },
+   "attempts": 1,
+   "seconds": 41.2,
+   "turns": 1
+  },
+  "a0431b6d59db81406a5c2b84": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2096,
+    "output_tokens": 722,
+    "total_tokens": 2818
+   },
+   "attempts": 1,
+   "seconds": 41.8,
+   "turns": 1
+  },
+  "a0a92370670bda317a6afe84": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "The entries carry no wall-clock time either; the package promises byte-identical builds across processes and hash seeds, and a timestamp would be the one field that could not be reproduced.",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2100,
+    "output_tokens": 718,
+    "total_tokens": 2818
+   },
+   "attempts": 1,
+   "seconds": 41.8,
+   "turns": 1
+  },
+  "a120598457e044d199b581b0": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2057,
+    "output_tokens": 565,
+    "total_tokens": 2622
+   },
+   "attempts": 1,
+   "seconds": 40.8,
+   "turns": 1
+  },
+  "a149c8c551fb28e56de9afc1": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2075,
+    "output_tokens": 407,
+    "total_tokens": 2482
+   },
+   "attempts": 1,
+   "seconds": 39.9,
+   "turns": 1
+  },
+  "a29cda03e734ae0f5b17c499": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2110,
+    "output_tokens": 501,
+    "total_tokens": 2611
+   },
+   "attempts": 1,
+   "seconds": 40.9,
+   "turns": 1
+  },
+  "a7bfe5c8f472a11f59770ef2": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2566,
+    "output_tokens": 635,
+    "total_tokens": 3201
+   },
+   "attempts": 1,
+   "seconds": 44.6,
+   "turns": 1
+  },
+  "a874b1c97740aa718b71c756": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "Nothing is written when nothing changed, on --dry-run , or if the refresh raises: the generation on disk keeps serving.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p4",
+      "quote": "With dry_run the graph is not touched: the report says what would change and what would fall.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2049,
+    "output_tokens": 900,
+    "total_tokens": 2949
+   },
+   "attempts": 1,
+   "seconds": 42.6,
+   "turns": 1
+  },
+  "a98c53cf722b23d8d7b24520": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20963,
+    "output_tokens": 516,
+    "total_tokens": 21479
+   },
+   "attempts": 1,
+   "seconds": 41.8,
+   "turns": 1
+  },
+  "af0ca7e4b2adb58780501c1e": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2549,
+    "output_tokens": 396,
+    "total_tokens": 2945
+   },
+   "attempts": 1,
+   "seconds": 39.5,
+   "turns": 1
+  },
+  "b20df9274e701670f698738c": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "The 0.1.x line is the first supported public release line.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2051,
+    "output_tokens": 519,
+    "total_tokens": 2570
+   },
+   "attempts": 1,
+   "seconds": 40.5,
+   "turns": 1
+  },
+  "b613dc32dbb76b78da757e5d": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2599,
+    "output_tokens": 545,
+    "total_tokens": 3144
+   },
+   "attempts": 1,
+   "seconds": 40.1,
+   "turns": 1
+  },
+  "b7d22d970f474ff0aa748d39": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "frozen=True stops an attribute being rebound, but it leaves a nested dict -- or a dict sitting inside a tuple -- fully writable, so a caller could edit a projection in place and watch the edit surface again in to_dict .",
+      "verdict": "supported"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2052,
+    "output_tokens": 615,
+    "total_tokens": 2667
+   },
+   "attempts": 1,
+   "seconds": 41.5,
+   "turns": 1
+  },
+  "b944df37effd49e795c26d90": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "python -m contextmesh export runs it and writes the dashboard's data.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2063,
+    "output_tokens": 662,
+    "total_tokens": 2725
+   },
+   "attempts": 1,
+   "seconds": 41.4,
+   "turns": 1
+  },
+  "c4c0fd61611bd07d29ff29b8": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2066,
+    "output_tokens": 512,
+    "total_tokens": 2578
+   },
+   "attempts": 1,
+   "seconds": 40.5,
+   "turns": 1
+  },
+  "c6490fe9a76c82515fa656ec": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2072,
+    "output_tokens": 489,
+    "total_tokens": 2561
+   },
+   "attempts": 1,
+   "seconds": 39.9,
+   "turns": 1
+  },
+  "c7ba35dba8b8813635e0d12a": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 21017,
+    "output_tokens": 540,
+    "total_tokens": 21557
+   },
+   "attempts": 1,
+   "seconds": 40.6,
+   "turns": 1
+  },
+  "c86928fada028e1826e5db66": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2049,
+    "output_tokens": 440,
+    "total_tokens": 2489
+   },
+   "attempts": 1,
+   "seconds": 40.6,
+   "turns": 1
+  },
+  "cc7360118b8f0d7723d9c29f": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 21000,
+    "output_tokens": 463,
+    "total_tokens": 21463
+   },
+   "attempts": 1,
+   "seconds": 39.8,
+   "turns": 1
+  },
+  "cd891baddff43ded28fa6df7": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or OpenRouter key.",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2060,
+    "output_tokens": 564,
+    "total_tokens": 2624
+   },
+   "attempts": 1,
+   "seconds": 41.7,
+   "turns": 1
+  },
+  "d7730314ffb2a4cc4c016b3f": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2053,
+    "output_tokens": 406,
+    "total_tokens": 2459
+   },
+   "attempts": 1,
+   "seconds": 39.8,
+   "turns": 1
+  },
+  "de188595884ef069cd9d13b6": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "Keys only — never the callables, their module paths or their qualified names, since any of those would be a route back to importing code the checkpoint named.",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "no MCP request, checkpoint field, module path, or import string can choose executable code.",
+      "verdict": "contradicted"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 21039,
+    "output_tokens": 934,
+    "total_tokens": 21973
+   },
+   "attempts": 1,
+   "seconds": 43.3,
+   "turns": 1
+  },
+  "dfb9e6a2f4f0fad032fef26d": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 21089,
+    "output_tokens": 762,
+    "total_tokens": 21851
+   },
+   "attempts": 1,
+   "seconds": 42.1,
+   "turns": 1
+  },
+  "e039cd1ae7530bf6c752a570": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2056,
+    "output_tokens": 468,
+    "total_tokens": 2524
+   },
+   "attempts": 1,
+   "seconds": 39.7,
+   "turns": 1
+  },
+  "e51d56a041d67c480e49d54c": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2597,
+    "output_tokens": 407,
+    "total_tokens": 3004
+   },
+   "attempts": 1,
+   "seconds": 40.2,
+   "turns": 1
+  },
+  "ed9cbff4b67ce887507736dc": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "One cell per walk: 1 resolved, 0 dead end.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2053,
+    "output_tokens": 354,
+    "total_tokens": 2407
+   },
+   "attempts": 1,
+   "seconds": 39.9,
+   "turns": 1
+  },
+  "f1e79b20adbb620fc4adcfc2": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2574,
+    "output_tokens": 476,
+    "total_tokens": 3050
+   },
+   "attempts": 1,
+   "seconds": 40.1,
+   "turns": 1
+  },
+  "f8350d12f559895d30ac912d": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 2051,
+    "output_tokens": 432,
+    "total_tokens": 2483
+   },
+   "attempts": 1,
+   "seconds": 39.6,
+   "turns": 1
+  },
+  "f9d994c776a46029fd96bd23": {
+   "data": {
+    "judgements": [
+     {
+      "id": "p1",
+      "quote": "The refresh state is recovered from the graph (step 2), so SESSION_VERSION stays at 2.",
+      "verdict": "supported"
+     },
+     {
+      "id": "p2",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p3",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p4",
+      "quote": "",
+      "verdict": "insufficient"
+     },
+     {
+      "id": "p5",
+      "quote": "",
+      "verdict": "insufficient"
+     }
+    ]
+   },
+   "usage": {
+    "input_tokens": 20983,
+    "output_tokens": 750,
+    "total_tokens": 21733
+   },
+   "attempts": 1,
+   "seconds": 41.7,
+   "turns": 1
+  }
+ }
+}

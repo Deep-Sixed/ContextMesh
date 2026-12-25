@@ -382,8 +382,85 @@ does not test those features, or a graph built differently.
    a model judging supported, contradicted or insufficient through the existing
    provider adapters, with the deterministic path kept. Correct claims are in
    the top three for 20 questions but returned for 12.
+   *Tried:* see [Answer check](#answer-check). It works.
 2. **Assembling answers from several claims.** This is where following typed
    edges could help, and ranking single sentences cannot show it.
+
+## Answer check
+
+A language model reads the five closest claims from BM25 + semantic and decides
+which of them answer the question (`contextmesh/answercheck.py`). Optional, and
+off unless code builds a `CheckedRetriever`. The ranking is identical in both
+rows below; only the decision to accept a claim differs. "Local check" is the
+word-and-similarity threshold from the section above.
+
+### How it was run
+
+- **Questions:** `bench/independent-v2.json`, 62 new questions by a separate
+  model that saw only the raw files. Frozen before any model had judged
+  anything, and scored once. The corpus is the same as for v1.
+- **Model:** `gemini-4-neon-low`, prompt version 1, through the Antigravity CLI
+  (`agy`), because no API key was available. `agy` wraps each request in its own
+  agent instructions, so this measures that model behind that tool. The Gemini
+  adapter in `contextmesh/llm.py` was not exercised.
+- **Settings:** five claims per question, fixed before any reply was seen. The
+  plan had been to compare several sizes on the development suites; that was
+  dropped to save quota, so five is a guess and not a tuned value.
+- **Replies are recorded** in `ops/answer-check/`. This replays the result
+  without a key, but needs the embedding model:
+
+      python ops/answer-check.py --replies ops/answer-check/v2.json --replay bench/independent-v2.json
+
+### Results
+
+| Suite | Check | Correct | Wrong | Declined, answerable | Unanswerable refused | Confident errors | Tokens |
+|---|---|---|---|---|---|---|---|
+| **independent-v2** | local | 6/46 | 4 | 36 | 12/16 | 8 | 13 |
+| | model | **16/46** | 5 | 25 | **16/16** | **5** | 34 |
+| contextmesh-docs (development) | local | 18/32 | 4 | 10 | 8/8 | 4 | 39 |
+| | model | 23/32 | 2 | 7 | 8/8 | 2 | 52 |
+| contextmesh-code (development) | local | 14/18 | 1 | 3 | 6/6 | 1 | 59 |
+| | model | 15/18 | 2 | 1 | 6/6 | 2 | 61 |
+
+On independent-v2 the model check gained 10 questions and lost none (sign test
+p = 0.002).
+
+| independent-v2, correct by kind | Straightforward | Paraphrase | False premise | Multi-document |
+|---|---|---|---|---|
+| local | 3/14 | 0/16 | 2/8 | 1/8 |
+| model | 8/14 | 1/16 | 5/8 | 2/8 |
+
+### What it says
+
+- **The check works.** More right answers, fewer confident errors, and every
+  unanswerable question refused.
+- **Finding the claim is now the limit.** A correct claim was among the five
+  for only 16 of 46 questions, and all 16 were answered correctly. No better
+  judge could have scored higher on these shortlists.
+- **Paraphrase is still unsolved.** 1 of 16. For the other 15 no correct claim
+  reached the model, so it declined or, once, accepted a wrong one.
+- **Multi-document questions are still mostly unanswered.** One of 8 got a claim
+  from every source it needed.
+- **It is slow and heavy this way.** A median of 41 seconds per question, and
+  about 9,100 input tokens as `agy` reports them, most of it the tool's own
+  instructions. A direct API call would send far less; that was not measured.
+
+### How far to trust it
+
+- **One model, one run, 46 answerable questions, one corpus.** The corpus is
+  this project's own documentation and source.
+- **Scoring by phrase is still strict.** By the implementer's reading, 2 of the
+  5 wrong answers are right ones from a sentence the author did not list, such as
+  "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or
+  OpenRouter key" for a question that assumes a fallback order. Scores were left
+  as frozen.
+- **independent-v2 is now inspected.** It is a regression check from here on.
+
+### What would move it
+
+Getting the right claim into the shortlist: sending more than five, a stronger
+embedding model, or rewording the question before searching. Any of these needs
+a new set of questions to confirm it.
 
 ## Limits
 
@@ -395,7 +472,7 @@ does not test those features, or a graph built differently.
 - **Scoring is lexical:** an expected phrase in an accepted file. A correct
   answer worded differently is scored wrong, and a sentence that merely
   repeats the phrase is scored right.
-- **No language model reads the result.** Token counts measure what would be
+- **No language model reads the result,** except in the answer check. Token counts measure what would be
   handed to one, not what it would conclude.
 - **Graphify's "70× fewer tokens" is not tested here.** This measures
   ContextMesh only.
