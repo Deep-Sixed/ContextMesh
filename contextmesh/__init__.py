@@ -88,7 +88,7 @@ from .traverse import DeadEnd, Walk, Walker
 
 # The only copy of the version: pyproject.toml reads the distribution version
 # from here, and contextmesh_mcp re-exports it.
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 __all__ = [
     "LIVE_PROVIDERS",
