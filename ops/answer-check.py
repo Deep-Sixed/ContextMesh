@@ -2,7 +2,7 @@
 """Measure the model answer check (contextmesh/answercheck.py) against the local one.
 
     CONTEXTMESH_LLM_PROVIDER=gemini CONTEXTMESH_LLM_MODEL=... GEMINI_API_KEY=... \\
-        python ops/answer-check.py --replies FILE [--shortlist 3,5] SUITE...
+        python ops/answer-check.py --replies FILE [--setup top5,reworded] SUITE...
     python ops/answer-check.py --replies FILE --replay SUITE...   # no key, no network
 
 Without a key but with the Antigravity CLI signed in somewhere, export the
@@ -10,13 +10,15 @@ requests and answer them there; see ops/agy-replies.py.
 
 Needs the local embedding model: ``contextmesh semantic install``.
 
-Both sides retrieve and rank identically (``bm25+semantic``); only acceptance
-differs, so a difference is the check's. Every reply is saved to ``--replies``
+``top5`` retrieves and ranks exactly as the local check does (``bm25+semantic``),
+so a difference between those two is the check's. ``wide`` sends 20 claims ranked
+mostly by meaning, and ``reworded`` also searches with the model's rewordings of
+the question. Every reply is saved to ``--replies``
 under a hash of the exact request, model included. A second run, or anyone
 without a key, replays the same replies and gets the same table.
 
-Sends each question and its shortlisted claims to the provider. Choose
-``--shortlist`` on the development suites, then run an unseen suite once.
+Sends each question and its shortlisted claims to the provider. Choose a setup
+on inspected suites, then run an unseen suite once.
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from itertools import combinations
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -57,6 +60,12 @@ from contextmesh.llm import (  # noqa: E402
 from contextmesh.semantic import MiniLMEmbedder  # noqa: E402
 
 LOCAL = "local check"
+#: name: (label, retrieval parameters, claims sent, whether to reword first)
+SETUPS = {
+    "top5": ("model check, top 5", fusion.PRESETS["bm25+semantic"][1], 5, False),
+    "wide": ("model check, wide 20", fusion.SHORTLIST, 20, False),
+    "reworded": ("model check, reworded 20", fusion.SHORTLIST, 20, True),
+}
 
 
 class RecordingClient:
@@ -112,8 +121,9 @@ def main():
     parser.add_argument("--export", metavar="FILE",
                         help="write the requests not yet answered, for ops/agy-replies.py")
     parser.add_argument("--model", help="with --export: the agy model that will answer")
-    parser.add_argument("--shortlist", default=[5], metavar="N[,N...]",
-                        type=lambda text: [int(n) for n in text.split(",")])
+    parser.add_argument("--setup", default=["top5"], metavar="NAME[,NAME...]",
+                        type=lambda text: [SETUPS[n] and n for n in text.split(",")],
+                        help=f"what to measure: {', '.join(SETUPS)} (default top5)")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--json", metavar="FILE")
     args = parser.parse_args()
@@ -144,7 +154,7 @@ def main():
         built = corpus["built"]
         mode, params = fusion.PRESETS["bm25+semantic"]
 
-        def retriever(built=built, mode=mode, params=params):
+        def retriever(params=params, built=built, mode=mode):
             r = fusion.FusionRetriever(built.graph, built.resolver, mode=mode, params=params,
                                        embedder=embedder)
             r.ranked("warm the index")
@@ -153,8 +163,9 @@ def main():
         retrievers = {LOCAL: retriever()}
         spent = {}
         questions = [q["q"] for q in suite["answerable"]] + suite["out_of_scope"]
-        for n in args.shortlist:
-            checked = CheckedRetriever(retriever(), client, shortlist=n)
+        for setup in args.setup:
+            label, wanted, n, rewording = SETUPS[setup]
+            checked = CheckedRetriever(retriever(wanted), client, shortlist=n, reword=rewording)
             client.used = set()
             if args.export:
                 for question in questions:
@@ -169,11 +180,10 @@ def main():
             finally:
                 if not args.replay:
                     client.save()
-            label = f"model check, top {n}"
             retrievers[label] = checked
             used = [client.replies[k] for k in client.used]
             spent[label] = {
-                "calls": len(used),
+                "calls": len(used), "shortlist": n,
                 "input_tokens": sum(r["usage"]["input_tokens"] or 0 for r in used),
                 "output_tokens": sum(r["usage"]["output_tokens"] or 0 for r in used),
                 "median_seconds": round(statistics.median(r["seconds"] for r in used), 2),
@@ -183,15 +193,21 @@ def main():
         result = score_retrievers(suite, corpus, retrievers)
         result["checker"] = {"provider": client.provider, "model": client.model,
                              "prompt_version": PROMPT_VERSION, "spent": spent}
+        labels = [LOCAL, *spent]
         result["comparisons"] = [
-            compare(result, LOCAL, label, key) for label in spent for key in ("correct",)]
+            compare(result, a, b, "correct") for a, b in combinations(labels, 2)]
+        for label, s in spent.items():
+            s["reached"] = sum(
+                1 for r in result["configs"][label]["rows"]
+                if r["first_correct_rank"] and r["first_correct_rank"] <= s["shortlist"])
         results.append(result)
         print(f"Checker: {client.provider} / {client.model}, prompt {PROMPT_VERSION}. "
               "Latency below excludes the model call.\n")
         print(render_ablation(result), "\n")
         for label, s in spent.items():
-            print(f"{label}: {s['calls']} calls, {s['input_tokens']:,} tokens in, "
-                  f"{s['output_tokens']:,} out, median {s['median_seconds']} s")
+            print(f"{label}: right claim sent for {s['reached']}; {s['calls']} calls, "
+                  f"{s['input_tokens']:,} tokens in, {s['output_tokens']:,} out, "
+                  f"median {s['median_seconds']} s a call")
         for c in result["comparisons"]:
             print(f"{c['from']} -> {c['to']}: +{len(c['gained'])} -{len(c['lost'])}, p={c['p']}")
         print()

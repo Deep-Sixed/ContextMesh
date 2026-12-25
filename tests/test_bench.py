@@ -185,18 +185,21 @@ class RepositorySuiteTest(unittest.TestCase):
                     for phrase in source["key_phrases"]:
                         self.assertIn(phrase, source["quote"])
                     self.assertIn(source["path"], expected["paths"])
-            second = load_suite(REPO / "bench" / "independent-v2.json")
-            self.assertEqual(second["corpus"], data["corpus"])
-            asked = {q["q"] for q in second["answerable"]} | set(second["out_of_scope"])
-            self.assertFalse(asked & (mine | others))
-            for expected in second["answerable"]:
-                for source in expected["sources"]:
-                    for stated in source["alternatives"]:
-                        text = (root / stated["path"]).read_text(encoding="utf-8")
-                        self.assertIn(stated["quote"], text)
-                        self.assertTrue(stated["key_phrases"])
-                        for phrase in stated["key_phrases"]:
-                            self.assertIn(phrase, stated["quote"])
+            asked = mine | others
+            for name in ("independent-v2.json", "independent-v3.json"):
+                later = load_suite(REPO / "bench" / name)
+                self.assertEqual(later["corpus"], data["corpus"])
+                fresh = {q["q"] for q in later["answerable"]} | set(later["out_of_scope"])
+                self.assertFalse(fresh & asked)
+                asked |= fresh
+                for expected in later["answerable"]:
+                    for source in expected["sources"]:
+                        for stated in source["alternatives"]:
+                            text = (root / stated["path"]).read_text(encoding="utf-8")
+                            self.assertIn(stated["quote"], text)
+                            self.assertTrue(stated["key_phrases"])
+                            for phrase in stated["key_phrases"]:
+                                self.assertIn(phrase, stated["quote"])
         # The retrievers and the benchmark were kept from the question author.
         names = set()
         with tarfile.open(path.parent / data["corpus"]["archive"]) as tar:

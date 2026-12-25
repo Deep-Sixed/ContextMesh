@@ -14,7 +14,8 @@ _spec = importlib.util.spec_from_file_location("agy_replies", OPS / "agy-replies
 agy = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(agy)
 
-REQUEST = {"prompt": json.dumps({"question": "q", "passages": [
+REQUEST = {"schema": {"properties": {"judgements": {}}}, "prompt": json.dumps({
+    "question": "q", "passages": [
     {"id": "a", "text": "Entries are kept  for one hour."},
     {"id": "b", "text": "The cache is on disk."},
     {"id": "c", "text": "Nothing expires."}]})}
@@ -41,6 +42,13 @@ class AgyRepliesTest(unittest.TestCase):
         codes = agy.encode(REQUEST, list(reversed(rows)))
         self.assertEqual(codes, "S12+17,I,C0+16")
         self.assertEqual(agy.decode(REQUEST, codes), rows)
+
+    def test_other_replies_are_carried_as_json(self):
+        request = {"schema": {"properties": {"sentences": {}}}, "prompt": "{}"}
+        data = {"sentences": ["One  é.", "Two."]}
+        packed = agy.pack(request, data)
+        self.assertNotIn("\n", packed)
+        self.assertEqual(agy.unpack(request, packed), data)
 
     def test_a_quote_not_in_the_passage_stays_invalid(self):
         for quote in ("", "kept for a day"):

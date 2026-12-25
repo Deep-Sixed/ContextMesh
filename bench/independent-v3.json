@@ -1,0 +1,2051 @@
+{
+ "name": "independent-v3",
+ "about": "FROZEN before the wider shortlist or question rewording was run on any of it. Written by a separate model (not the implementer's), as an isolated subagent given only the extracted corpus archive: raw docs and source, with the retrievers, benchmarks, calibration, tests and docs/BENCHMARKS.md withheld. It was not told how the system works and saw no results, weights or earlier questions. The implementer validated it by script and did not read the questions before freezing. Questions sharing 60% or more of their content words with an earlier suite's were dropped by script (count in near_duplicates_dropped); nothing else was edited. shares_earlier_fact counts kept questions with a source quote an earlier independent suite also used. paths and any are derived mechanically. Do not edit: a changed question is a new suite.",
+ "author_notes": "I read the extracted docstrings and comments of the Python files and the Markdown prose, and favoured facts buried in the middle of modules (transport, session I/O, temporal and reconstruction rules, evidence ids, ingest edge cases) over headline claims, defaults and version numbers. Paraphrase questions describe the mechanism without its identifying words; false premises each contradict an explicit sentence; unanswerable items target details next to discussed topics and were checked by searching. Alternatives list restatements found across docs, docstrings and release notes.",
+ "near_duplicates_dropped": 2,
+ "shares_earlier_fact": 14,
+ "evaluation": {
+  "correct": "a returned claim states one of the question's sources: it comes from the path of one of that source's alternatives and contains one of that alternative's key phrases, ignoring case, whitespace and Markdown emphasis",
+  "complete": "multi_document only: every source is stated by some returned claim",
+  "confident_error": "an answered question where no returned claim is correct, or any answer to an out_of_scope question"
+ },
+ "corpus": {
+  "archive": "corpora/independent-v1.tar.gz",
+  "archive_sha256": "e3ab765fe9a400fb9e2c6d44f44a3f469c9ec60a4d58ecbdef00d83c6a6a6db4",
+  "suffixes": [
+   ".markdown",
+   ".md",
+   ".mdx",
+   ".py",
+   ".rst",
+   ".text",
+   ".txt"
+  ],
+  "exclude": [],
+  "fingerprint": "b98a35e3ae4ad1c0",
+  "files": 43
+ },
+ "answerable": [
+  {
+   "q": "In the exported dashboard HTML, why could a graph-derived string end the JSON script element if a raw < were written out?",
+   "category": "straightforward",
+   "reference_answer": "type=application/json does not change how the HTML parser finds </script>, so any graph-derived string can close the element if a raw < is emitted.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/cli.py",
+       "quote": "therefore close the element if a raw ``<`` is emitted. Escaping the three",
+       "key_phrases": [
+        "close the element",
+        "raw ``<`` is emitted"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/cli.py"
+   ],
+   "any": [
+    "close the element",
+    "raw ``<`` is emitted"
+   ]
+  },
+  {
+   "q": "What does the --artifact option of dashboard/bundle.py additionally strip?",
+   "category": "straightforward",
+   "reference_answer": "It strips the document skeleton, for hosts that supply their own doctype/head/body.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "dashboard/bundle.py",
+       "quote": "``--artifact`` additionally strips the document skeleton, for hosts that supply",
+       "key_phrases": [
+        "strips the document skeleton"
+       ]
+      },
+      {
+       "path": "dashboard/bundle.py",
+       "quote": "Drop the document wrapper, keeping the head contents and the body.",
+       "key_phrases": [
+        "Drop the document wrapper"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "dashboard/bundle.py"
+   ],
+   "any": [
+    "strips the document skeleton",
+    "Drop the document wrapper"
+   ]
+  },
+  {
+   "q": "What does the graph health check for missing relationships look for?",
+   "category": "straightforward",
+   "reference_answer": "Entities named by a source but never linked to a claim, so nothing can be said about them.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/health.py",
+       "quote": "entities named by a source but never linked",
+       "key_phrases": [
+        "never linked"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/health.py"
+   ],
+   "any": [
+    "never linked"
+   ]
+  },
+  {
+   "q": "What does it mean if the Runner hits its guard against a plan that keeps re-invalidating itself?",
+   "category": "straightforward",
+   "reference_answer": "The plan has a live cycle that the topological check could not see statically.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "bounded by the graph, not by the runner, so hitting this means the plan",
+       "key_phrases": [
+        "hitting this means the plan"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/execute.py"
+   ],
+   "any": [
+    "hitting this means the plan"
+   ]
+  },
+  {
+   "q": "Is the wall-clock time of a folder ingest (FolderBuild.ingested_at) written into the graph?",
+   "category": "straightforward",
+   "reference_answer": "No. It is reported but kept out of the graph, so a rebuild of the same files is identical.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/ingest.py",
+       "quote": "Wall-clock time this build read the folder. Reported, never written",
+       "key_phrases": [
+        "Reported, never written"
+       ]
+      },
+      {
+       "path": "contextmesh/ingest.py",
+       "quote": "the build read the folder is ``FolderBuild.ingested_at``, reported but kept",
+       "key_phrases": [
+        "reported but kept"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "as `ingested_at` but kept out of the graph, so rebuilding the same files",
+       "key_phrases": [
+        "kept out of the graph"
+       ]
+      },
+      {
+       "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+       "quote": "`ingested_at` (reported only, as in Phase 1).",
+       "key_phrases": [
+        "reported only"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/ingest.py",
+    "docs/PHASE2_INCREMENTAL_REBUILDS.md"
+   ],
+   "any": [
+    "Reported, never written",
+    "reported but kept",
+    "kept out of the graph",
+    "reported only"
+   ]
+  },
+  {
+   "q": "In what order does a folder refresh process file paths?",
+   "category": "straightforward",
+   "reference_answer": "Paths are processed in sorted order.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/refresh.py",
+       "quote": "from it. Paths are processed in sorted order and claims in graph order, so the",
+       "key_phrases": [
+        "processed in sorted order"
+       ]
+      },
+      {
+       "path": "contextmesh/refresh.py",
+       "quote": "# Retire, one evidence node per file, in path order.",
+       "key_phrases": [
+        "in path order"
+       ]
+      },
+      {
+       "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+       "quote": "evidence_id=…). Paths are processed in sorted order, so the order of",
+       "key_phrases": [
+        "processed in sorted order"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/refresh.py",
+    "docs/PHASE2_INCREMENTAL_REBUILDS.md"
+   ],
+   "any": [
+    "processed in sorted order",
+    "in path order",
+    "processed in sorted order"
+   ]
+  },
+  {
+   "q": "What kind of value is the external_id on submitted evidence meant to hold?",
+   "category": "straightforward",
+   "reference_answer": "A foreign system's identifier, such as a CVE number or ticket key, not prose.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/evidence.py",
+       "quote": "#: An external_id is a foreign system's identifier (a CVE number, a ticket",
+       "key_phrases": [
+        "foreign system's identifier",
+        "a CVE number"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/evidence.py"
+   ],
+   "any": [
+    "foreign system's identifier",
+    "a CVE number"
+   ]
+  },
+  {
+   "q": "Why does the LLM HTTP transport refuse to follow redirects?",
+   "category": "straightforward",
+   "reference_answer": "urllib copies request headers onto the redirected request, so following a 30x would hand the Authorization and x-api-key credentials to whatever host the response names.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "only the content headers, so following a 30x hands ``Authorization`` and",
+       "key_phrases": [
+        "following a 30x hands"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/llm.py"
+   ],
+   "any": [
+    "following a 30x hands"
+   ]
+  },
+  {
+   "q": "When two decisions produce the same artefact, which one dates it in the temporal timeline?",
+   "category": "straightforward",
+   "reference_answer": "The earliest producer wins: the artefact existed from the first of them.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/temporal.py",
+       "quote": "The earliest producer wins. Two decisions can produce the same",
+       "key_phrases": [
+        "earliest producer wins"
+       ]
+      },
+      {
+       "path": "contextmesh/temporal.py",
+       "quote": "artefact; it existed from the first of them.",
+       "key_phrases": [
+        "existed from the first"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/temporal.py"
+   ],
+   "any": [
+    "earliest producer wins",
+    "existed from the first"
+   ]
+  },
+  {
+   "q": "How does the resolver break a tie between two candidate entities with the same score?",
+   "category": "straightforward",
+   "reference_answer": "Candidates are sorted, so the tie-break is the entity id, which is stable across processes.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/resolve.py",
+       "quote": "makes the tie-break the entity id, which is stable everywhere.",
+       "key_phrases": [
+        "tie-break the entity id"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/resolve.py"
+   ],
+   "any": [
+    "tie-break the entity id"
+   ]
+  },
+  {
+   "q": "Where does the MCP server report a failed telemetry checkpoint after mesh_ask?",
+   "category": "straightforward",
+   "reference_answer": "To stderr, without turning a good answer into a dead channel.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/server.py",
+       "quote": "observational telemetry is reported to stderr without turning a good answer",
+       "key_phrases": [
+        "reported to stderr"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh_mcp/server.py"
+   ],
+   "any": [
+    "reported to stderr"
+   ]
+  },
+  {
+   "q": "What blast radius is reported for an assumption that has already been rejected?",
+   "category": "straightforward",
+   "reference_answer": "Zero, because the walk follows live edges and its dependants are already invalidated.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/tools.py",
+       "quote": "# A rejected assumption reports a radius of 0, because the walk follows live",
+       "key_phrases": [
+        "radius of 0"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh_mcp/tools.py"
+   ],
+   "any": [
+    "radius of 0"
+   ]
+  },
+  {
+   "q": "Why does the decision walk-back deliberately leave out produces edges?",
+   "category": "straightforward",
+   "reference_answer": "An artefact is what the decision caused rather than something it rested on, so folding them in would make a consequence read as a reason.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/reconstruct.py",
+       "quote": "out on purpose, because an artefact is what the decision caused rather than",
+       "key_phrases": [
+        "what the decision caused"
+       ]
+      },
+      {
+       "path": "contextmesh/reconstruct.py",
+       "quote": "something it rested on, and folding the two would make a consequence read",
+       "key_phrases": [
+        "consequence read"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/reconstruct.py"
+   ],
+   "any": [
+    "what the decision caused",
+    "consequence read"
+   ]
+  },
+  {
+   "q": "How does the ontology parser treat an empty Must carry cell?",
+   "category": "straightforward",
+   "reference_answer": "As a legitimate 'carries nothing beyond the base record' rather than a parse failure.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/ontology.py",
+       "quote": "and an empty cell is a legitimate \"carries",
+       "key_phrases": [
+        "an empty cell is a legitimate"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/ontology.py"
+   ],
+   "any": [
+    "an empty cell is a legitimate"
+   ]
+  },
+  {
+   "q": "In what order are the cells of the dashboard's traversal grid data arranged?",
+   "category": "straightforward",
+   "reference_answer": "One cell per walk, newest last.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/metrics.py",
+       "quote": "One cell per walk: 1 resolved, 0 dead end. Newest last.",
+       "key_phrases": [
+        "Newest last"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/metrics.py"
+   ],
+   "any": [
+    "Newest last"
+   ]
+  },
+  {
+   "q": "If one huge document early in the listing won't fit the size budget, is everything after it left out too?",
+   "category": "paraphrase",
+   "reference_answer": "No. The oversized file is skipped and the walk carries on, so later files can still be admitted.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/ingest.py",
+       "quote": "one that would take the total past it is skipped and the walk goes on, so",
+       "key_phrases": [
+        "skipped and the walk goes on"
+       ]
+      },
+      {
+       "path": "contextmesh/ingest.py",
+       "quote": "a single large file early in the listing does not shut out everything",
+       "key_phrases": [
+        "does not shut out everything"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/ingest.py"
+   ],
+   "any": [
+    "skipped and the walk goes on",
+    "does not shut out everything"
+   ]
+  },
+  {
+   "q": "Why is text lifted from remarks inside source code trusted less than ordinary writing?",
+   "category": "paraphrase",
+   "reference_answer": "Comments drift from the code they describe more readily than prose meant to be read, so they are graded no higher than medium.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/ingest.py",
+       "quote": "# A comment is graded no higher than medium: comments drift from the code",
+       "key_phrases": [
+        "comments drift from the code"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "`medium`, because comments drift from the code they describe. Code itself is",
+       "key_phrases": [
+        "comments drift from the code"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/ingest.py"
+   ],
+   "any": [
+    "comments drift from the code",
+    "comments drift from the code"
+   ]
+  },
+  {
+   "q": "What happens to a .py script that has a syntax error when a folder is read in?",
+   "category": "paraphrase",
+   "reference_answer": "It is refused and skipped (with the line it failed on) rather than guessed at.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/ingest.py",
+       "quote": "not prose. A file that is not valid Python is refused, not guessed at.",
+       "key_phrases": [
+        "refused, not guessed at"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "match every prose use of the word. A file that is not valid Python is skipped",
+       "key_phrases": [
+        "not valid Python is skipped"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/ingest.py"
+   ],
+   "any": [
+    "refused, not guessed at",
+    "not valid Python is skipped"
+   ]
+  },
+  {
+   "q": "How does the client protect itself from a model service that sends back an enormous reply?",
+   "category": "paraphrase",
+   "reference_answer": "It reads at most a byte limit (plus one byte to detect overflow) and refuses anything beyond it.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "Read at most ``max_bytes`` and refuse whatever comes after.",
+       "key_phrases": [
+        "refuse whatever comes after"
+       ]
+      },
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "sending an unbounded response. Reading ``max_bytes + 1`` costs one extra",
+       "key_phrases": [
+        "Reading ``max_bytes + 1``"
+       ]
+      },
+      {
+       "path": "RELEASE_NOTES.md",
+       "quote": "Native structured-output adapters with bounded request/response sizes and redirect refusal.",
+       "key_phrases": [
+        "bounded request/response sizes"
+       ]
+      },
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "so, the same way :func:`_bounded_read` refuses an oversized response",
+       "key_phrases": [
+        "refuses an oversized response"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "RELEASE_NOTES.md",
+    "contextmesh/llm.py"
+   ],
+   "any": [
+    "refuse whatever comes after",
+    "Reading ``max_bytes + 1``",
+    "bounded request/response sizes",
+    "refuses an oversized response"
+   ]
+  },
+  {
+   "q": "On Microsoft's operating system, what must a process that is reading a file have done so another can swap that file out underneath it?",
+   "category": "paraphrase",
+   "reference_answer": "The reader must have opened it opting into delete sharing.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "Windows that works only if the reader opted into delete sharing.",
+       "key_phrases": [
+        "opted into delete sharing"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh_mcp/session.py"
+   ],
+   "any": [
+    "opted into delete sharing"
+   ]
+  },
+  {
+   "q": "A file the commit record listed has vanished by the time someone loading the folder gets to it. What does the loader conclude and do?",
+   "category": "paraphrase",
+   "reference_answer": "A writer must have moved the directory on mid-read, so load re-reads and the caller never sees it.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "sweep — so the *only* way a read of them fails is that a writer moved the",
+       "key_phrases": [
+        "writer moved the"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "So a read that loses that race is re-read rather than reported, and the retry",
+       "key_phrases": [
+        "re-read rather than reported"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "directory on mid-read. ``load`` re-reads; the caller never sees this.",
+       "key_phrases": [
+        "``load`` re-reads"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh_mcp/session.py"
+   ],
+   "any": [
+    "writer moved the",
+    "re-read rather than reported",
+    "``load`` re-reads"
+   ]
+  },
+  {
+   "q": "Why is data forced onto physical storage before the record that points at it gets swapped in?",
+   "category": "paraphrase",
+   "reference_answer": "Otherwise the manifest could reach the disk first and name a file not finished being written, the mixed state generations are meant to rule out.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "Without this the manifest swap can reach the platter first, leaving a",
+       "key_phrases": [
+        "reach the platter first"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "Get a written file onto the disk before anything points at it.",
+       "key_phrases": [
+        "before anything points at it"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh_mcp/session.py"
+   ],
+   "any": [
+    "reach the platter first",
+    "before anything points at it"
+   ]
+  },
+  {
+   "q": "Why isn't a clash with another process that is currently saving treated as the same kind of error as a broken folder?",
+   "category": "paraphrase",
+   "reference_answer": "The directory and session are fine; the only problem is timing, and a caller that wants to retry needs to tell that apart.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "Not a ``SessionError``: the directory is fine, and so is the session. The",
+       "key_phrases": [
+        "the directory is fine"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "only problem is timing, and a caller that wants to wait and retry needs to",
+       "key_phrases": [
+        "only problem is timing"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh_mcp/session.py"
+   ],
+   "any": [
+    "the directory is fine",
+    "only problem is timing"
+   ]
+  },
+  {
+   "q": "Why is there no saved status for a job that is waiting on something else?",
+   "category": "paraphrase",
+   "reference_answer": "Being blocked is a fact about the current round, not about the task, so it is recomputed every run instead of stored and going stale.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "``BLOCKED`` is deliberately absent: being blocked is a fact about the",
+       "key_phrases": [
+        "a fact about the"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "`TaskState` has no `BLOCKED` member for the same reason: being blocked is",
+       "key_phrases": [
+        "has no `BLOCKED` member"
+       ]
+      },
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "recomputed every round from state, ground and dependencies, and storing them",
+       "key_phrases": [
+        "recomputed every round"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/execute.py"
+   ],
+   "any": [
+    "a fact about the",
+    "has no `BLOCKED` member",
+    "recomputed every round"
+   ]
+  },
+  {
+   "q": "If a checker just hands back a plain negative boolean, does that knock down anything built on the premise?",
+   "category": "paraphrase",
+   "reference_answer": "No. A bare False is read as the work being wrong, never as a disproof; it fails only that task.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "# A bare ``False`` is read as \"the work is wrong\", never as a disproof.",
+       "key_phrases": [
+        "never as a disproof"
+       ]
+      },
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "# Tearing down a blast radius is not something to infer from a boolean.",
+       "key_phrases": [
+        "infer from a boolean"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/execute.py"
+   ],
+   "any": [
+    "never as a disproof",
+    "infer from a boolean"
+   ]
+  },
+  {
+   "q": "When fixing a saved job by plugging in different logic, what else has to be changed along with it?",
+   "category": "paraphrase",
+   "reference_answer": "Its durable name (the worker key) must change too; otherwise a restore would bring back the old worker.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "A repair that swaps the code has to swap the *name* of the code too.",
+       "key_phrases": [
+        "swap the *name* of the code"
+       ]
+      },
+      {
+       "path": "docs/PR8_CONTROLLED_WRITES.md",
+       "quote": "changing implementation and changing durable identity are one operation.",
+       "key_phrases": [
+        "changing durable identity",
+        "one operation"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "worker_key=\"auth.hash.bcrypt.v1\")` moves both halves together, and",
+       "key_phrases": [
+        "moves both halves together"
+       ]
+      },
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "Repairing a durable task with a bare ``run=`` is refused, because the",
+       "key_phrases": [
+        "bare ``run=`` is refused"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "which is why repairing a keyed task with a bare `run=` is refused.",
+       "key_phrases": [
+        "bare `run=` is refused"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/execute.py",
+    "docs/PR8_CONTROLLED_WRITES.md"
+   ],
+   "any": [
+    "swap the *name* of the code",
+    "changing durable identity",
+    "one operation",
+    "moves both halves together",
+    "bare ``run=`` is refused",
+    "bare `run=` is refused"
+   ]
+  },
+  {
+   "q": "If I put forward the same premise again after it has been disproven, does it come back to life?",
+   "category": "paraphrase",
+   "reference_answer": "No. Repeating the statement is a no-op that returns the existing record with its rejected status unchanged.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/assumptions.py",
+       "quote": "Re-asking is not a",
+       "key_phrases": [
+        "Re-asking is not a"
+       ]
+      },
+      {
+       "path": "contextmesh/assumptions.py",
+       "quote": "Same statement, called again, is a true no-op: it returns the",
+       "key_phrases": [
+        "a true no-op"
+       ]
+      },
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "A rejected assumption is never edited back to life — it stays rejected,",
+       "key_phrases": [
+        "it stays rejected"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "A rejected assumption is never edited back to life.",
+       "key_phrases": [
+        "never edited back to life"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/assumptions.py",
+    "contextmesh/execute.py"
+   ],
+   "any": [
+    "Re-asking is not a",
+    "a true no-op",
+    "it stays rejected",
+    "never edited back to life"
+   ]
+  },
+  {
+   "q": "If only a relationship is made conditional on a premise, do the two things it connects get knocked out when the premise fails?",
+   "category": "paraphrase",
+   "reference_answer": "No. The edge is invalidated, but its endpoints fall only if propagation reaches them; a node that must fall needs its own depends_on.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/assumptions.py",
+       "quote": "does not, by itself, invalidate ``edge.src`` or ``edge.dst`` — a node",
+       "key_phrases": [
+        "does not, by itself, invalidate"
+       ]
+      },
+      {
+       "path": "GRAPH.md",
+       "quote": "binding an edge is not a second way to reach a node. `src` and `dst` fall only",
+       "key_phrases": [
+        "not a second way to reach"
+       ]
+      },
+      {
+       "path": "contextmesh/assumptions.py",
+       "quote": "endpoints do not fall *because* the edge is bound; only `radius`, which",
+       "key_phrases": [
+        "do not fall *because*"
+       ]
+      },
+      {
+       "path": "GRAPH.md",
+       "quote": "bound `mentions` or `supports` edge, say, does not pull its endpoints down",
+       "key_phrases": [
+        "does not pull its endpoints down"
+       ]
+      },
+      {
+       "path": "GRAPH.md",
+       "quote": "Binding an edge no longer",
+       "key_phrases": [
+        "Binding an edge no longer"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "GRAPH.md",
+    "contextmesh/assumptions.py"
+   ],
+   "any": [
+    "does not, by itself, invalidate",
+    "not a second way to reach",
+    "do not fall *because*",
+    "does not pull its endpoints down",
+    "Binding an edge no longer"
+   ]
+  },
+  {
+   "q": "Why won't the system take a loose value like a bare month name as a timestamp?",
+   "category": "paraphrase",
+   "reference_answer": "Accepting looser forms would let strings like 'March' sort against real dates and silently decide what a decision-maker knew.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/temporal.py",
+       "quote": "Accepting anything looser would let ``\"at plan time\"`` or ``\"March\"`` sort",
+       "key_phrases": [
+        "Accepting anything looser"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/temporal.py"
+   ],
+   "any": [
+    "Accepting anything looser"
+   ]
+  },
+  {
+   "q": "Why does the history feature never ask the computer what time it is right now?",
+   "category": "paraphrase",
+   "reference_answer": "It would make reconstructions non-reproducible across runs and put a value in the graph that no source vouches for.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/temporal.py",
+       "quote": "There is no wall clock anywhere in this module. ``datetime.now()`` would make a",
+       "key_phrases": [
+        "There is no wall clock"
+       ]
+      },
+      {
+       "path": "contextmesh/temporal.py",
+       "quote": "reconstruction non-reproducible across runs and would put a value in the graph",
+       "key_phrases": [
+        "non-reproducible across runs"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/temporal.py"
+   ],
+   "any": [
+    "There is no wall clock",
+    "non-reproducible across runs"
+   ]
+  },
+  {
+   "q": "For a choice that carries no date from any document, what gets listed as having supported it when it was made?",
+   "category": "paraphrase",
+   "reference_answer": "Nothing: stood_on stays empty and the dated material is reported as later.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/reconstruct.py",
+       "quote": "A decision with no source date has no grounding clock, so nothing can be",
+       "key_phrases": [
+        "no grounding clock"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/reconstruct.py"
+   ],
+   "any": [
+    "no grounding clock"
+   ]
+  },
+  {
+   "q": "Why doesn't the same unmatched word, seen on many questions, keep pushing up the tally of failed names?",
+   "category": "paraphrase",
+   "reference_answer": "Only distinct mentions are counted; counting attempts would make the signal measure traffic rather than the graph.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/resolve.py",
+       "quote": "Distinct mentions that never resolved, first attempt each.",
+       "key_phrases": [
+        "Distinct mentions",
+        "first attempt each"
+       ]
+      },
+      {
+       "path": "contextmesh/resolve.py",
+       "quote": "question — counting attempts would make the health signal a measure of",
+       "key_phrases": [
+        "counting attempts would make"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/resolve.py"
+   ],
+   "any": [
+    "Distinct mentions",
+    "first attempt each",
+    "counting attempts would make"
+   ]
+  },
+  {
+   "q": "What figure stands in for latency on the dashboard?",
+   "category": "paraphrase",
+   "reference_answer": "The number of nodes expanded, scaled to milliseconds.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/metrics.py",
+       "quote": "Nodes expanded is the honest proxy for traversal cost; scale to ms.",
+       "key_phrases": [
+        "Nodes expanded",
+        "scale to ms"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/metrics.py"
+   ],
+   "any": [
+    "Nodes expanded",
+    "scale to ms"
+   ]
+  },
+  {
+   "q": "Why isn't marking the telemetry record classes as unchangeable enough to protect them?",
+   "category": "paraphrase",
+   "reference_answer": "frozen=True only stops attribute rebinding; nested dicts, including those inside tuples, stay writable.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/telemetry.py",
+       "quote": "Immutability here is deep, not shallow. ``frozen=True`` stops an attribute",
+       "key_phrases": [
+        "``frozen=True`` stops"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/telemetry.py"
+   ],
+   "any": [
+    "``frozen=True`` stops"
+   ]
+  },
+  {
+   "q": "Why is a reported observation identified by its complete hash rather than the usual short label-style id?",
+   "category": "paraphrase",
+   "reference_answer": "A canonical evidence payload starts with constant envelope keys, so the short slug had almost no distinguishing bits and distinct observations collided.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/evidence.py",
+       "quote": "which left 24 bits to separate observations: two distinct ones collide after",
+       "key_phrases": [
+        "left 24 bits"
+       ]
+      },
+      {
+       "path": "contextmesh/evidence.py",
+       "quote": "for untrusted, high-volume input, so it is the last place to spend a",
+       "key_phrases": [
+        "the last place to spend"
+       ]
+      },
+      {
+       "path": "contextmesh/evidence.py",
+       "quote": "A canonical evidence payload puts no signal there at all. It opens with the",
+       "key_phrases": [
+        "puts no signal there"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/evidence.py"
+   ],
+   "any": [
+    "left 24 bits",
+    "the last place to spend",
+    "puts no signal there"
+   ]
+  },
+  {
+   "q": "When is the session.lock file cleaned up after a save finishes?",
+   "category": "false_premise",
+   "reference_answer": "It is not: the lock file is created once and never deleted.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "The lock file is created once and never deleted. Deleting it on release",
+       "key_phrases": [
+        "never deleted"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "session.lock           the writer lock, created once and never deleted",
+       "key_phrases": [
+        "never deleted"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh_mcp/session.py"
+   ],
+   "any": [
+    "never deleted",
+    "never deleted"
+   ]
+  },
+  {
+   "q": "How does the LLM client choose which evidence to trim when a prompt is over the outbound size limit?",
+   "category": "false_premise",
+   "reference_answer": "It trims nothing; an oversized request is refused.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "Raised before the request is ever sent: nothing here truncates a prompt",
+       "key_phrases": [
+        "nothing here truncates a prompt"
+       ]
+      },
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "The one honest response to an oversized request is to refuse it and say",
+       "key_phrases": [
+        "refuse it"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/llm.py"
+   ],
+   "any": [
+    "nothing here truncates a prompt",
+    "refuse it"
+   ]
+  },
+  {
+   "q": "At what point does a refresh delete an entity that is no longer mentioned often enough to qualify?",
+   "category": "false_premise",
+   "reference_answer": "Never: names that stop qualifying are kept.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+       "quote": "**Names that stop qualifying are kept.**",
+       "key_phrases": [
+        "stop qualifying are kept"
+       ]
+      },
+      {
+       "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+       "quote": "Entities are never invalidated by a refresh.",
+       "key_phrases": [
+        "never invalidated by a refresh"
+       ]
+      },
+      {
+       "path": "contextmesh/ingest.py",
+       "quote": "grade can rise but an entity is never removed.",
+       "key_phrases": [
+        "never removed"
+       ]
+      },
+      {
+       "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+       "quote": "once qualified is never removed, so its links stay.",
+       "key_phrases": [
+        "never removed"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/ingest.py",
+    "docs/PHASE2_INCREMENTAL_REBUILDS.md"
+   ],
+   "any": [
+    "stop qualifying are kept",
+    "never invalidated by a refresh",
+    "never removed",
+    "never removed"
+   ]
+  },
+  {
+   "q": "How long will a reader wait to get the writer lock while a checkpoint is in progress?",
+   "category": "false_premise",
+   "reference_answer": "Readers never take the lock.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "README.md",
+       "quote": "Readers never take it.",
+       "key_phrases": [
+        "Readers never take it"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "**A checkpoint must not make a live session look broken.** Readers take no lock",
+       "key_phrases": [
+        "Readers take no lock"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "Mesh readers are lock-free by design, so the open takes that share mode",
+       "key_phrases": [
+        "readers are lock-free"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh_mcp/session.py"
+   ],
+   "any": [
+    "Readers never take it",
+    "Readers take no lock",
+    "readers are lock-free"
+   ]
+  },
+  {
+   "q": "What time zone are the run ledger's entry timestamps recorded in?",
+   "category": "false_premise",
+   "reference_answer": "There are none: the ledger contains no wall-clock timestamps.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/execute.py",
+       "quote": "There are no wall-clock timestamps in it.",
+       "key_phrases": [
+        "no wall-clock timestamps"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "meaningful. There are no timestamps either: this package promises builds that",
+       "key_phrases": [
+        "There are no timestamps"
+       ]
+      },
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "silently rendered. The entries carry no wall-clock time either; the package",
+       "key_phrases": [
+        "no wall-clock time"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/execute.py",
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "no wall-clock timestamps",
+    "There are no timestamps",
+    "no wall-clock time"
+   ]
+  },
+  {
+   "q": "Which edge type does submitting evidence over MCP draw from the new observation to the assumption it concerns?",
+   "category": "false_premise",
+   "reference_answer": "None: submission creates no edge and expresses no verdict.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/writes.py",
+       "quote": "Store one observation. It creates no edge and expresses no verdict.",
+       "key_phrases": [
+        "creates no edge"
+       ]
+      },
+      {
+       "path": "docs/PR8_CONTROLLED_WRITES.md",
+       "quote": "creates no edges and cannot name an assumption, verdict, rejection, or invalidation target.",
+       "key_phrases": [
+        "creates no edges"
+       ]
+      },
+      {
+       "path": "contextmesh/evidence.py",
+       "quote": "caller may register an observation as a detached ``EVIDENCE`` node.",
+       "key_phrases": [
+        "detached ``EVIDENCE`` node"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/evidence.py",
+    "contextmesh_mcp/writes.py",
+    "docs/PR8_CONTROLLED_WRITES.md"
+   ],
+   "any": [
+    "creates no edge",
+    "creates no edges",
+    "detached ``EVIDENCE`` node"
+   ]
+  },
+  {
+   "q": "What criteria does the DRIFT node in the standalone example use to decide the work has strayed from the intent?",
+   "category": "false_premise",
+   "reference_answer": "None: it is a stub that reports alignment without checking anything.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "examples/assumption_control_layer.py",
+       "quote": "STUB. Reports alignment without checking anything.",
+       "key_phrases": [
+        "without checking anything"
+       ]
+      },
+      {
+       "path": "examples/assumption_control_layer.py",
+       "quote": "This file is a sketch, not the implementation: its DRIFT node is a stub that",
+       "key_phrases": [
+        "DRIFT node is a stub"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "implementation: its `DRIFT` node is a stub that reports alignment without",
+       "key_phrases": [
+        "node is a stub"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "examples/assumption_control_layer.py"
+   ],
+   "any": [
+    "without checking anything",
+    "DRIFT node is a stub",
+    "node is a stub"
+   ]
+  },
+  {
+   "q": "By how much does a call to mesh_reconstruct_decision raise the walk counts of the nodes it visits?",
+   "category": "false_premise",
+   "reference_answer": "Not at all: it moves no walk telemetry, because it follows typed edges rather than walking.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/tools.py",
+       "quote": "Read-only in the strict sense: unlike :func:`mesh_ask` this moves no walk",
+       "key_phrases": [
+        "this moves no walk"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/tools.py",
+       "quote": "telemetry either, because it does not walk — it follows the typed edges a",
+       "key_phrases": [
+        "it does not walk"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh_mcp/tools.py"
+   ],
+   "any": [
+    "this moves no walk",
+    "it does not walk"
+   ]
+  },
+  {
+   "q": "After a sentence is removed from a file and the folder refreshed, how is the resulting fall dated, so that an as-of query before the edit still sees the claim?",
+   "category": "multi_document",
+   "reference_answer": "The re-read evidence takes its source time from the new source version, and an assumption's fall is dated to when the contradicting evidence became available.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+       "quote": "The re-read evidence takes its source time from that version.",
+       "key_phrases": [
+        "takes its source time"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/temporal.py",
+       "quote": "So the moment it stopped standing is the moment",
+       "key_phrases": [
+        "moment it stopped standing"
+       ]
+      },
+      {
+       "path": "docs/PHASE2_INCREMENTAL_REBUILDS.md",
+       "quote": "`temporal._fell_at` dates a retired claim's fall to the edit, and an as-of",
+       "key_phrases": [
+        "fall to the edit"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/temporal.py",
+    "docs/PHASE2_INCREMENTAL_REBUILDS.md"
+   ],
+   "any": [
+    "takes its source time",
+    "moment it stopped standing",
+    "fall to the edit"
+   ]
+  },
+  {
+   "q": "If a graph is built with its own ontology, which one governs a rejection's blast radius, and what do the Invalidation column's values mean?",
+   "category": "multi_document",
+   "reference_answer": "The graph's own ontology is used. backward follows target to source, forward follows source to target, and none never propagates.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/assumptions.py",
+       "quote": "Direction comes from ``graph.ontology``, not the module-level",
+       "key_phrases": [
+        "comes from ``graph.ontology``"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "GRAPH.md",
+       "quote": "`Invalidation` is rule 2's propagation direction, machine-readable: `backward`",
+       "key_phrases": [
+        "propagation direction"
+       ]
+      },
+      {
+       "path": "GRAPH.md",
+       "quote": "means the edge is walked from target to source when an assumption falls",
+       "key_phrases": [
+        "from target to source"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "GRAPH.md",
+    "contextmesh/assumptions.py"
+   ],
+   "any": [
+    "comes from ``graph.ontology``",
+    "propagation direction",
+    "from target to source"
+   ]
+  },
+  {
+   "q": "Can a session directory be written without the MCP SDK, and which module is the only one that imports it?",
+   "category": "multi_document",
+   "reference_answer": "Yes, python -m contextmesh_mcp writes and inspects sessions without the SDK; only contextmesh_mcp.server imports it.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/__main__.py",
+       "quote": "writing a session needs neither, so this entry point works everywhere the core",
+       "key_phrases": [
+        "writing a session needs neither"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/server.py",
+       "quote": "session needs neither the SDK nor 3.10, which is why that lives in",
+       "key_phrases": [
+        "needs neither the SDK"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/__init__.py",
+       "quote": "contextmesh_mcp`` can write and inspect a session without the SDK at all. Only",
+       "key_phrases": [
+        "without the SDK at all"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "README.md",
+       "quote": "`contextmesh_mcp.server` is the only module that imports it",
+       "key_phrases": [
+        "only module that imports it"
+       ]
+      },
+      {
+       "path": "contextmesh_mcp/__init__.py",
+       "quote": "``server`` needs it, and only ``server`` requires Python 3.10+.",
+       "key_phrases": [
+        "``server`` needs it"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh_mcp/__init__.py",
+    "contextmesh_mcp/__main__.py",
+    "contextmesh_mcp/server.py"
+   ],
+   "any": [
+    "writing a session needs neither",
+    "needs neither the SDK",
+    "without the SDK at all",
+    "only module that imports it",
+    "``server`` needs it"
+   ]
+  },
+  {
+   "q": "How does the dashboard page get its data when opened from disk versus served over HTTP, and how is the embedded data kept from breaking out of its script tag?",
+   "category": "multi_document",
+   "reference_answer": "export --inline writes the JSON into the mesh-data script block for file:// use, while over HTTP it re-fetches data/mesh.json; the exporter escapes the HTML-significant characters as JSON unicode escapes.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "dashboard/README.md",
+       "quote": "over HTTP it re-fetches `data/mesh.json`, so a fresh export shows up on reload.",
+       "key_phrases": [
+        "re-fetches `data/mesh.json`"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/cli.py",
+       "quote": "HTML-significant ASCII characters as JSON unicode escapes preserves the",
+       "key_phrases": [
+        "JSON unicode escapes"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/cli.py",
+    "dashboard/README.md"
+   ],
+   "any": [
+    "re-fetches `data/mesh.json`",
+    "JSON unicode escapes"
+   ]
+  },
+  {
+   "q": "What stops an LLM's audit opinion from rejecting an assumption by itself, and what does the MCP recheck demand before it applies a disproof?",
+   "category": "multi_document",
+   "reference_answer": "The LLM returns only an AuditProposal, not a Verdict, which deployment code must interpret; MCP recheck refuses a disproof that does not bind a pre-existing evidence node.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "output, but an LLM audit returns :class:`AuditProposal` only. It is deliberately",
+       "key_phrases": [
+        "returns :class:`AuditProposal` only"
+       ]
+      },
+      {
+       "path": "docs/PR9_NATIVE_LLM_PROVIDERS.md",
+       "quote": "`AuditProposal` is deliberately not `Verdict`. The provider layer never calls",
+       "key_phrases": [
+        "deliberately not `Verdict`"
+       ]
+      },
+      {
+       "path": "docs/PR9_NATIVE_LLM_PROVIDERS.md",
+       "quote": "used for auditing may only return an `AuditProposal`:",
+       "key_phrases": [
+        "may only return"
+       ]
+      },
+      {
+       "path": "contextmesh/llm.py",
+       "quote": "An LLM interpretation, deliberately not an execution ``Verdict``.",
+       "key_phrases": [
+        "deliberately not an execution"
+       ]
+      },
+      {
+       "path": "contextmesh/__init__.py",
+       "quote": "fail-closed provider adapters; model proposals are not verdicts",
+       "key_phrases": [
+        "model proposals are not verdicts"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/recheck.py",
+       "quote": "does not bind a pre-existing EVIDENCE node is refused.",
+       "key_phrases": [
+        "pre-existing EVIDENCE node"
+       ]
+      },
+      {
+       "path": "docs/PR8_CONTROLLED_WRITES.md",
+       "quote": "if disproved, auditor must identify a pre-ingested EVIDENCE node",
+       "key_phrases": [
+        "pre-ingested EVIDENCE node"
+       ]
+      },
+      {
+       "path": "docs/PR8_CONTROLLED_WRITES.md",
+       "quote": "A missing, non-evidence, or invalidated evidence id is refused before belief mutation.",
+       "key_phrases": [
+        "refused before belief mutation"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/__init__.py",
+    "contextmesh/llm.py",
+    "contextmesh/recheck.py",
+    "docs/PR8_CONTROLLED_WRITES.md",
+    "docs/PR9_NATIVE_LLM_PROVIDERS.md"
+   ],
+   "any": [
+    "returns :class:`AuditProposal` only",
+    "deliberately not `Verdict`",
+    "may only return",
+    "deliberately not an execution",
+    "model proposals are not verdicts",
+    "pre-existing EVIDENCE node",
+    "pre-ingested EVIDENCE node",
+    "refused before belief mutation"
+   ]
+  },
+  {
+   "q": "Why are two- and three-word phrases offered to the resolver, and which health signal would fire for entities that are never tied to a claim?",
+   "category": "multi_document",
+   "reference_answer": "Most real entity names are phrases that would otherwise never reach the resolver; such entities show up as missing_relationships.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/pipeline.py",
+       "quote": "# Most real entity names are phrases, not single words: \"build time\",",
+       "key_phrases": [
+        "names are phrases"
+       ]
+      },
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "phrases, because most real entity names are phrases.",
+       "key_phrases": [
+        "names are phrases"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "them — which `health.check` reports as `missing_relationships`.",
+       "key_phrases": [
+        "reports as `missing_relationships`"
+       ]
+      },
+      {
+       "path": "contextmesh/health.py",
+       "quote": "# 5. Missing relationships — entities named by a source but never linked",
+       "key_phrases": [
+        "Missing relationships"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "contextmesh/health.py",
+    "contextmesh/pipeline.py",
+    "docs/ARCHITECTURE.md"
+   ],
+   "any": [
+    "names are phrases",
+    "names are phrases",
+    "reports as `missing_relationships`",
+    "Missing relationships"
+   ]
+  },
+  {
+   "q": "On a restored graph, how does a fresh DecisionLog avoid reusing an earlier auto id, and why can't a caller forge a decision node with add_node?",
+   "category": "multi_document",
+   "reference_answer": "Ids are minted against the graph's nodes rather than the log's records, and add_node refuses to create a new decision node at all outside decide() and snapshot restore.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/decisions.py",
+       "quote": "Deliberately reads `self.graph.nodes`, not `self.records`: the",
+       "key_phrases": [
+        "reads `self.graph.nodes`"
+       ]
+      },
+      {
+       "path": "GRAPH.md",
+       "quote": "*graph* state rather than `DecisionLog`'s own history",
+       "key_phrases": [
+        "rather than `DecisionLog`'s own history"
+       ]
+      },
+      {
+       "path": "contextmesh/decisions.py",
+       "quote": "guaranteed unused in the graph, not merely unused in this",
+       "key_phrases": [
+        "guaranteed unused in the graph"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/graph.py",
+       "quote": "brand-new ``decision`` node can only be minted by ``DecisionLog.decide()``",
+       "key_phrases": [
+        "can only be minted"
+       ]
+      },
+      {
+       "path": "GRAPH.md",
+       "quote": "a brand-new decision node at all — only `DecisionLog.decide` and the",
+       "key_phrases": [
+        "only `DecisionLog.decide`"
+       ]
+      },
+      {
+       "path": "contextmesh/graph.py",
+       "quote": "Without that restriction, any caller could mint a decision node",
+       "key_phrases": [
+        "any caller could mint"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "GRAPH.md",
+    "contextmesh/decisions.py",
+    "contextmesh/graph.py"
+   ],
+   "any": [
+    "reads `self.graph.nodes`",
+    "rather than `DecisionLog`'s own history",
+    "guaranteed unused in the graph",
+    "can only be minted",
+    "only `DecisionLog.decide`",
+    "any caller could mint"
+   ]
+  },
+  {
+   "q": "Why does the resolver have to be saved alongside the graph, and why are questions written back to the session by default?",
+   "category": "multi_document",
+   "reference_answer": "The resolver's aliases, blocks and log are learned and cannot be rebuilt from the graph; a question is a write and a lost write is silent.",
+   "sources": [
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh/resolve.py",
+       "quote": "Three of these four fields are *learned*, which is why the resolver has to",
+       "key_phrases": [
+        "fields are *learned*"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "**The resolver cannot be rebuilt from the graph, and that is the point.**",
+       "key_phrases": [
+        "cannot be rebuilt"
+       ]
+      }
+     ]
+    },
+    {
+     "alternatives": [
+      {
+       "path": "contextmesh_mcp/session.py",
+       "quote": "#: because a question is a write here and a lost write is silent; the cost is",
+       "key_phrases": [
+        "a question is a write"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "serialisation per question is a real cost, and a silently lost question is a",
+       "key_phrases": [
+        "silently lost question"
+       ]
+      },
+      {
+       "path": "README.md",
+       "quote": "checkpoint every question asked after startup is discarded on restart, silently,",
+       "key_phrases": [
+        "discarded on restart"
+       ]
+      }
+     ]
+    }
+   ],
+   "paths": [
+    "README.md",
+    "contextmesh/resolve.py",
+    "contextmesh_mcp/session.py"
+   ],
+   "any": [
+    "fields are *learned*",
+    "cannot be rebuilt",
+    "a question is a write",
+    "silently lost question",
+    "discarded on restart"
+   ]
+  }
+ ],
+ "out_of_scope": [
+  "Within how many days does the maintainer commit to replying to a privately reported vulnerability?",
+  "On what date was the v0.1.0 tag cut?",
+  "How long did the 300-seed local stress run of the refresh property tests take?",
+  "What CPU and how much RAM did the machine have that produced the 4 MB folder memory and build-time measurements?",
+  "Which model was used when the live provider smoke test was run?",
+  "Which filesystems have been observed to refuse fsync?",
+  "How many milliseconds does the every-ask checkpoint add to each question on a large session?",
+  "What precision and recall does entity discovery achieve on a real user folder?",
+  "Which monospace font family does the original dashboard capture use?",
+  "On what date was the original 42-second screen capture recorded?",
+  "What is the lowest version of the MCP SDK that the [mcp] extra will accept?",
+  "Who owns the unrelated project that already holds the contextmesh name on PyPI?",
+  "What scores did the graph walk and BM25 get on the labelled benchmark questions?",
+  "What CVSS severity rating was assigned to the argon2-cffi advisory in the worked example?",
+  "By what numeric factor does the walker raise the cost of passing through a high-degree node?"
+ ],
+ "out_of_scope_notes": [
+  {
+   "q": "Within how many days does the maintainer commit to replying to a privately reported vulnerability?",
+   "why_unanswerable": "The security policy describes how to report and that reports are triaged, but gives no response timeframe.",
+   "nearest": "SECURITY.md"
+  },
+  {
+   "q": "On what date was the v0.1.0 tag cut?",
+   "why_unanswerable": "Release notes and checklist describe the release and its gates but give no tag date.",
+   "nearest": "RELEASE_NOTES.md"
+  },
+  {
+   "q": "How long did the 300-seed local stress run of the refresh property tests take?",
+   "why_unanswerable": "Only the seed and step counts and that it passes are stated.",
+   "nearest": "docs/PHASE2_INCREMENTAL_REBUILDS.md"
+  },
+  {
+   "q": "What CPU and how much RAM did the machine have that produced the 4 MB folder memory and build-time measurements?",
+   "why_unanswerable": "The measurements are reported without any hardware description.",
+   "nearest": "docs/PHASE2_INCREMENTAL_REBUILDS.md"
+  },
+  {
+   "q": "Which model was used when the live provider smoke test was run?",
+   "why_unanswerable": "The script and environment variables are described, but no model used in a run is named.",
+   "nearest": "docs/PR9_NATIVE_LLM_PROVIDERS.md"
+  },
+  {
+   "q": "Which filesystems have been observed to refuse fsync?",
+   "why_unanswerable": "A comment says some filesystems refuse and it is not fatal, but names none.",
+   "nearest": "contextmesh_mcp/session.py"
+  },
+  {
+   "q": "How many milliseconds does the every-ask checkpoint add to each question on a large session?",
+   "why_unanswerable": "The cost is called real and bounded (one full serialisation) with no timing.",
+   "nearest": "README.md"
+  },
+  {
+   "q": "What precision and recall does entity discovery achieve on a real user folder?",
+   "why_unanswerable": "Confidence labels and rules are described, and explicitly uncalibrated; no accuracy figures are given.",
+   "nearest": "contextmesh/ingest.py"
+  },
+  {
+   "q": "Which monospace font family does the original dashboard capture use?",
+   "why_unanswerable": "The spec says type is monospace and gives sizes, not a family.",
+   "nearest": "docs/DASHBOARD_SPEC.md"
+  },
+  {
+   "q": "On what date was the original 42-second screen capture recorded?",
+   "why_unanswerable": "The spec gives its length, resolution and frame rate but no date.",
+   "nearest": "docs/DASHBOARD_SPEC.md"
+  },
+  {
+   "q": "What is the lowest version of the MCP SDK that the [mcp] extra will accept?",
+   "why_unanswerable": "The extra and its Python requirement are stated, but no SDK version.",
+   "nearest": "contextmesh_mcp/server.py"
+  },
+  {
+   "q": "Who owns the unrelated project that already holds the contextmesh name on PyPI?",
+   "why_unanswerable": "Only that an unrelated project owns the name is stated.",
+   "nearest": "RELEASE_NOTES.md"
+  },
+  {
+   "q": "What scores did the graph walk and BM25 get on the labelled benchmark questions?",
+   "why_unanswerable": "The benchmark and command are mentioned but results live in a document not in the corpus and are not quoted.",
+   "nearest": "README.md"
+  },
+  {
+   "q": "What CVSS severity rating was assigned to the argon2-cffi advisory in the worked example?",
+   "why_unanswerable": "The advisory id and description are given without any severity score.",
+   "nearest": "contextmesh/execute.py"
+  },
+  {
+   "q": "By what numeric factor does the walker raise the cost of passing through a high-degree node?",
+   "why_unanswerable": "A degree penalty for crossing hubs is described but no value or formula is given.",
+   "nearest": "docs/ARCHITECTURE.md"
+  }
+ ]
+}

@@ -461,6 +461,86 @@ p = 0.002).
 Getting the right claim into the shortlist: sending more than five, a stronger
 embedding model, or rewording the question before searching. Any of these needs
 a new set of questions to confirm it.
+*Tried:* see [Filling the shortlist](#filling-the-shortlist). Sending more and
+rewording work; stronger embedding models did not clearly help.
+
+## Filling the shortlist
+
+The section above found the judge right whenever a correct claim reached it,
+and that one reached it for 16 of 46 questions. This changes what reaches it:
+
+- **A wider, meaning-led shortlist** (`fusion.SHORTLIST`): 20 claims instead of
+  five, ranked 75% by embedding similarity instead of 25%.
+- **Rewording** (`CheckedRetriever(reword=True)`): the model first writes three
+  sentences the documents might contain, from the question alone, and the search
+  uses those too. They are guesses and often wrong. They are never returned, and
+  the judge never sees them.
+
+### How it was run
+
+- **Choosing it:** on suites already inspected, looking mostly at how often a
+  correct claim was shortlisted. Larger embedding models (bge-small, gte-small,
+  arctic-embed-s) did not clearly beat the current one. A local reranking model
+  put a correct claim in the top 20 for 112 of 136 questions against 107
+  without it, which did not justify a second 90 MB download.
+- **Confirming it:** `bench/independent-v3.json`, 66 new questions by a separate
+  model that saw only the raw files. Frozen before this ran on any of them, and
+  scored once, with both setups named in advance. Same corpus as v1 and v2.
+- **Model:** as above, `gemini-4-neon-low` through `agy`. Replay without a key:
+
+      python ops/answer-check.py --replies ops/answer-check/v3.json --replay --setup top5,reworded bench/independent-v3.json
+
+### Results on independent-v3
+
+| Setup | Correct | Wrong | Declined, answerable | Unanswerable refused | Confident errors | Correct claim sent | Tokens |
+|---|---|---|---|---|---|---|---|
+| Local check | 5/51 | 6 | 40 | 12/15 | 9 | | 18 |
+| Model check, top 5 | 23/51 | 7 | 21 | 15/15 | 7 | 24 | 44 |
+| Model check, reworded 20 | **42/51** | **4** | 5 | **15/15** | **4** | **45** | 81 |
+
+Against the top-5 setup it gained 19 questions and lost none (sign test
+p < 0.001).
+
+| Correct, by kind | Straightforward | Paraphrase | False premise | Multi-document |
+|---|---|---|---|---|
+| Local check | 2/15 | 0/20 | 0/8 | 3/8 |
+| Model check, top 5 | 11/15 | 4/20 | 3/8 | 5/8 |
+| Model check, reworded 20 | 13/15 | 14/20 | 8/8 | 7/8 |
+
+Where the gain comes from, counting questions with a correct claim sent (the
+middle row was ranked but not judged):
+
+| Shortlist | independent-v2 (inspected) | independent-v3 |
+|---|---|---|
+| Top 5 | 16/46 | 24/51 |
+| Wider, no rewording | 30/46 | 38/51 |
+| Wider, with rewording | 36/46 | 45/51 |
+
+On the inspected v2 the full setup answered 32 of 46 with 6 confident errors,
+against 16 and 5 for the top five.
+
+### What it says
+
+- **It works, and errors did not rise.** Four times as many claims to judge did
+  not make the judge accept more wrong ones on new questions.
+- **Rewording is what reaches paraphrases.** 14 of 20, against 4.
+- **Complete multi-document answers did not improve.** 7 of 8 got a correct
+  claim, none got one from every source it needed. At most two are returned, and
+  they are the two best ranked, not two that complement each other.
+- **It costs a second model call** per question, and about twice the tokens
+  handed to the reader. Through `agy` that is about 90 seconds a question. A
+  direct API was not measured.
+
+### How far to trust it
+
+- **One corpus, one model, one run.** The corpus is this project's own files, now
+  used for three suites. Other documents may behave differently.
+- **14 of the 51 questions rest on a sentence an earlier suite also used.** On
+  the other 37 the result is 30 correct against 15.
+- **Scoring by phrase is strict.** By the implementer's reading, 3 of the 4
+  wrong answers are right or half right from a sentence the author did not list.
+  Scores were left as frozen.
+- **independent-v3 is now inspected.** It is a regression check from here on.
 
 ## Limits
 
