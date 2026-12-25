@@ -8,6 +8,7 @@
     python -m contextmesh execute       # break one, then re-run only what fell
     python -m contextmesh ingest DIR    # build from your own Markdown, text and Python files
     python -m contextmesh ask --folder DIR "..."   # ask your files, not the demo
+    python -m contextmesh ask --checked PROVIDER:MODEL "..."   # a model accepts or refuses
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Optional, Sequence
+from typing import Any, Dict, Optional, Sequence, Tuple
 
 from .demo import run
 from .execute import Event
@@ -30,6 +31,8 @@ DASHBOARD_HTML = Path(__file__).resolve().parent.parent / "dashboard" / "index.h
 DEFAULT_SUITE = Path(__file__).resolve().parent.parent / "bench" / "contextmesh-docs.json"
 
 RULE = "─" * 78
+#: Claims sent to the model by ``ask --checked``, as measured in docs/BENCHMARKS.md.
+CHECKED_SHORTLIST = 20
 
 ASCII_FALLBACKS = str.maketrans({
     "─": "-",
@@ -240,6 +243,39 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_semantic(args: argparse.Namespace) -> int:
+    """Report on, or download, the optional embedding model."""
+    from .semantic import (
+        EXTRA_HINT,
+        INSTALL_HINT,
+        MODEL_FILES,
+        SemanticUnavailable,
+        install_model,
+        status,
+    )
+
+    if args.action == "install":
+        size = sum(f.size for f in MODEL_FILES) / 1e6
+        print(f"fetching the pinned model from huggingface.co (up to {size:.0f} MB)")
+        try:
+            report = install_model()
+        except (SemanticUnavailable, OSError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print("fetched: " + (", ".join(report["fetched"]) or "nothing, already installed"))
+    else:
+        report = status()
+    print(f"model:     {report['model']} ({report['license']}, {report['revision'][:12]})")
+    print(f"directory: {report['directory']}")
+    print(f"available: {'yes' if report['available'] else 'no'}")
+    if report["missing_packages"]:
+        print(f"  missing packages: {', '.join(report['missing_packages'])}; {EXTRA_HINT}")
+    if report["missing_files"] or report["corrupt_files"]:
+        bad = report["missing_files"] + report["corrupt_files"]
+        print(f"  missing or altered files: {', '.join(bad)}; {INSTALL_HINT}")
+    return 0
+
+
 def cmd_bench(args: argparse.Namespace) -> int:
     from .bench import load_suite, render
     from .bench import run as run_bench
@@ -257,7 +293,83 @@ def cmd_bench(args: argparse.Namespace) -> int:
     return 0
 
 
+def _provider_model(value: str) -> Tuple[str, str]:
+    from .llm import LIVE_PROVIDERS
+
+    provider, _, model = value.partition(":")
+    known = (*LIVE_PROVIDERS, "agy")
+    if provider not in known or not model.strip():
+        raise argparse.ArgumentTypeError(
+            f"{value!r} is not PROVIDER:MODEL, with PROVIDER one of {', '.join(known)}"
+        )
+    return provider, model
+
+
+def _checked_client(provider: str, model: str) -> Any:
+    if provider == "agy":
+        from .agy import AgyClient
+
+        return AgyClient(model)
+    from .llm import LLMClient, LLMConfig
+
+    return LLMClient(LLMConfig.live_from_env(
+        provider, model, timeout=60, max_attempts=4, base_delay=2.0, max_tokens=8192))
+
+
+def _ask_checked(args: argparse.Namespace) -> int:
+    """``ask --checked``: search by meaning and rewording; a model accepts or refuses.
+
+    Everything that can be missing is checked before the graph is built or a
+    word is sent. Nothing falls back to the walk: that answers differently, and
+    the caller asked for this.
+    """
+    from . import fusion, semantic
+    from .answercheck import CheckedRetriever
+    from .llm import LLMError
+
+    provider, model = args.checked
+    embedder = semantic.MiniLMEmbedder()
+    try:
+        client = _checked_client(provider, model)
+        embedder.load()
+    except (LLMError, semantic.SemanticUnavailable) as exc:
+        print(f"contextmesh: {exc}", file=sys.stderr)
+        return 2
+    result = _source_graph(args)
+    checked = CheckedRetriever(
+        fusion.FusionRetriever(result.graph, result.resolver, mode=fusion.COMBINED,
+                               params=fusion.SHORTLIST, embedder=embedder),
+        client, shortlist=CHECKED_SHORTLIST, reword=True,
+    )
+    print(f"sending to {provider} ({model}): each question, and up to {CHECKED_SHORTLIST} "
+          "sentences with their file paths", file=sys.stderr)
+    if provider == "agy":
+        print("agy takes about 90 seconds a question", file=sys.stderr)
+    for question in args.question:
+        print(f"\nQ: {question}", flush=True)  # an answer can take a minute, even to a pipe
+        try:
+            answer = checked.ask(question)
+        except LLMError as exc:
+            print(f"contextmesh: {exc}", file=sys.stderr)
+            return 1
+        if not answer.resolved:
+            print(f"A: no answer found — {answer.detail}")
+            continue
+        verdicts = {j.claim_id: j.verdict for j in answer.judgements}
+        for claim_id in answer.answer_ids:
+            node = result.graph.node(claim_id)
+            print(f"A: {node.label}")
+            if _where(node):
+                print(_where(node))
+            if verdicts[claim_id] == "contradicted":
+                print("   (this says something the question assumes is not so)")
+        print(f"   (accepted by {provider} {model}; {answer.tokens} tokens)", flush=True)
+    return 0
+
+
 def cmd_ask(args: argparse.Namespace) -> int:
+    if args.checked:
+        return _ask_checked(args)
     result = _source_graph(args)
     for question in args.question:
         walk = result.walker.ask(question)
@@ -478,6 +590,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ask.add_argument("question", nargs="+")
     ask.add_argument("--folder", metavar="DIR", help=folder_help)
     ask.add_argument("--max-total-mb", type=_megabytes, metavar="MB", help=cap_help)
+    ask.add_argument(
+        "--checked", type=_provider_model, metavar="PROVIDER:MODEL",
+        help="search by meaning and let a language model accept or refuse each answer; sends "
+             "the question and up to 20 sentences to PROVIDER. Needs its API key in the "
+             "environment, or PROVIDER agy for a signed-in Antigravity CLI, and "
+             "'contextmesh semantic install'",
+    )
     ask.set_defaults(func=cmd_ask)
     health = sub.add_parser("health", help="graph health signals")
     health.add_argument("--folder", metavar="DIR", help=folder_help)
@@ -490,6 +609,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                        help="benchmark suite JSON (default: this repo's docs suite)")
     bench.add_argument("--json", metavar="FILE", help="also write the full result as JSON")
     bench.set_defaults(func=cmd_bench)
+    semantic = sub.add_parser(
+        "semantic", help="the optional local embedding model: check it, or download it"
+    )
+    semantic.add_argument("action", choices=("status", "install"))
+    semantic.set_defaults(func=cmd_semantic)
     ingest = sub.add_parser("ingest", help="build a graph from your own files and report it")
     ingest.add_argument("folder", metavar="DIR")
     ingest.add_argument("--json", action="store_true", help="machine-readable summary")

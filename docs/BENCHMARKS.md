@@ -249,6 +249,315 @@ code (corpus `f004e0cffd1ad17e`, BM25 top-3 15/18). The conclusions are the same
   the same author as the code, before the hybrid existed, so they guard
   against tuning but not against blind spots.
 
+## Semantic retrieval and the graph ablation
+
+Does the graph help choose the right answer, once word matching and sentence
+embeddings are both in place? **On these questions, no.** Embeddings do help.
+
+```bash
+pip install 'contextmesh-graph[semantic]'
+contextmesh semantic install      # 91 MB, pinned by SHA-256; the only step that downloads
+contextmesh semantic status
+python ops/semantic-ablation.py evaluate bench/independent-v1.json
+```
+
+`contextmesh/semantic.py` runs all-MiniLM-L6-v2 locally on the CPU, offline
+once installed. `contextmesh/fusion.py` retrieves with BM25, embeddings and
+graph signals that can each be switched off. Asking for a semantic mode without
+the model raises an error; only `auto` may fall back to word matching, and its
+answer says so. This is experimental: `ask`, the MCP server and the default
+walk do not use it.
+
+### How it was run
+
+- **The questions are new, and not by the implementer.** A separate model wrote
+  `bench/independent-v1.json` from raw docs and source, with the retrievers,
+  benchmarks, tests, weights and earlier questions withheld: 14 straightforward,
+  14 paraphrased, 12 multi-document and 12 unanswerable. That separates writing
+  questions from building retrieval. It is not human evaluation.
+- **Frozen first.** Questions, answers, sources and a snapshot of the corpus
+  were committed in `147ccc3`, before any semantic code. The settings were
+  committed in `3f2aa49`, before any configuration ran on the suite. It was then
+  run once, and nothing was changed afterwards.
+- **Calibrated on the two development suites only**
+  (`ops/semantic-ablation.log`). The score is correct answers plus correct
+  refusals, minus confident errors. A *confident error* is a wrong answer, or
+  any answer to a question the corpus cannot answer.
+- **Same rules for all:** one corpus, one question set, one scoring rule, and
+  one token count (each returned claim plus the source it cites).
+- **The graph could earn weight three ways:** the claim mentions an entity the
+  question names; another strong candidate mentions the same entity; other
+  candidates come from the same file. It can reorder claims but never verify
+  one, since being connected is not being an answer.
+
+**Calibration gave the graph no weight.** The best setting with weight only tied
+the setting without. Zero weight would make each "+ graph" row a copy of the row
+it is compared with, so those rows use the best *non-zero* weight. Three probes
+also try each signal alone at 0.25. Both choices were fixed before the run.
+
+### Results on the independent suite
+
+Corpus `b98a35e3ae4ad1c0`: 43 files, 1,947 claims. 40 answerable questions, 39
+covered, 12 unanswerable. "Hit@k" asks whether a correct claim is ranked in the
+first k, before any refusal.
+
+| Configuration | Correct | Wrong | Declined, answerable | Unanswerable refused | Confident errors | Hit@1 | Hit@3 | Tokens |
+|---|---|---|---|---|---|---|---|---|
+| BM25 | 5/40 | 3 | 32 | 10/12 | 5 | 12 | 19 | 18 |
+| Semantic | 14/40 | 14 | 12 | 11/12 | 15 | 11 | 18 | 66 |
+| BM25 + semantic | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 20 | 40 |
+| BM25 + graph | 5/40 | 3 | 32 | 10/12 | 5 | 12 | 19 | 18 |
+| BM25 + semantic + graph | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 20 | 40 |
+| *Probe:* entity | 12/40 | 10 | 18 | 12/12 | 10 | 10 | 18 | 40 |
+| *Probe:* neighbour | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 19 | 40 |
+| *Probe:* source | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 20 | 40 |
+
+| Correct, by kind | Straightforward | Paraphrase | Multi-document |
+|---|---|---|---|
+| BM25 | 4/14 | 0/14 | 1/12 |
+| Semantic | 7/14 | 4/14 | 3/12 |
+| BM25 + semantic | 7/14 | 3/14 | 2/12 |
+
+The existing methods on the same suite, for reference:
+
+| Method | Correct | Wrong | Unanswerable refused | Tokens |
+|---|---|---|---|---|
+| Graph walk (the default) | 8/40 | 32 | 0/12 | 61 |
+| Hybrid, as in the section above | 13/40 | 13 | 9/12 | 56 |
+| BM25 top-1 | 12/40 | 28 | 0/12 | 29 |
+| BM25 top-3 | 19/40 | 21 | 0/12 | 87 |
+
+### Against the acceptance criterion
+
+*Graph relationships improve answer selection beyond BM25 plus semantic
+embeddings, without increasing confident errors.* **Not met.** Adding the graph
+gained 0 questions and lost 0, and confident errors stayed at 10. Ranking alone,
+before refusal, did not improve either: Hit@1 stayed at 11, and the entity probe
+lowered it to 10.
+
+### What it says
+
+- **Embeddings help find answers.** Added to BM25 with verification, they
+  gained 7 questions and lost none (sign test p = 0.016).
+- **They cost precision.** Confident errors doubled from 5 to 10, although all
+  12 unanswerable questions were refused. Similarity can tell that a claim is
+  *about* the question, not that it *answers* it. "What does an auditor that
+  only reports a wrong output do to the plan?" returned "What an auditor is
+  handed: the output, and the assumption it must hold under."
+- **The gain is in what gets accepted, not in the order.** Hit@1 is 11 or 12 in
+  all five configurations. Embeddings let through answers the word threshold threw
+  away; they did not rank them better.
+- **Better accuracy than #52's hybrid is not shown.** That hybrid got 13 right
+  with 16 confident errors; BM25 + semantic got 12 right with 10. It is more
+  careful, not more accurate.
+- **The thresholds transferred poorly.** BM25 with the word threshold declined
+  32 of 40 answerable questions. The development suites echo the documents'
+  wording and the independent questions do not.
+- **Nothing here answers multi-document questions.** No configuration returned
+  a claim from every source a question needed (0 of 12).
+- **The walk is weakest on unfamiliar questions.** It answered all 52 and got 8
+  right, including all 12 it should have refused.
+
+The graph still provides the evidence path, live-only retrieval, invalidation
+and refresh. This ablation says it does not help *rank single sentences*. It
+does not test those features, or a graph built differently.
+
+### How far to trust it
+
+- **40 questions is few.** A graph effect of one or two questions could be
+  missed. None of the five graph variants run here gained a single answer.
+- **The refusal step can hide reordering.** Few claims pass it, so changing
+  their order rarely changes the answer. Hit@k is measured before refusal for
+  that reason, and shows no gain either.
+- **Scoring by phrase is strict.** By the implementer's reading, at least 3 of
+  the 10 errors for BM25 + semantic are right answers from a sentence the author
+  did not quote. Scores were left as frozen, and the rule is the same for every
+  row, so the comparison stands while the absolute numbers are probably low.
+- **This suite is now inspected.** So are the two held-out suites above. All are
+  regression checks from here on, and the next change needs new questions.
+
+### What would move it
+
+1. **A check that a claim answers the question,** not only that it is about it:
+   a model judging supported, contradicted or insufficient through the existing
+   provider adapters, with the deterministic path kept. Correct claims are in
+   the top three for 20 questions but returned for 12.
+   *Tried:* see [Answer check](#answer-check). It works.
+2. **Assembling answers from several claims.** This is where following typed
+   edges could help, and ranking single sentences cannot show it.
+
+## Answer check
+
+A language model reads the five closest claims from BM25 + semantic and decides
+which of them answer the question (`contextmesh/answercheck.py`). Optional, and
+off unless code builds a `CheckedRetriever`. The ranking is identical in both
+rows below; only the decision to accept a claim differs. "Local check" is the
+word-and-similarity threshold from the section above.
+
+### How it was run
+
+- **Questions:** `bench/independent-v2.json`, 62 new questions by a separate
+  model that saw only the raw files. Frozen before any model had judged
+  anything, and scored once. The corpus is the same as for v1.
+- **Model:** `gemini-4-neon-low`, prompt version 1, through the Antigravity CLI
+  (`agy`), because no API key was available. `agy` wraps each request in its own
+  agent instructions, so this measures that model behind that tool. The Gemini
+  adapter in `contextmesh/llm.py` was not exercised.
+- **Settings:** five claims per question, fixed before any reply was seen. The
+  plan had been to compare several sizes on the development suites; that was
+  dropped to save quota, so five is a guess and not a tuned value.
+- **Replies are recorded** in `ops/answer-check/`. This replays the result
+  without a key, but needs the embedding model:
+
+      python ops/answer-check.py --replies ops/answer-check/v2.json --replay bench/independent-v2.json
+
+### Results
+
+| Suite | Check | Correct | Wrong | Declined, answerable | Unanswerable refused | Confident errors | Tokens |
+|---|---|---|---|---|---|---|---|
+| **independent-v2** | local | 6/46 | 4 | 36 | 12/16 | 8 | 13 |
+| | model | **16/46** | 5 | 25 | **16/16** | **5** | 34 |
+| contextmesh-docs (development) | local | 18/32 | 4 | 10 | 8/8 | 4 | 39 |
+| | model | 23/32 | 2 | 7 | 8/8 | 2 | 52 |
+| contextmesh-code (development) | local | 14/18 | 1 | 3 | 6/6 | 1 | 59 |
+| | model | 15/18 | 2 | 1 | 6/6 | 2 | 61 |
+
+On independent-v2 the model check gained 10 questions and lost none (sign test
+p = 0.002).
+
+| independent-v2, correct by kind | Straightforward | Paraphrase | False premise | Multi-document |
+|---|---|---|---|---|
+| local | 3/14 | 0/16 | 2/8 | 1/8 |
+| model | 8/14 | 1/16 | 5/8 | 2/8 |
+
+### What it says
+
+- **The check works.** More right answers, fewer confident errors, and every
+  unanswerable question refused.
+- **Finding the claim is now the limit.** A correct claim was among the five
+  for only 16 of 46 questions, and all 16 were answered correctly. No better
+  judge could have scored higher on these shortlists.
+- **Paraphrase is still unsolved.** 1 of 16. For the other 15 no correct claim
+  reached the model, so it declined or, once, accepted a wrong one.
+- **Multi-document questions are still mostly unanswered.** One of 8 got a claim
+  from every source it needed.
+- **It is slow and heavy this way.** A median of 41 seconds per question, and
+  about 9,100 input tokens as `agy` reports them, most of it the tool's own
+  instructions. A direct API call would send far less; that was not measured.
+
+### How far to trust it
+
+- **One model, one run, 46 answerable questions, one corpus.** The corpus is
+  this project's own documentation and source.
+- **Scoring by phrase is still strict.** By the implementer's reading, 2 of the
+  5 wrong answers are right ones from a sentence the author did not list, such as
+  "Selecting OpenAI does not cause the client to try a Gemini, Anthropic, or
+  OpenRouter key" for a question that assumes a fallback order. Scores were left
+  as frozen.
+- **independent-v2 is now inspected.** It is a regression check from here on.
+
+### What would move it
+
+Getting the right claim into the shortlist: sending more than five, a stronger
+embedding model, or rewording the question before searching. Any of these needs
+a new set of questions to confirm it.
+*Tried:* see [Filling the shortlist](#filling-the-shortlist). Sending more and
+rewording work; stronger embedding models did not clearly help.
+
+## Filling the shortlist
+
+The section above found the judge right whenever a correct claim reached it,
+and that one reached it for 16 of 46 questions. This changes what reaches it:
+
+- **A wider, meaning-led shortlist** (`fusion.SHORTLIST`): 20 claims instead of
+  five, ranked 75% by embedding similarity instead of 25%.
+- **Rewording** (`CheckedRetriever(reword=True)`): the model first writes three
+  sentences the documents might contain, from the question alone, and the search
+  uses those too. They are guesses and often wrong. They are never returned, and
+  the judge never sees them.
+
+To use it, with the provider's API key in the environment (`GEMINI_API_KEY`,
+`OPENAI_API_KEY` and so on):
+
+    contextmesh semantic install
+    contextmesh ask --checked gemini:MODEL --folder DIR "your question"
+
+That sends each question, and up to 20 sentences with their file paths, to the
+provider. Without a key, on a machine signed in to the Antigravity CLI, use
+`--checked agy:MODEL` (`agy models` lists them). `agy` is an agent with tools of
+its own, so each request denies all of them; expect about 90 seconds a question.
+
+If the key, the model or the provider is missing or fails, it says so
+and stops; it never falls back to the graph walk. Plain `ask` is unchanged. The
+command calls a provider's API directly, which the measurements below did not;
+they went through `agy`, before its tools were denied by rule as well as by prompt.
+
+### How it was run
+
+- **Choosing it:** on suites already inspected, looking mostly at how often a
+  correct claim was shortlisted. Larger embedding models (bge-small, gte-small,
+  arctic-embed-s) did not clearly beat the current one. A local reranking model
+  put a correct claim in the top 20 for 112 of 136 questions against 107
+  without it, which did not justify a second 90 MB download.
+- **Confirming it:** `bench/independent-v3.json`, 66 new questions by a separate
+  model that saw only the raw files. Frozen before this ran on any of them, and
+  scored once, with both setups named in advance. Same corpus as v1 and v2.
+- **Model:** as above, `gemini-4-neon-low` through `agy`. Replay without a key:
+
+      python ops/answer-check.py --replies ops/answer-check/v3.json --replay --setup top5,reworded bench/independent-v3.json
+
+### Results on independent-v3
+
+| Setup | Correct | Wrong | Declined, answerable | Unanswerable refused | Confident errors | Correct claim sent | Tokens |
+|---|---|---|---|---|---|---|---|
+| Local check | 5/51 | 6 | 40 | 12/15 | 9 | | 18 |
+| Model check, top 5 | 23/51 | 7 | 21 | 15/15 | 7 | 24 | 44 |
+| Model check, reworded 20 | **42/51** | **4** | 5 | **15/15** | **4** | **45** | 81 |
+
+Against the top-5 setup it gained 19 questions and lost none (sign test
+p < 0.001).
+
+| Correct, by kind | Straightforward | Paraphrase | False premise | Multi-document |
+|---|---|---|---|---|
+| Local check | 2/15 | 0/20 | 0/8 | 3/8 |
+| Model check, top 5 | 11/15 | 4/20 | 3/8 | 5/8 |
+| Model check, reworded 20 | 13/15 | 14/20 | 8/8 | 7/8 |
+
+Where the gain comes from, counting questions with a correct claim sent (the
+middle row was ranked but not judged):
+
+| Shortlist | independent-v2 (inspected) | independent-v3 |
+|---|---|---|
+| Top 5 | 16/46 | 24/51 |
+| Wider, no rewording | 30/46 | 38/51 |
+| Wider, with rewording | 36/46 | 45/51 |
+
+On the inspected v2 the full setup answered 32 of 46 with 6 confident errors,
+against 16 and 5 for the top five.
+
+### What it says
+
+- **It works, and errors did not rise.** Four times as many claims to judge did
+  not make the judge accept more wrong ones on new questions.
+- **Rewording is what reaches paraphrases.** 14 of 20, against 4.
+- **Complete multi-document answers did not improve.** 7 of 8 got a correct
+  claim, none got one from every source it needed. At most two are returned, and
+  they are the two best ranked, not two that complement each other.
+- **It costs a second model call** per question, and about twice the tokens
+  handed to the reader. Through `agy` that is about 90 seconds a question. A
+  direct API was not measured.
+
+### How far to trust it
+
+- **One corpus, one model, one run.** The corpus is this project's own files, now
+  used for three suites. Other documents may behave differently.
+- **14 of the 51 questions rest on a sentence an earlier suite also used.** On
+  the other 37 the result is 30 correct against 15.
+- **Scoring by phrase is strict.** By the implementer's reading, 3 of the 4
+  wrong answers are right or half right from a sentence the author did not list.
+  Scores were left as frozen.
+- **independent-v3 is now inspected.** It is a regression check from here on.
+
 ## Limits
 
 - **One small corpus.** 12 files of single-sentence claims. Long-document
@@ -259,7 +568,7 @@ code (corpus `f004e0cffd1ad17e`, BM25 top-3 15/18). The conclusions are the same
 - **Scoring is lexical:** an expected phrase in an accepted file. A correct
   answer worded differently is scored wrong, and a sentence that merely
   repeats the phrase is scored right.
-- **No language model reads the result.** Token counts measure what would be
+- **No language model reads the result,** except in the answer check. Token counts measure what would be
   handed to one, not what it would conclude.
 - **Graphify's "70× fewer tokens" is not tested here.** This measures
   ContextMesh only.
@@ -277,3 +586,5 @@ code (corpus `f004e0cffd1ad17e`, BM25 top-3 15/18). The conclusions are the same
 3. **Widen the extractor's verb test.** Two of 32 answers never became
    claims.
 4. **Add independently labelled suites,** including a user's own notes folder.
+   *Started:* `bench/independent-v1.json`, written by a separate model. See
+   [Semantic retrieval](#semantic-retrieval-and-the-graph-ablation).
