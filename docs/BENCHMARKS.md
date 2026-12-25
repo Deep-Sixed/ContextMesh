@@ -249,6 +249,142 @@ code (corpus `f004e0cffd1ad17e`, BM25 top-3 15/18). The conclusions are the same
   the same author as the code, before the hybrid existed, so they guard
   against tuning but not against blind spots.
 
+## Semantic retrieval and the graph ablation
+
+Does the graph help choose the right answer, once word matching and sentence
+embeddings are both in place? **On these questions, no.** Embeddings do help.
+
+```bash
+pip install 'contextmesh-graph[semantic]'
+contextmesh semantic install      # 91 MB, pinned by SHA-256; the only step that downloads
+contextmesh semantic status
+python ops/semantic-ablation.py evaluate bench/independent-v1.json
+```
+
+`contextmesh/semantic.py` runs all-MiniLM-L6-v2 locally on the CPU, offline
+once installed. `contextmesh/fusion.py` retrieves with BM25, embeddings and
+graph signals that can each be switched off. Asking for a semantic mode without
+the model raises an error; only `auto` may fall back to word matching, and its
+answer says so. This is experimental: `ask`, the MCP server and the default
+walk do not use it.
+
+### How it was run
+
+- **The questions are new, and not by the implementer.** A separate model wrote
+  `bench/independent-v1.json` from raw docs and source, with the retrievers,
+  benchmarks, tests, weights and earlier questions withheld: 14 straightforward,
+  14 paraphrased, 12 multi-document and 12 unanswerable. That separates writing
+  questions from building retrieval. It is not human evaluation.
+- **Frozen first.** Questions, answers, sources and a snapshot of the corpus
+  were committed in `147ccc3`, before any semantic code. The settings were
+  committed in `3f2aa49`, before any configuration ran on the suite. It was then
+  run once, and nothing was changed afterwards.
+- **Calibrated on the two development suites only**
+  (`ops/semantic-ablation.log`). The score is correct answers plus correct
+  refusals, minus confident errors. A *confident error* is a wrong answer, or
+  any answer to a question the corpus cannot answer.
+- **Same rules for all:** one corpus, one question set, one scoring rule, and
+  one token count (each returned claim plus the source it cites).
+- **The graph could earn weight three ways:** the claim mentions an entity the
+  question names; another strong candidate mentions the same entity; other
+  candidates come from the same file. It can reorder claims but never verify
+  one, since being connected is not being an answer.
+
+**Calibration gave the graph no weight.** The best setting with weight only tied
+the setting without. Zero weight would make each "+ graph" row a copy of the row
+it is compared with, so those rows use the best *non-zero* weight. Three probes
+also try each signal alone at 0.25. Both choices were fixed before the run.
+
+### Results on the independent suite
+
+Corpus `b98a35e3ae4ad1c0`: 43 files, 1,947 claims. 40 answerable questions, 39
+covered, 12 unanswerable. "Hit@k" asks whether a correct claim is ranked in the
+first k, before any refusal.
+
+| Configuration | Correct | Wrong | Declined, answerable | Unanswerable refused | Confident errors | Hit@1 | Hit@3 | Tokens |
+|---|---|---|---|---|---|---|---|---|
+| BM25 | 5/40 | 3 | 32 | 10/12 | 5 | 12 | 19 | 18 |
+| Semantic | 14/40 | 14 | 12 | 11/12 | 15 | 11 | 18 | 66 |
+| BM25 + semantic | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 20 | 40 |
+| BM25 + graph | 5/40 | 3 | 32 | 10/12 | 5 | 12 | 19 | 18 |
+| BM25 + semantic + graph | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 20 | 40 |
+| *Probe:* entity | 12/40 | 10 | 18 | 12/12 | 10 | 10 | 18 | 40 |
+| *Probe:* neighbour | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 19 | 40 |
+| *Probe:* source | 12/40 | 10 | 18 | 12/12 | 10 | 11 | 20 | 40 |
+
+| Correct, by kind | Straightforward | Paraphrase | Multi-document |
+|---|---|---|---|
+| BM25 | 4/14 | 0/14 | 1/12 |
+| Semantic | 7/14 | 4/14 | 3/12 |
+| BM25 + semantic | 7/14 | 3/14 | 2/12 |
+
+The existing methods on the same suite, for reference:
+
+| Method | Correct | Wrong | Unanswerable refused | Tokens |
+|---|---|---|---|---|
+| Graph walk (the default) | 8/40 | 32 | 0/12 | 61 |
+| Hybrid, as in the section above | 13/40 | 13 | 9/12 | 56 |
+| BM25 top-1 | 12/40 | 28 | 0/12 | 29 |
+| BM25 top-3 | 19/40 | 21 | 0/12 | 87 |
+
+### Against the acceptance criterion
+
+*Graph relationships improve answer selection beyond BM25 plus semantic
+embeddings, without increasing confident errors.* **Not met.** Adding the graph
+gained 0 questions and lost 0, and confident errors stayed at 10. Ranking alone,
+before refusal, did not improve either: Hit@1 stayed at 11, and the entity probe
+lowered it to 10.
+
+### What it says
+
+- **Embeddings help find answers.** Added to BM25 with verification, they
+  gained 7 questions and lost none (sign test p = 0.016).
+- **They cost precision.** Confident errors doubled from 5 to 10, although all
+  12 unanswerable questions were refused. Similarity can tell that a claim is
+  *about* the question, not that it *answers* it. "What does an auditor that
+  only reports a wrong output do to the plan?" returned "What an auditor is
+  handed: the output, and the assumption it must hold under."
+- **The gain is in what gets accepted, not in the order.** Hit@1 is 11 or 12 in
+  all five configurations. Embeddings let through answers the word threshold threw
+  away; they did not rank them better.
+- **Better accuracy than #52's hybrid is not shown.** That hybrid got 13 right
+  with 16 confident errors; BM25 + semantic got 12 right with 10. It is more
+  careful, not more accurate.
+- **The thresholds transferred poorly.** BM25 with the word threshold declined
+  32 of 40 answerable questions. The development suites echo the documents'
+  wording and the independent questions do not.
+- **Nothing here answers multi-document questions.** No configuration returned
+  a claim from every source a question needed (0 of 12).
+- **The walk is weakest on unfamiliar questions.** It answered all 52 and got 8
+  right, including all 12 it should have refused.
+
+The graph still provides the evidence path, live-only retrieval, invalidation
+and refresh. This ablation says it does not help *rank single sentences*. It
+does not test those features, or a graph built differently.
+
+### How far to trust it
+
+- **40 questions is few.** A graph effect of one or two questions could be
+  missed. None of the five graph variants run here gained a single answer.
+- **The refusal step can hide reordering.** Few claims pass it, so changing
+  their order rarely changes the answer. Hit@k is measured before refusal for
+  that reason, and shows no gain either.
+- **Scoring by phrase is strict.** By the implementer's reading, at least 3 of
+  the 10 errors for BM25 + semantic are right answers from a sentence the author
+  did not quote. Scores were left as frozen, and the rule is the same for every
+  row, so the comparison stands while the absolute numbers are probably low.
+- **This suite is now inspected.** So are the two held-out suites above. All are
+  regression checks from here on, and the next change needs new questions.
+
+### What would move it
+
+1. **A check that a claim answers the question,** not only that it is about it:
+   a model judging supported, contradicted or insufficient through the existing
+   provider adapters, with the deterministic path kept. Correct claims are in
+   the top three for 20 questions but returned for 12.
+2. **Assembling answers from several claims.** This is where following typed
+   edges could help, and ranking single sentences cannot show it.
+
 ## Limits
 
 - **One small corpus.** 12 files of single-sentence claims. Long-document
@@ -277,3 +413,5 @@ code (corpus `f004e0cffd1ad17e`, BM25 top-3 15/18). The conclusions are the same
 3. **Widen the extractor's verb test.** Two of 32 answers never became
    claims.
 4. **Add independently labelled suites,** including a user's own notes folder.
+   *Started:* `bench/independent-v1.json`, written by a separate model. See
+   [Semantic retrieval](#semantic-retrieval-and-the-graph-ablation).

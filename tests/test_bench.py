@@ -2,13 +2,23 @@
 
 import io
 import json
+import tarfile
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
 from contextmesh import cli
-from contextmesh.bench import BM25, Item, is_correct, load_suite, render, run
+from contextmesh.bench import (
+    BM25,
+    Item,
+    build_corpus,
+    extract_archive,
+    is_correct,
+    load_suite,
+    render,
+    run,
+)
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -126,7 +136,15 @@ class RepositorySuiteTest(unittest.TestCase):
         for path in suites:
             with self.subTest(suite=path.name):
                 data = load_suite(path)
-                root = (path.parent / data["corpus"]["root"]).resolve()
+                if "archive" in data["corpus"]:
+                    tmp = tempfile.TemporaryDirectory()
+                    self.addCleanup(tmp.cleanup)
+                    root = extract_archive(
+                        path.parent / data["corpus"]["archive"], Path(tmp.name),
+                        data["corpus"]["archive_sha256"],
+                    )
+                else:
+                    root = (path.parent / data["corpus"]["root"]).resolve()
                 self.assertTrue(root.is_dir(), root)
                 questions = [q["q"] for q in data["answerable"]] + data["out_of_scope"]
                 self.assertEqual(len(questions), len(set(questions)))
@@ -146,6 +164,36 @@ class RepositorySuiteTest(unittest.TestCase):
         development = questions("contextmesh-docs.json") | questions("contextmesh-code.json")
         for name in ("heldout-docs.json", "heldout-code.json"):
             self.assertFalse(questions(name) & development, name)
+
+    def test_the_independent_suite_is_frozen_and_its_quotes_are_verbatim(self):
+        path = REPO / "bench" / "independent-v1.json"
+        data = load_suite(path)
+        others = set()
+        for name in ("contextmesh-docs.json", "contextmesh-code.json",
+                     "heldout-docs.json", "heldout-code.json"):
+            other = load_suite(REPO / "bench" / name)
+            others |= {q["q"] for q in other["answerable"]} | set(other["out_of_scope"])
+        mine = {q["q"] for q in data["answerable"]} | set(data["out_of_scope"])
+        self.assertFalse(mine & others)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = extract_archive(path.parent / data["corpus"]["archive"], Path(tmp),
+                                   data["corpus"]["archive_sha256"])
+            for expected in data["answerable"]:
+                for source in expected["sources"]:
+                    text = (root / source["path"]).read_text(encoding="utf-8")
+                    self.assertIn(source["quote"], text, expected["q"])
+                    for phrase in source["key_phrases"]:
+                        self.assertIn(phrase, source["quote"])
+                    self.assertIn(source["path"], expected["paths"])
+        # The retrievers and the benchmark were kept from the question author.
+        names = set()
+        with tarfile.open(path.parent / data["corpus"]["archive"]) as tar:
+            names = {m.name for m in tar.getmembers()}
+        for withheld in ("contextmesh/hybrid.py", "contextmesh/lexical.py",
+                         "contextmesh/traverse.py", "contextmesh/embed.py",
+                         "contextmesh/bench.py", "docs/BENCHMARKS.md"):
+            self.assertNotIn(withheld, names)
+        self.assertFalse([n for n in names if n.startswith(("tests/", "bench/", "ops/"))])
 
     def test_the_cli_refuses_a_missing_suite(self):
         err = io.StringIO()
@@ -168,6 +216,38 @@ class RepositorySuiteTest(unittest.TestCase):
                 code = cli.main(["bench", "--suite", str(suite_path), "--json", str(out)])
             self.assertEqual(code, 0)
             self.assertEqual(json.loads(out.read_text())["suite"], "tiny")
+
+
+class ArchiveCorpusTest(unittest.TestCase):
+    def _archive(self, tmp, members):
+        archive = Path(tmp) / "c.tar.gz"
+        with tarfile.open(archive, "w:gz") as tar:
+            for name, data in members:
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        return archive
+
+    def test_an_unsafe_member_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = self._archive(tmp, [("../escape.md", b"The cache is keyed per tenant.\n")])
+            with self.assertRaises(ValueError):
+                extract_archive(archive, Path(tmp) / "out")
+            self.assertFalse((Path(tmp) / "escape.md").exists())
+
+    def test_a_wrong_hash_or_fingerprint_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._archive(tmp, [("a.md", b"# A\n\nThe Cache Layer is keyed per tenant.\n")])
+            suite = {"name": "s", "corpus": {"archive": "c.tar.gz"},
+                     "answerable": [], "out_of_scope": []}
+            built = build_corpus(suite, base=tmp)
+            self.assertEqual(built["files"], 1)
+            suite["corpus"]["fingerprint"] = "0" * 16
+            with self.assertRaises(ValueError):
+                build_corpus(suite, base=tmp)
+            suite["corpus"] = {"archive": "c.tar.gz", "archive_sha256": "0" * 64}
+            with self.assertRaises(ValueError):
+                build_corpus(suite, base=tmp)
 
 
 if __name__ == "__main__":

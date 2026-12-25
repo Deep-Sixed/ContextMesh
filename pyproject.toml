@@ -19,6 +19,10 @@ dependencies = []
 # module that imports it.
 [project.optional-dependencies]
 mcp = ["mcp>=2"]
+# The local embedding model for semantic retrieval (contextmesh/semantic.py is
+# the only module that imports these). The model itself is a separate, explicit
+# step: `contextmesh semantic install`. tokenizers 1.x is a different API.
+semantic = ["numpy>=1.24", "onnxruntime>=1.17", "tokenizers>=0.15,<1"]
 
 [project.urls]
 Homepage = "https://github.com/Deep-Sixed/ContextMesh"
