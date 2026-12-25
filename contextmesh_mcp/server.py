@@ -36,7 +36,7 @@ except ImportError as exc:  # pragma: no cover - depends on the optional extra
         f"(import failed: {exc})"
     ) from exc
 
-from . import resources, tools, writes
+from . import __version__, resources, tools, writes
 from .session import (
     Checkpointer,
     SessionError,
@@ -80,7 +80,7 @@ Independent project. No affiliation with, or endorsement by, anyone involved in
 the screen capture the dashboard was reverse-engineered from.
 """
 
-mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS)
+mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS, version=__version__)
 
 
 def _payload(value: Any) -> str:
