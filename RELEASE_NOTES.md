@@ -1,3 +1,9 @@
+# Unreleased
+
+## Fixed
+
+- The MCP server reports its version when a client connects. `0.2.0` sends an empty one.
+
 # ContextMesh v0.2.0
 
 `v0.2.0` builds the graph from your own files, and fixes the packaging and correctness

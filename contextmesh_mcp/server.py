@@ -24,6 +24,7 @@ import json
 import sys
 from typing import Any, Dict, List, Optional, Sequence
 
+from contextmesh import __version__
 from contextmesh.execute import TaskRegistry
 
 try:
@@ -80,7 +81,7 @@ Independent project. No affiliation with, or endorsement by, anyone involved in
 the screen capture the dashboard was reverse-engineered from.
 """
 
-mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS)
+mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS, version=__version__)
 
 
 def _payload(value: Any) -> str:

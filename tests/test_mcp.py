@@ -8,8 +8,12 @@ have their own safety cases and never widen the read registry.
 import hashlib
 import inspect
 import json
+import subprocess
+import sys
+import threading
 import unittest
 
+import contextmesh
 from contextmesh.model import AssumptionStatus, EdgeType, NodeType
 from contextmesh.reconstruct import explain_as_of, reconstruct_decision
 from contextmesh_mcp import resources, tools, writes
@@ -497,6 +501,48 @@ class ServerTest(unittest.TestCase):
             sorted(published),
             sorted([*tools.names(), *writes.names()]),
         )
+
+    def test_the_handshake_reports_the_package_version(self):
+        """0.2.0 answered ``initialize`` with an empty server version.
+
+        Asked over stdio, as a client does: the constructor accepted the
+        omission silently, so only the reply shows it.
+        """
+        request = {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "test", "version": "0"},
+            },
+        }
+        served = subprocess.Popen(
+            [
+                # What the ``contextmesh-mcp`` console script runs.
+                sys.executable, "-c",
+                "from contextmesh_mcp.server import main; raise SystemExit(main())",
+                "--demo", "--rounds", "1",
+            ],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, encoding="utf-8",
+        )
+        timer = threading.Timer(60, served.kill)
+        timer.start()
+        try:
+            # stdin stays open until the reply is read: closing it is shutdown.
+            served.stdin.write(json.dumps(request) + "\n")
+            served.stdin.flush()
+            reply = served.stdout.readline()
+        finally:
+            timer.cancel()
+            served.kill()
+            served.communicate()
+        self.assertTrue(reply, "the server exited without answering")
+        info = json.loads(reply)["result"]["serverInfo"]
+        self.assertEqual(info["name"], "context-mesh")
+        self.assertEqual(info["version"], contextmesh.__version__)
 
     def test_the_registered_schema_matches_each_tool_signature(self):
         import asyncio
