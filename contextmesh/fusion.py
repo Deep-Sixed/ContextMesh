@@ -27,7 +27,7 @@ only the signals that feed the score differ:
 ``SemanticUnavailable`` without it. They never fall back quietly to word
 matching. ``auto`` is the one mode that permits that, and its answer says so.
 
-Experimental: nothing in ``ask``, the server or the command line uses this.
+Experimental: only ``ask --checked`` uses this. Plain ``ask`` and the server do not.
 """
 
 from __future__ import annotations

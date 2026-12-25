@@ -9,8 +9,9 @@ For a machine where ``agy`` is signed in and no API key exists. Three steps:
 
 ``agy`` is an agent, not a bare model: it adds its own instructions (about
 23,000 tokens) and holds tools. Each request runs in a new empty directory, in
-its sandbox, with no permission granted. Results measure the model behind ``agy``,
-not the provider adapters in ``contextmesh/llm.py``.
+its sandbox, with every tool denied (``contextmesh/agy.py``). Results
+measure the model behind ``agy``, not the provider adapters in
+``contextmesh/llm.py``.
 
 A setup that rewords questions needs the three steps twice: the first export has
 the rewordings, and only once those are imported can the second have the verdicts.
@@ -25,12 +26,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
-import subprocess
-import tempfile
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from contextmesh.agy import AgyClient  # noqa: E402
+from contextmesh.llm import LLMError  # noqa: E402
 
 LETTER = {"supported": "S", "contradicted": "C", "insufficient": "I"}
 VERDICT = {v: k for k, v in LETTER.items()}
@@ -95,18 +99,8 @@ def checksum(lines):
 
 
 def ask(request, model, timeout):
-    schema = json.dumps(request["schema"])
-    prompt = (request["system"] + "\n\nAnswer from this input alone. Use no tools and read no "
-              "files.\n\nInput:\n" + request["prompt"])
-    with tempfile.TemporaryDirectory(prefix="answer-check-") as empty:
-        done = subprocess.run(
-            ["agy", "-p", prompt, "--model", model, "--output-format", "json",
-             "--json-schema", schema, "--sandbox", "--disable-slash-commands",
-             "--print-timeout", f"{timeout}s"],
-            cwd=empty, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-            timeout=timeout + 30, env=dict(os.environ),
-        )
-        reply = json.loads(done.stdout)
+    reply = AgyClient(model, timeout=timeout).run(
+        request["prompt"], request["schema"], request["system"])
     usage = reply["usage"]
     return pack(request, reply["structured_output"]), [
         usage["input_tokens"], usage["output_tokens"], round(reply["duration_seconds"], 1),
@@ -124,7 +118,7 @@ def run(args):
             try:
                 codes, usage = ask(data["requests"][key], data["model"], args.timeout)
                 break
-            except (ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
+            except (ValueError, KeyError, TypeError, LLMError) as exc:
                 failed = f"{type(exc).__name__}: {exc}"[:200]
         else:
             print(f"failed {key}: {failed}", flush=True)
